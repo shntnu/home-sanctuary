@@ -14,14 +14,14 @@
     font-family: Georgia, "Times New Roman", serif;
     color: #f4efe4; background: #0a090d;
   }
-  .sans { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .sans, #view-panchangam { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
   button { font-family: inherit; }
   #bg {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;
     background: radial-gradient(circle at 18% 20%, #2a1c15 0%, #100c0e 52%, #060507 100%);
   }
   #bg.mode-mandala { background: radial-gradient(circle at 50% 48%, #1e1828 0%, #0c0a12 58%, #050408 100%); }
-  #bg.mode-pranayama { background: radial-gradient(circle at 50% 48%, #15211e 0%, #0a0f0e 58%, #040706 100%); }
+  #bg.mode-pranayama, #bg.mode-yoga { background: radial-gradient(circle at 50% 48%, #15211e 0%, #0a0f0e 58%, #040706 100%); }
   #bg.mode-shlokas { background: radial-gradient(circle at 50% 35%, #261b12 0%, #0e0b09 62%, #060504 100%); }
 
   #stage {
@@ -51,23 +51,23 @@
   #view-home { justify-content: space-between; align-items: stretch; }
   .home-left { width: 662px; display: flex; flex-direction: column; justify-content: space-between; }
   .time-line { display: flex; align-items: baseline; }
-  .clock-digits { font-size: 172px; line-height: 0.9; font-weight: 200; letter-spacing: -0.04em; color: #f8f2e6; }
+  .clock-digits { font-size: 150px; line-height: 0.9; font-weight: 200; letter-spacing: -0.04em; color: #f8f2e6; }
   .clock-ampm { font-size: 38px; font-weight: 300; color: #e2b86d; margin-left: 16px; letter-spacing: 0.06em; }
-  .date-line { margin-top: 14px; font-size: 32px; color: #ece3d2; }
-  .vara-line { margin-top: 6px; font-size: 24px; color: #dcb877; }
+  .date-line { margin-top: 10px; font-size: 32px; color: #ece3d2; }
+  .vara-line { margin-top: 4px; font-size: 24px; color: #dcb877; }
   .weather-row { display: flex; align-items: center; }
   .w-temp { font-size: 54px; font-weight: 200; line-height: 1; color: #f8f2e6; }
   .w-right { margin-left: 20px; }
   .w-desc { font-size: 23px; color: #ece3d2; }
   .w-sub { margin-top: 3px; font-size: 18px; color: #bdb4a4; }
   .verse-strip {
-    padding: 16px 22px; border-left: 3px solid #d9ab5b; border-radius: 0 16px 16px 0;
+    padding: 13px 22px; border-left: 3px solid #d9ab5b; border-radius: 0 16px 16px 0;
     background: rgba(230, 188, 112, 0.06); cursor: pointer;
   }
-  .verse-deva { font-size: 27px; line-height: 1.4; color: #fae9c6; }
-  .verse-translit { margin-top: 2px; font-size: 22px; font-style: italic; line-height: 1.35; color: #f2e5cb; }
-  .verse-meaning { margin-top: 6px; font-size: 20px; line-height: 1.4; color: #d9d0c0; }
-  .verse-src { margin-top: 6px; font-size: 16px; color: #c8a261; }
+  .verse-deva { font-size: 26px; line-height: 1.34; color: #fae9c6; }
+  .verse-translit { margin-top: 2px; font-size: 20px; font-style: italic; line-height: 1.3; color: #f2e5cb; }
+  .verse-meaning { margin-top: 5px; font-size: 19px; line-height: 1.32; color: #d9d0c0; }
+  .verse-src { margin-top: 4px; font-size: 16px; color: #c8a261; }
 
   .home-right { width: 500px; display: flex; flex-direction: column; justify-content: space-between; }
   .card {
@@ -88,6 +88,34 @@
   .u-date { font-size: 17px; color: #bdb4a4; }
   .u-when { font-size: 21px; color: #e8c27a; white-space: nowrap; margin-left: 12px; }
   .u-row.today .u-name, .u-row.today .u-when { color: #ffc46b; font-weight: 600; }
+
+  /* Panchangam */
+  #view-panchangam { justify-content: space-between; align-items: stretch; }
+  .pg-left { width: 712px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pg-right { width: 456px; }
+  .pg-head { font-size: 27px; color: #f8f2e6; margin-bottom: 6px; }
+  .pg-row { display: flex; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(230, 188, 112, 0.14); }
+  .pg-label { width: 112px; font-size: 17px; color: #b3a998; }
+  .pg-name { width: 222px; font-size: 23px; color: #f8f2e6; font-weight: 500; white-space: nowrap; }
+  .pg-until { flex: 1; font-size: 18px; color: #d3c9b7; white-space: nowrap; }
+  .pg-times { display: flex; flex-wrap: wrap; justify-content: space-between; }
+  .pg-time { width: 322px; display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; }
+  .pg-time .p-label { font-size: 17px; }
+  .pg-right .u-row { padding: 5px 0; }
+
+  /* Yoga */
+  #view-yoga { justify-content: center; align-items: center; }
+  .yoga-figure { width: 500px; height: 540px; }
+  .yoga-text { width: 600px; margin-left: 50px; }
+  #yoga-step { font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: #dfb264; }
+  #yoga-name { margin-top: 8px; font-size: 46px; line-height: 1.15; color: #f8f2e6; }
+  #yoga-sanskrit { margin-top: 4px; font-size: 25px; font-style: italic; color: #e8c27a; }
+  #yoga-how { margin-top: 18px; min-height: 102px; font-size: 25px; line-height: 1.35; color: #e6ddcb; }
+  #yoga-cue { margin-top: 18px; font-size: 36px; color: #ffd58a; min-height: 44px; }
+  .yoga-bar { margin-top: 16px; width: 560px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
+  #yoga-fill { width: 0; height: 8px; border-radius: 4px; background: #e6bc70; }
+  .yoga-nav { margin-top: 24px; margin-left: -5px; display: flex; }
+  .yoga-care { margin-top: 20px; font-size: 18px; color: #bcc6bb; }
 
   /* Mandala */
   #view-mandala { flex-direction: column; justify-content: center; align-items: center; }
@@ -191,7 +219,7 @@
     </div>
 
     <div class="home-right sans">
-      <div class="card">
+      <div class="card" style="cursor: pointer" onclick="setMode('panchangam')">
         <div class="card-title">Today's Panchangam</div>
         <div class="p-main">
           <div class="p-label">Tithi</div>
@@ -216,6 +244,58 @@
         <div class="card-title">Coming up</div>
         <div id="upcoming"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- PANCHANGAM -->
+  <div class="view" id="view-panchangam">
+    <div class="pg-left">
+      <div class="card">
+        <div class="card-title" id="pg-year"></div>
+        <div class="pg-head" id="pg-masa"></div>
+        <div id="pg-limbs"></div>
+      </div>
+      <div class="card">
+        <div class="card-title" id="pg-times-title"></div>
+        <div class="pg-times" id="pg-times"></div>
+      </div>
+    </div>
+    <div class="pg-right card">
+      <div class="card-title">Festivals and fasts</div>
+      <div id="agenda"></div>
+    </div>
+  </div>
+
+  <!-- YOGA -->
+  <div class="view" id="view-yoga">
+    <svg class="yoga-figure" viewBox="0 0 400 432">
+      <g fill="none" stroke="#8a7a5c" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path id="y-chair"/>
+      </g>
+      <path d="M50,408 L350,408" stroke="#e4bc72" stroke-opacity="0.25" stroke-width="2"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path id="y-far" stroke="#a9814a" stroke-width="21"/>
+        <path id="y-torso" stroke="#d9a95a" stroke-width="54"/>
+        <path id="y-shoulders" stroke="#d9a95a" stroke-width="26"/>
+        <path id="y-near" stroke="#e8bd72" stroke-width="21"/>
+        <path id="y-arms" stroke="#f6d899" stroke-width="16"/>
+      </g>
+      <circle id="y-head" r="29" fill="#f0c980"/>
+      <path id="y-eyes" stroke="#7a5220" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <div class="yoga-text">
+      <div id="yoga-step" class="sans"></div>
+      <div id="yoga-name"></div>
+      <div id="yoga-sanskrit"></div>
+      <div id="yoga-how" class="sans"></div>
+      <div id="yoga-cue"></div>
+      <div class="yoga-bar"><div id="yoga-fill"></div></div>
+      <div class="yoga-nav sans">
+        <button class="pill-btn" onclick="yogaGo(yogaIdx - 1)">&larr; Back</button>
+        <button class="pill-btn" id="yoga-pause" onclick="yogaPause()">Pause</button>
+        <button class="pill-btn" onclick="yogaGo(yogaIdx + 1)">Next &rarr;</button>
+      </div>
+      <div class="yoga-care sans">Use a steady chair without wheels. Move gently, and stop if anything hurts.</div>
     </div>
   </div>
 
@@ -279,9 +359,11 @@
   <div class="dock-row sans" id="dock">
     <div class="btn-group">
       <button class="dock-btn active" id="tab-home" onclick="setMode('home')">Sanctuary</button>
-      <button class="dock-btn" id="tab-mandala" onclick="setMode('mandala')">Mandala</button>
-      <button class="dock-btn" id="tab-pranayama" onclick="setMode('pranayama')">Pranayama</button>
+      <button class="dock-btn" id="tab-panchangam" onclick="setMode('panchangam')">Panchangam</button>
       <button class="dock-btn" id="tab-shlokas" onclick="setMode('shlokas')">Shlokas</button>
+      <button class="dock-btn" id="tab-yoga" onclick="setMode('yoga')">Yoga</button>
+      <button class="dock-btn" id="tab-pranayama" onclick="setMode('pranayama')">Pranayama</button>
+      <button class="dock-btn" id="tab-mandala" onclick="setMode('mandala')">Mandala</button>
     </div>
     <div class="btn-group needs-server">
       <button class="dock-btn" onclick="launchApp('netflix')">Netflix</button>
@@ -316,7 +398,17 @@ var VARAS = ['Ravivara', 'Somavara', 'Mangalavara', 'Budhavara', 'Guruvara', 'Sh
 var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
-var RAHU_SLOT = [8, 2, 7, 5, 6, 4, 3]; /* eighth of daylight, Sunday first */
+/* Which eighth of daylight each period takes, Sunday first. */
+var RAHU_SLOT = [8, 2, 7, 5, 6, 4, 3], YAMA_SLOT = [5, 4, 3, 2, 1, 7, 6], GULIKA_SLOT = [7, 6, 5, 4, 3, 2, 1];
+var YOGAS = ['Vishkambha', 'Priti', 'Ayushman', 'Saubhagya', 'Shobhana', 'Atiganda', 'Sukarma', 'Dhriti', 'Shula',
+  'Ganda', 'Vriddhi', 'Dhruva', 'Vyaghata', 'Harshana', 'Vajra', 'Siddhi', 'Vyatipata', 'Variyan', 'Parigha', 'Shiva',
+  'Siddha', 'Sadhya', 'Shubha', 'Shukla', 'Brahma', 'Indra', 'Vaidhriti'];
+var KARANAS = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Garaja', 'Vanija', 'Vishti'];
+var RITUS = ['Vasanta', 'Grishma', 'Varsha', 'Sharad', 'Hemanta', 'Shishira'];
+/* Year names from Ugadi 2026 to Ugadi 2047, in the southern (Shaka year) count. */
+var SAMVATSARAS = ['Parabhava', 'Plavanga', 'Kilaka', 'Saumya', 'Sadharana', 'Virodhikritu', 'Paridhavi', 'Pramadicha',
+  'Ananda', 'Rakshasa', 'Nala', 'Pingala', 'Kalayukti', 'Siddharthi', 'Raudra', 'Durmati', 'Dundubhi', 'Rudhirodgari',
+  'Raktakshi', 'Krodhana', 'Akshaya'];
 
 /* Largest periodic terms of the Moon's longitude (Meeus, Astronomical Algorithms, table 47.A):
    multiples of D, M, M', F, then the coefficient in 1e-6 degrees. */
@@ -329,6 +421,11 @@ var MOON_TERMS = [
   [1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],
   [2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110]];
 
+/* Largest terms of the Moon's latitude (table 47.B), same layout. */
+var MOON_LAT_TERMS = [
+  [0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],
+  [2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200]];
+
 function mod(x, n) { return ((x % n) + n) % n; }
 function centuries(ms) { return (ms / DAY_MS + 2440587.5 + 69 / 86400 - 2451545) / 36525; } /* 69 s = TT - UTC */
 
@@ -338,22 +435,48 @@ function sunLon(ms) {
     0.019993 * Math.sin(2 * m) + 0.000289 * Math.sin(3 * m) - 0.00569, 360);
 }
 
-function moonLon(ms) {
-  var t = centuries(ms);
-  var l = 218.3164477 + 481267.88123421 * t, d = 297.8501921 + 445267.1114034 * t;
-  var m = 357.5291092 + 35999.0502909 * t, mm = 134.9633964 + 477198.8675055 * t;
-  var f = 93.2720950 + 483202.0175233 * t, e = 1 - 0.002516 * t;
-  var sum = 3958 * Math.sin((119.75 + 131.849 * t) * RAD) + 1962 * Math.sin((l - f) * RAD) +
-    318 * Math.sin((53.09 + 479264.29 * t) * RAD);
-  for (var i = 0; i < MOON_TERMS.length; i++) {
-    var k = MOON_TERMS[i];
+function moonSum(terms, t) {
+  var d = 297.8501921 + 445267.1114034 * t, m = 357.5291092 + 35999.0502909 * t;
+  var mm = 134.9633964 + 477198.8675055 * t, f = 93.2720950 + 483202.0175233 * t, e = 1 - 0.002516 * t, sum = 0;
+  for (var i = 0; i < terms.length; i++) {
+    var k = terms[i];
     sum += k[4] * Math.pow(e, Math.abs(k[1])) * Math.sin((k[0] * d + k[1] * m + k[2] * mm + k[3] * f) * RAD);
   }
-  return mod(l + sum / 1e6, 360);
+  return sum;
+}
+function moonLon(ms) {
+  var t = centuries(ms), l = 218.3164477 + 481267.88123421 * t, f = 93.2720950 + 483202.0175233 * t;
+  return mod(l + (moonSum(MOON_TERMS, t) + 3958 * Math.sin((119.75 + 131.849 * t) * RAD) +
+    1962 * Math.sin((l - f) * RAD) + 318 * Math.sin((53.09 + 479264.29 * t) * RAD)) / 1e6, 360);
+}
+
+/* Height in degrees of the Moon's centre over the true horizon in Bengaluru, without refraction.
+   That is how Drik Panchang times moonrise; the visible edge appears about 4 minutes earlier. */
+function moonHeight(ms) {
+  var t = centuries(ms), lon = moonLon(ms) * RAD, lat = moonSum(MOON_LAT_TERMS, t) / 1e6 * RAD;
+  var eps = (23.4393 - 0.013 * t) * RAD;
+  var dec = Math.asin(Math.sin(lat) * Math.cos(eps) + Math.cos(lat) * Math.sin(eps) * Math.sin(lon));
+  var ra = Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps), Math.cos(lon)) / RAD;
+  var hour = (280.46061837 + 360.98564736629 * (ms / DAY_MS + 2440587.5 - 2451545) + LON - ra) * RAD;
+  var alt = Math.asin(Math.sin(LAT * RAD) * Math.sin(dec) + Math.cos(LAT * RAD) * Math.cos(dec) * Math.cos(hour)) / RAD;
+  var parallax = 0.9508 + 0.0518 * Math.cos((134.9633964 + 477198.8675055 * t) * RAD);
+  return alt - parallax;
+}
+/* First moonrise between two times, or null. */
+function moonRise(from, to) {
+  for (var a = from; a < to; a += 1200000) {
+    var lo = a, hi = Math.min(a + 1200000, to);
+    if (moonHeight(lo) >= 0 || moonHeight(hi) < 0) continue;
+    while (hi - lo > 1000) { var mid = (lo + hi) / 2; if (moonHeight(mid) < 0) { lo = mid; } else { hi = mid; } }
+    return hi;
+  }
+  return null;
 }
 
 function ayanamsa(ms) { return 23.857 + 1.3969 * centuries(ms); } /* Lahiri */
 function elongation(ms) { return mod(moonLon(ms) - sunLon(ms), 360); }
+function sunSidereal(ms) { return mod(sunLon(ms) - ayanamsa(ms), 360); }
+function yogaAngle(ms) { return mod(moonSidereal(ms) + sunSidereal(ms), 360); }
 function moonSidereal(ms) { return mod(moonLon(ms) - ayanamsa(ms), 360); }
 
 /* First time after ms at which the increasing angle fn reaches the end of its current span. */
@@ -375,18 +498,33 @@ function tithiName(i) {
   return (i < 15 ? 'Shukla ' : 'Krishna ') + TITHIS[i % 15];
 }
 
+function yogaIndex(ms) { return Math.floor(yogaAngle(ms) * 27 / 360); }
+function karanaIndex(ms) { return Math.floor(elongation(ms) / 6); }
+function karanaName(i) {
+  i = mod(i, 60);
+  if (i === 0) return 'Kinstughna';
+  return i < 57 ? KARANAS[(i - 1) % 7] : ['Shakuni', 'Chatushpada', 'Naga'][i - 57];
+}
+
 function newMoonNear(ms) {
   for (var i = 0; i < 6; i++) ms -= (mod(elongation(ms) + 180, 360) - 180) / 12.19 * DAY_MS;
   return ms;
 }
 /* Amanta lunar month, as used in Karnataka. */
-function masaName(ms) {
+function masa(ms) {
   var start = newMoonNear(ms - elongation(ms) / 12.19 * DAY_MS);
   if (start > ms) start = newMoonNear(start - 29.53 * DAY_MS);
   var next = newMoonNear(start + 29.53 * DAY_MS);
   var a = Math.floor(mod(sunLon(start) - ayanamsa(start), 360) / 30);
   var b = Math.floor(mod(sunLon(next) - ayanamsa(next), 360) / 30);
-  return (a === b ? 'Adhika ' : '') + MASAS[(a + 1) % 12];
+  return { index: (a + 1) % 12, adhika: a === b };
+}
+function masaName(ms) { var m = masa(ms); return (m.adhika ? 'Adhika ' : '') + MASAS[m.index]; }
+function rituName(ms) { return RITUS[Math.floor(masa(ms).index / 2)]; }
+function ayanaName(ms) { return mod(sunSidereal(ms) - 90, 360) < 180 ? 'Dakshinayana' : 'Uttarayana'; }
+function samvatsaraName(ms) {
+  var p = istParts(ms), beforeUgadi = p.mo < 4 && masa(ms).index > 7;
+  return SAMVATSARAS[p.y - (beforeUgadi ? 1 : 0) - 2026] || '';
 }
 
 function istDay(ms) { return Math.floor((ms + IST_MS) / DAY_MS); } /* IST calendar day number */
@@ -411,6 +549,45 @@ function sunTimes(day) {
     return ms;
   }
   return { rise: solve(-1), set: solve(1) };
+}
+
+/* The day's named periods as [start, end]. Wednesday has no Abhijit Muhurat. */
+function dayPeriods(day) {
+  var sun = sunTimes(day), light = sun.set - sun.rise, night = DAY_MS - light, wd = mod(day + 4, 7);
+  function eighth(slot) { return [sun.rise + (slot - 1) * light / 8, sun.rise + slot * light / 8]; }
+  return { rise: sun.rise, set: sun.set, rahu: eighth(RAHU_SLOT[wd]), yamaganda: eighth(YAMA_SLOT[wd]),
+    gulika: eighth(GULIKA_SLOT[wd]), brahma: [sun.rise - 2 * night / 15, sun.rise - night / 15],
+    abhijit: wd === 3 ? null : [sun.rise + 7 * light / 15, sun.rise + 8 * light / 15] };
+}
+
+/* Monthly vratas, worked out from their rules so they never run out.
+   test_panchang.js checks them against Drik Panchang's full 2027 lists. */
+function observedOn(tithi, day, timeOf) { /* first day the tithi covers its hour; failing that, the day it covers sunrise */
+  function hit(d) { var t = timeOf(d); return t !== null && tithiIndex(t) === tithi; }
+  if (hit(day - 1)) return false;
+  return hit(day) || (tithiIndex(sunTimes(day).rise) === tithi && !hit(day + 1));
+}
+function dayMoonRise(day) { return moonRise(sunTimes(day).rise, sunTimes(day + 1).rise); }
+function pradosha(day) { /* the part of the first fifth of the night that is Trayodashi */
+  var from = sunTimes(day).set, to = from + (sunTimes(day + 1).rise - from) / 5, turn = spanEnd(elongation, from, 12);
+  if (tithiIndex(from) % 15 === 12) return [from, Math.min(to, turn)];
+  return tithiIndex(to) % 15 === 12 ? [turn, to] : [from, from];
+}
+function vratas(day) {
+  var out = [], wd = mod(day + 4, 7), noon = day * DAY_MS - IST_MS + DAY_MS / 2, ti = tithiIndex(noon);
+  function near(x) { return Math.abs(mod(ti - x + 15, 30) - 15) <= 2; }
+  if (near(12) || near(27)) {
+    var p = pradosha(day), a = pradosha(day - 1), b = pradosha(day + 1), len = p[1] - p[0];
+    if (len > 0 && len > a[1] - a[0] && len >= b[1] - b[0]) {
+      out.push({ name: ({ 1: 'Soma ', 2: 'Bhauma ', 6: 'Shani ' }[wd] || '') + 'Pradosha', range: p });
+    }
+  }
+  if (near(14) && observedOn(14, day, function(d) { return d * DAY_MS - IST_MS + DAY_MS / 2; })) out.push({ name: 'Purnima' });
+  if (near(18) && observedOn(18, day, dayMoonRise)) {
+    out.push({ name: wd === 2 ? 'Angaraki Sankashti' : 'Sankashti Chaturthi', moonrise: dayMoonRise(day) });
+  }
+  if (near(29) && observedOn(29, day, function(d) { return d * DAY_MS - IST_MS + DAY_MS * 0.625; })) out.push({ name: 'Amavasya' });
+  return out;
 }
 
 /* Bengaluru dates from drikpanchang.com (Kannada calendar and Ekadashi list, read 2026-12-22).
@@ -450,6 +627,23 @@ function upcoming(ms, count) {
   return out;
 }
 
+/* Festivals, Ekadashis and monthly vratas together, in date order. */
+function agenda(ms, count) {
+  var today = istDay(ms), fixed = upcoming(ms, OBSERVANCES.length), out = [];
+  for (var day = today; day < today + 60 && out.length < count; day++) {
+    var names = '', i;
+    for (i = 0; i < fixed.length; i++) if (fixed[i].day === day) { out.push(fixed[i]); names += fixed[i].name + ' '; }
+    var list = vratas(day);
+    for (i = 0; i < list.length; i++) {
+      if (names.indexOf(list[i].name) >= 0) continue; /* Guru Purnima already says Purnima */
+      list[i].day = day;
+      list[i].inDays = day - today;
+      out.push(list[i]);
+    }
+  }
+  return out.slice(0, count);
+}
+
 /* Boston offset under the US rule: second Sunday of March to first Sunday of November, 2 AM. */
 function bostonOffset(ms) {
   var y = new Date(ms).getUTCFullYear();
@@ -459,7 +653,81 @@ function bostonOffset(ms) {
 }
 /* PANCHANG-END */
 
+/* The first group are daily prayers. "on" says when each one is shown first:
+   dawn, dusk, a weekday number (Sunday is 0), or words found in the day's festival or fast. */
 var SHLOKAS = [
+  {
+    src: 'Morning prayer', on: ['dawn'],
+    deva: 'कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती ।<br>करमूले तु गोविन्दः प्रभाते करदर्शनम् ॥',
+    translit: 'Karagre vasate Lakshmih karamadhye Saraswati,<br>karamule tu Govindah prabhate karadarshanam.',
+    meaning: 'Lakshmi dwells at the fingertips, Saraswati in the palm, Govinda at the wrist. So look upon your hands at dawn.'
+  },
+  {
+    src: 'Prayer at lamp lighting', on: ['dusk', 'Deepavali'],
+    deva: 'शुभं करोति कल्याणमारोग्यं धनसम्पदः ।<br>शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते ॥',
+    translit: 'Shubham karoti kalyanam arogyam dhanasampadah,<br>shatrubuddhi vinashaya dipajyotir namostu te.',
+    meaning: 'Salutations to the light of the lamp, which brings goodness, health and plenty, and ends ill will.'
+  },
+  {
+    src: 'Surya, Navagraha Stotram', on: [0, 'Ratha Saptami', 'Makara Sankranti'],
+    deva: 'जपाकुसुमसङ्काशं काश्यपेयं महाद्युतिम् ।<br>तमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम् ॥',
+    translit: 'Japakusuma sankasham kashyapeyam mahadyutim,<br>tamorim sarvapapaghnam pranatosmi divakaram.',
+    meaning: 'I bow to the Sun, red as the hibiscus, the radiant son of Kashyapa, who dispels darkness and every wrong.'
+  },
+  {
+    src: 'Shiva, Mahamrityunjaya Mantra', on: [1, 'Shivaratri', 'Pradosha'],
+    deva: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥',
+    translit: 'Om tryambakam yajamahe sugandhim pushtivardhanam,<br>urvarukamiva bandhanan mrityor mukshiya mamritat.',
+    meaning: 'We worship the three-eyed One who nourishes all. May we be freed from death, as a ripe fruit from its stem, but not from immortality.'
+  },
+  {
+    src: 'Devi Mahatmya 11.10', on: [2, 'Navaratri', 'Navami', 'Vijayadashami', 'Gowri'],
+    deva: 'सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके ।<br>शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥',
+    translit: 'Sarvamangala mangalye shive sarvartha sadhike,<br>sharanye tryambake Gauri Narayani namostu te.',
+    meaning: 'Salutations to you, Narayani: the blessing in all that is blessed, giver of every good, refuge of all.'
+  },
+  {
+    src: 'Krishna Ashtakam', on: [3, 'Janmashtami'],
+    deva: 'वसुदेवसुतं देवं कंसचाणूरमर्दनम् ।<br>देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥',
+    translit: 'Vasudeva sutam devam Kamsa Chanura mardanam,<br>Devaki paramanandam Krishnam vande jagadgurum.',
+    meaning: 'I bow to Krishna, teacher of the world: son of Vasudeva, conqueror of Kamsa and Chanura, supreme joy of Devaki.'
+  },
+  {
+    src: 'Guru Stotram', on: [4, 'Guru Purnima', 'Dattatreya'],
+    deva: 'गुरुर्ब्रह्मा गुरुर्विष्णुर्गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥',
+    translit: 'Gurur Brahma gurur Vishnur gurur devo Maheshwarah,<br>guruh sakshat param brahma tasmai shri gurave namah.',
+    meaning: 'The guru is Brahma, Vishnu and Shiva. The guru is the Supreme itself. Salutations to that guru.'
+  },
+  {
+    src: 'Mahalakshmi Ashtakam', on: [5, 'Varamahalakshmi', 'Akshaya'],
+    deva: 'नमस्तेऽस्तु महामाये श्रीपीठे सुरपूजिते ।<br>शङ्खचक्रगदाहस्ते महालक्ष्मि नमोऽस्तु ते ॥',
+    translit: 'Namastestu mahamaye shripithe surapujite,<br>shankha chakra gada haste Mahalakshmi namostu te.',
+    meaning: 'Salutations to you, Mahalakshmi, worshipped by the gods, who hold the conch, the discus and the mace.'
+  },
+  {
+    src: 'Hanuman, Rama Raksha Stotram', on: [6, 'Hanuman'],
+    deva: 'मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।<br>वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥',
+    translit: 'Manojavam maruta tulya vegam jitendriyam buddhimatam varishtham,<br>vatatmajam vanarayutha mukhyam shri Rama dutam sharanam prapadye.',
+    meaning: 'I take refuge in the messenger of Rama: swift as thought and wind, master of the senses, wisest of the wise.'
+  },
+  {
+    src: 'Ganesha Prayer', on: ['Ganesha', 'Sankashti'],
+    deva: 'वक्रतुण्ड महाकाय सूर्यकोटिसमप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥',
+    translit: 'Vakratunda mahakaya suryakoti samaprabha,<br>nirvighnam kuru me deva sarvakaryeshu sarvada.',
+    meaning: 'Lord with the curved trunk, bright as ten million suns, keep all my work free of obstacles, always.'
+  },
+  {
+    src: 'Vishnu, Dvadashakshari Mantra', on: ['Ekadashi', 'Narasimha'],
+    deva: 'ॐ नमो भगवते वासुदेवाय ॥',
+    translit: 'Om namo bhagavate Vasudevaya.',
+    meaning: 'Salutations to Lord Vasudeva, who dwells in all.'
+  },
+  {
+    src: 'Rama Prayer', on: ['Rama Navami'],
+    deva: 'रामाय रामभद्राय रामचन्द्राय वेधसे ।<br>रघुनाथाय नाथाय सीतायाः पतये नमः ॥',
+    translit: 'Ramaya Ramabhadraya Ramachandraya vedhase,<br>Raghunathaya nathaya Sitayah pataye namah.',
+    meaning: 'Salutations to Rama, gentle as the moon, lord of the Raghus and husband of Sita.'
+  },
   {
     src: 'Bhagavad Gita 2.47',
     deva: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।',
@@ -515,12 +783,16 @@ function fitStage() {
   el('stage').style.transform = t;
   fitDock();
 }
-/* Fonts differ between the TV and a Mac, so shrink the dock text until the row fits. */
+/* Fonts differ between the TV and a Mac, so narrow the buttons, then their text, until the row fits. */
 function fitDock() {
   var dock = el('dock'), groups = dock.children, buttons = dock.getElementsByTagName('button');
-  for (var size = 18; size >= 14; size--) {
+  var tries = [[18, 13], [17, 11], [16, 10], [16, 8], [16, 6], [15, 6], [14, 5]];
+  for (var n = 0; n < tries.length; n++) {
     var used = 0, i;
-    for (i = 0; i < buttons.length; i++) buttons[i].style.fontSize = size + 'px';
+    for (i = 0; i < buttons.length; i++) {
+      buttons[i].style.fontSize = tries[n][0] + 'px';
+      buttons[i].style.paddingLeft = buttons[i].style.paddingRight = tries[n][1] + 'px';
+    }
     for (i = 0; i < groups.length; i++) used += groups[i].offsetWidth + 10;
     if (used <= 1192) return;
   }
@@ -565,36 +837,100 @@ function tick() {
   set('p-nak', NAKSHATRAS[ni]);
   set('p-nak-until', untilText(spanEnd(moonSidereal, ms, 360 / 27), NAKSHATRAS[(ni + 1) % 27], ms));
 
-  var sun = sunTimes(istDay(ms)), light = sun.set - sun.rise;
-  var rahu = sun.rise + (RAHU_SLOT[p.wd] - 1) * light / 8, abhijit = sun.rise + 7 * light / 15;
-  set('p-sr', istClock(sun.rise));
-  set('p-ss', istClock(sun.set));
-  showWindow('rahu', 'Rahu Kalam', rahu, rahu + light / 8, ms);
-  showWindow('ab', 'Abhijit Muhurat', abhijit, abhijit + light / 15, ms);
+  var day = dayPeriods(istDay(ms));
+  set('p-sr', istClock(day.rise));
+  set('p-ss', istClock(day.set));
+  showWindow('rahu', 'Rahu Kalam', day.rahu, ms);
+  showWindow('ab', 'Abhijit Muhurat', day.abhijit, ms);
   renderUpcoming(ms);
+  renderPanchangam(ms, day);
+  updateFeatured(ms, day);
 }
 
-function showWindow(id, label, start, end, ms) {
-  var active = ms >= start && ms < end;
+function isNow(range, ms) { return !!range && ms >= range[0] && ms < range[1]; }
+function showWindow(id, label, range, ms) {
+  var active = isNow(range, ms);
   set('l-' + id, label + (active ? ' &middot; now' : ''));
-  set('p-' + id, istRange(start, end));
+  set('p-' + id, range ? istRange(range[0], range[1]) : 'None on Wednesdays');
   el('p-' + id).className = 'p-val' + (active ? ' now' : '');
+}
+
+function limbRow(label, name, until) {
+  return '<div class="pg-row"><div class="pg-label">' + label + '</div><div class="pg-name">' + name +
+    '</div><div class="pg-until">' + until + '</div></div>';
+}
+function timeCell(label, text, active) {
+  return '<div class="pg-time"><span class="p-label">' + label + (active ? ' &middot; now' : '') + '</span><span class="p-val' +
+    (active ? ' now' : '') + '">' + text + '</span></div>';
+}
+var agendaDay = -1;
+function renderPanchangam(ms, today) {
+  var ti = tithiIndex(ms), ni = nakshatraIndex(ms), yi = yogaIndex(ms), ki = karanaIndex(ms), wd = istParts(ms).wd;
+  set('pg-year', samvatsaraName(ms) + ' Samvatsara &middot; ' + ayanaName(ms) + ' &middot; ' + rituName(ms) + ' Ritu');
+  set('pg-masa', masaName(ms) + ' Masa, ' + (ti < 15 ? 'Shukla' : 'Krishna') + ' Paksha');
+  set('pg-limbs', limbRow('Vara', VARAS[wd], WEEKDAYS[wd]) +
+    limbRow('Tithi', tithiName(ti).replace(/^(Shukla|Krishna) /, ''), untilText(spanEnd(elongation, ms, 12), tithiName(ti + 1).replace(/^(Shukla|Krishna) /, ''), ms)) +
+    limbRow('Nakshatra', NAKSHATRAS[ni], untilText(spanEnd(moonSidereal, ms, 360 / 27), NAKSHATRAS[(ni + 1) % 27], ms)) +
+    limbRow('Yoga', YOGAS[yi], untilText(spanEnd(yogaAngle, ms, 360 / 27), YOGAS[(yi + 1) % 27], ms)) +
+    limbRow('Karana', karanaName(ki), untilText(spanEnd(elongation, ms, 6), karanaName(ki + 1), ms)));
+
+  /* After sunset the family is planning tomorrow, so show tomorrow's times. */
+  var evening = ms >= today.set, n = istDay(ms) + (evening ? 1 : 0), d = evening ? dayPeriods(n) : today, moon = dayMoonRise(n);
+  set('pg-times-title', (evening ? 'Tomorrow, ' : 'Today, ') + dayText(n));
+  function range(label, r) { return timeCell(label, r ? istRange(r[0], r[1]) : 'None on Wednesdays', isNow(r, ms)); }
+  set('pg-times', timeCell('Sunrise', istClock(d.rise)) + timeCell('Sunset', istClock(d.set)) +
+    range('Brahma Muhurta', d.brahma) + timeCell('Moonrise', moon === null ? 'Before sunrise' : istClock(moon)) +
+    range('Abhijit', d.abhijit) + range('Rahu Kalam', d.rahu) + range('Yamaganda', d.yamaganda) + range('Gulika', d.gulika));
+
+  if (agendaDay === istDay(ms)) return;
+  agendaDay = istDay(ms);
+  var list = agenda(ms, 9), html = '';
+  for (var i = 0; i < list.length; i++) {
+    var o = list[i];
+    html += eventRow(o, o.moonrise ? ' &middot; moonrise ' + istClock(o.moonrise) : o.range ? ' &middot; ' + istRange(o.range[0], o.range[1]) : '');
+  }
+  set('agenda', html);
+}
+function eventRow(o, note) {
+  return '<div class="u-row' + (o.inDays === 0 ? ' today' : '') + '"><div><div class="u-name">' + o.name +
+    '</div><div class="u-date">' + (note ? dayText(o.day).replace(/^(...)\w*( \d+ ...)\w*/, '$1$2') : dayText(o.day)) + note +
+    (o.vaishnava ? ' (Vaishnava ' + dayText(o.vaishnava).split(' ')[1] + ')' : '') + '</div></div><div class="u-when">' +
+    (o.inDays === 0 ? 'Today' : o.inDays === 1 ? 'Tomorrow' : 'in ' + o.inDays + ' days') + '</div></div>';
 }
 
 function renderUpcoming(ms) {
   var list = upcoming(ms, 3), html = '';
-  for (var i = 0; i < list.length; i++) {
-    var o = list[i];
-    html += '<div class="u-row' + (o.inDays === 0 ? ' today' : '') + '"><div><div class="u-name">' + o.name +
-      '</div><div class="u-date">' + dayText(o.day) + (o.vaishnava ? ' (Vaishnava ' + dayText(o.vaishnava).split(' ')[1] + ')' : '') +
-      '</div></div><div class="u-when">' + (o.inDays === 0 ? 'Today' : o.inDays === 1 ? 'Tomorrow' : 'in ' + o.inDays + ' days') + '</div></div>';
-  }
+  for (var i = 0; i < list.length; i++) html += eventRow(list[i], '');
   set('upcoming', html);
   el('upcoming-card').style.display = list.length ? '' : 'none';
 }
 
-var shlokaIdx = (new Date().getDate()) % SHLOKAS.length;
+var shlokaIdx = 0, featuredIdx = -1, wanderIdx = 0;
 var currentMode = 'home';
+
+/* The verse for this hour: lamp and dawn prayers first, then today's festival or fast, then the weekday. */
+function featuredFor(ms, day) {
+  var today = agenda(ms, 6), keys = [], i, j, k;
+  if (ms >= day.brahma[0] && ms < day.rise + 5400000) keys.push('dawn');
+  if (ms >= day.set - 900000 && ms < day.set + 4500000) keys.push('dusk');
+  for (i = 0; i < today.length; i++) if (today[i].inDays === 0) keys.push(today[i].name);
+  keys.push(istParts(ms).wd);
+  for (k = 0; k < keys.length; k++) {
+    for (i = 0; i < SHLOKAS.length; i++) {
+      var on = SHLOKAS[i].on || [];
+      for (j = 0; j < on.length; j++) {
+        if (on[j] === keys[k] || (typeof on[j] === 'string' && typeof keys[k] === 'string' && keys[k].indexOf(on[j]) >= 0)) return i;
+      }
+    }
+  }
+  return 0;
+}
+function updateFeatured(ms, day) {
+  var idx = featuredFor(ms, day);
+  if (idx === featuredIdx) return;
+  featuredIdx = idx;
+  showShloka(idx);
+}
 
 function renderShloka() {
   var s = SHLOKAS[shlokaIdx];
@@ -609,8 +945,21 @@ function renderShloka() {
   set('shloka-translit', s.translit);
   set('shloka-meaning', s.meaning);
 }
-function nextShloka() { shlokaIdx = (shlokaIdx + 1) % SHLOKAS.length; renderShloka(); }
-function prevShloka() { shlokaIdx = (shlokaIdx - 1 + SHLOKAS.length) % SHLOKAS.length; renderShloka(); }
+/* Verses change every two minutes, returning to the featured one each time in between. */
+var verseTimer = null;
+function showShloka(i) {
+  shlokaIdx = mod(i, SHLOKAS.length);
+  renderShloka();
+  clearInterval(verseTimer);
+  verseTimer = setInterval(rotateVerse, 120000);
+}
+function rotateVerse() {
+  if (shlokaIdx !== featuredIdx) { showShloka(featuredIdx); return; }
+  do { wanderIdx = (wanderIdx + 1) % SHLOKAS.length; } while (wanderIdx === featuredIdx);
+  showShloka(wanderIdx);
+}
+function nextShloka() { showShloka(shlokaIdx + 1); }
+function prevShloka() { showShloka(shlokaIdx - 1); }
 
 function buildMandala() {
   var outer = document.getElementById('lotus-outer');
@@ -640,7 +989,7 @@ function buildMandala() {
 }
 
 
-var MODES = ['home', 'mandala', 'pranayama', 'shlokas'];
+var MODES = ['home', 'panchangam', 'shlokas', 'yoga', 'pranayama', 'mandala'];
 function setMode(mode) {
   currentMode = mode;
   history.replaceState(null, '', '#' + mode); /* a reload returns to the same mode */
@@ -651,6 +1000,7 @@ function setMode(mode) {
   }
   el('bg').className = (mode === 'home') ? '' : ('mode-' + mode);
   if (mode === 'pranayama') { startBreath(); } else { stopBreath(); }
+  if (mode === 'yoga') { startYoga(); } else { stopYoga(); }
 }
 
 /* Pranayama: each step is [phase, seconds, orb scale, nostril]. */
@@ -731,6 +1081,151 @@ function startBreath() {
     if (stepIdx === 0) cycleNum += 1;
     applyBreathStep();
   }, 1000);
+}
+
+/* Gentle seated yoga. A figure is a set of joints on a 400x432 drawing; each step of a pose moves to the
+   joints it names, over its seconds, while showing its cue. A pose repeats until about 40 seconds have passed. */
+var FRONT = { head: [200, 86], nose: [200, 92], neck: [200, 128], sp: [200, 190], hip: [200, 248], ls: [164, 148], rs: [236, 148],
+  le: [146, 202], lw: [166, 254], re: [254, 202], rw: [234, 254], lh: [180, 258], rh: [220, 258], lk: [166, 300], rk: [234, 300],
+  lf: [166, 396], rf: [234, 396] };
+var SIDE = { head: [192, 84], nose: [214, 88], neck: [186, 126], sp: [182, 190], hip: [180, 252], ls: [186, 146], rs: [186, 146],
+  le: [214, 202], lw: [258, 246], re: [214, 202], rw: [258, 246], lh: [182, 262], rh: [182, 262], lk: [274, 268], rk: [274, 268],
+  lf: [274, 392], rf: [274, 392] };
+var LEAN = { head: [246, 94], nose: [247, 100], neck: [230, 132], sp: [212, 192], ls: [194, 142], rs: [264, 164],
+  le: [206, 84], lw: [262, 44], re: [276, 214], rw: [262, 262] };
+var TWIST = { nose: [213, 90], sp: [204, 190], ls: [172, 144], rs: [228, 154], le: [178, 208], lw: [226, 270], re: [262, 200], rw: [272, 252] };
+function mirror(pose) { /* swap left and right */
+  var out = {};
+  for (var k in pose) {
+    var other = k.charAt(0) === 'l' ? 'r' + k.slice(1) : k.charAt(0) === 'r' ? 'l' + k.slice(1) : k;
+    out[other] = [400 - pose[k][0], pose[k][1]];
+  }
+  return out;
+}
+function elbows(x, y) { return { le: [x, y], re: [400 - x, y], lw: [164, 142], rw: [236, 142] }; }
+var ARMS_OUT = { le: [116, 154], lw: [62, 146], re: [284, 154], rw: [338, 146] };
+var YOGA = [
+  { name: 'Sit tall', sanskrit: 'Sukhasana', base: FRONT,
+    how: 'Feet flat on the floor, hands on your thighs. Let the shoulders drop and the back grow long.',
+    steps: [[{ head: [200, 80], nose: [200, 86], neck: [200, 123], ls: [161, 142], rs: [239, 142] }, 4, 'Breathe in'], [{}, 6, 'Breathe out']] },
+  { name: 'Neck turns', sanskrit: 'Griva Sanchalana', base: FRONT,
+    how: 'Keep the shoulders still. Turn the head only as far as is easy, with the chin level.',
+    steps: [[{ nose: [184, 91], head: [197, 86] }, 4, 'Turn to one side'], [{}, 3, 'Back to the centre'],
+      [{ nose: [216, 91], head: [203, 86] }, 4, 'Turn to the other side'], [{}, 3, 'Back to the centre']] },
+  { name: 'Elbow circles', sanskrit: 'Skandha Chakra', base: FRONT,
+    how: 'Rest your fingertips on your shoulders. Draw slow circles with the elbows.',
+    steps: [[elbows(120, 184), 2, 'Circle the elbows'], [elbows(104, 142), 2, 'Circle the elbows'],
+      [elbows(126, 100), 2, 'Circle the elbows'], [elbows(142, 176), 2, 'Circle the elbows']] },
+  { name: 'Arms overhead', sanskrit: 'Urdhva Hastasana', base: FRONT,
+    how: 'Sweep the arms out to the sides and up as you breathe in. Lower them as you breathe out. Halfway up is fine.',
+    steps: [[ARMS_OUT, 2, 'Breathe in, arms up'], [{ le: [146, 92], lw: [170, 36], re: [254, 92], rw: [230, 36] }, 2, 'Breathe in, arms up'],
+      [ARMS_OUT, 3, 'Breathe out, arms down'], [{}, 3, 'Breathe out, arms down']] },
+  { name: 'Side stretch', sanskrit: 'Parshva Sukhasana', base: FRONT,
+    how: 'Hold the chair with one hand. Reach the other arm up and over, with both hips staying on the seat.',
+    steps: [[LEAN, 5, 'Reach over'], [{}, 4, 'Back to the centre'], [mirror(LEAN), 5, 'Other side'], [{}, 4, 'Back to the centre']] },
+  { name: 'Round and lift', sanskrit: 'Marjari Bitilasana', base: SIDE,
+    how: 'Hands on your knees. Lift the chest as you breathe in. Round the back and lower the chin as you breathe out.',
+    steps: [[{ head: [206, 78], nose: [226, 72], neck: [196, 120], sp: [204, 192], ls: [198, 142], rs: [198, 142] }, 4, 'Breathe in, lift the chest'],
+      [{ head: [222, 116], nose: [238, 132], neck: [194, 138], sp: [150, 194], ls: [196, 156], rs: [196, 156], le: [220, 208], re: [220, 208] }, 5, 'Breathe out, round the back']] },
+  { name: 'Gentle twist', sanskrit: 'Parivritta Sukhasana', base: FRONT,
+    how: 'One hand on the opposite knee, the other on the chair. Turn from the waist, without pulling.',
+    steps: [[TWIST, 5, 'Turn slowly'], [{}, 4, 'Back to the centre'], [mirror(TWIST), 5, 'Turn the other way'], [{}, 4, 'Back to the centre']] },
+  { name: 'Leg stretch', sanskrit: 'Janu Naman', base: SIDE,
+    how: 'Hold the sides of the seat. Straighten one leg, pause, and lower it. Lift only as high as is comfortable.',
+    steps: [[{ rf: [386, 286], rk: [276, 264] }, 4, 'Straighten one leg'], [{}, 4, 'Lower it'],
+      [{ lf: [386, 286], lk: [276, 264] }, 4, 'Now the other leg'], [{}, 4, 'Lower it']],
+    hold: { le: [192, 206], lw: [200, 260], re: [192, 206], rw: [200, 260] } },
+  { name: 'Namaste', sanskrit: 'Anjali Mudra', base: FRONT,
+    how: 'Bring the palms together at the heart. Close your eyes and let the breath settle.',
+    steps: [[{}, 5, 'Breathe in'], [{}, 6, 'Breathe out']],
+    hold: { le: [146, 206], lw: [195, 176], re: [254, 206], rw: [205, 176] } }
+];
+var yogaIdx = 0, yogaTimer = null, yogaFrom = null, yogaStep = 0, yogaStepSec = 0, yogaSec = 0, yogaLen = 0, yogaAt = 0, yogaPaused = false;
+
+function yogaJoints(pose, step) {
+  var out = {}, k;
+  for (k in pose.base) out[k] = pose.base[k];
+  for (k in pose.hold || {}) out[k] = pose.hold[k];
+  for (k in step) out[k] = step[k];
+  return out;
+}
+function drawYoga(j, side) {
+  function line() {
+    var d = '';
+    for (var i = 0; i < arguments.length; i++) d += (i ? ' L' : 'M') + j[arguments[i]][0].toFixed(1) + ',' + j[arguments[i]][1].toFixed(1);
+    return d + ' ';
+  }
+  function put(id, d) { el(id).setAttribute('d', d); }
+  put('y-chair', side ? 'M142,120 L142,276 L252,276 M146,276 L142,404 M248,276 L252,404' :
+    'M138,116 L262,116 L262,276 L138,276 Z M138,276 L132,404 M262,276 L268,404');
+  put('y-far', side ? line('rh', 'rk', 'rf') : '');
+  put('y-near', side ? line('lh', 'lk', 'lf') : line('lh', 'lk', 'lf') + line('rh', 'rk', 'rf'));
+  put('y-torso', 'M' + j.neck[0].toFixed(1) + ',' + (j.neck[1] + 24).toFixed(1) + ' Q' + j.sp[0].toFixed(1) + ',' + j.sp[1].toFixed(1) +
+    ' ' + j.hip[0] + ',' + j.hip[1]);
+  put('y-shoulders', side ? line('neck', 'head') : line('ls', 'rs') + line('neck', 'head'));
+  put('y-arms', line('ls', 'le', 'lw') + line('rs', 're', 'rw'));
+  el('y-head').setAttribute('cx', j.head[0]); el('y-head').setAttribute('cy', j.head[1]);
+  var x = j.nose[0], y = (j.nose[1] - 6).toFixed(1); /* zero-length strokes draw as round dots */
+  function dot(at) { return 'M' + at.toFixed(1) + ',' + y + ' l0.1,0 '; }
+  put('y-eyes', side ? dot(x - 6) : dot(x - 10) + dot(x + 10));
+}
+function yogaGo(i) {
+  yogaIdx = mod(i, YOGA.length);
+  var pose = YOGA[yogaIdx], cycle = 0;
+  for (var n = 0; n < pose.steps.length; n++) cycle += pose.steps[n][1];
+  yogaLen = cycle * Math.ceil(40 / cycle);
+  yogaSec = yogaStep = yogaStepSec = 0;
+  yogaFrom = yogaJoints(pose, pose.steps[pose.steps.length - 1][0]);
+  set('yoga-step', 'Seated yoga &middot; ' + (yogaIdx + 1) + ' of ' + YOGA.length);
+  set('yoga-name', pose.name);
+  set('yoga-sanskrit', pose.sanskrit);
+  set('yoga-how', pose.how);
+  set('yoga-cue', pose.steps[0][2]);
+  el('yoga-fill').style.width = '0';
+  drawYoga(yogaFrom, pose.base === SIDE);
+  setYogaPaused(false);
+  playChime();
+}
+function yogaTick() {
+  var t = new Date().getTime(), dt = Math.min(t - yogaAt, 500) / 1000;
+  yogaAt = t;
+  if (yogaPaused) return;
+  var pose = YOGA[yogaIdx], step = pose.steps[yogaStep], to = yogaJoints(pose, step[0]);
+  yogaSec += dt;
+  yogaStepSec += dt;
+  if (yogaStepSec >= step[1]) {
+    if (yogaSec >= yogaLen - 0.3 && yogaStep === pose.steps.length - 1) {
+      if (yogaIdx < YOGA.length - 1) { yogaGo(yogaIdx + 1); return; }
+      drawYoga(to, pose.base === SIDE);
+      setYogaPaused(true);
+      set('yoga-cue', 'Om Shanti. All done.');
+      set('yoga-pause', 'Start again');
+      el('yoga-fill').style.width = '100%';
+      return;
+    }
+    yogaStepSec -= step[1];
+    yogaFrom = to;
+    yogaStep = (yogaStep + 1) % pose.steps.length;
+    step = pose.steps[yogaStep];
+    to = yogaJoints(pose, step[0]);
+    set('yoga-cue', step[2]);
+  }
+  var x = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, yogaStepSec / step[1])), j = {};
+  for (var k in to) j[k] = [yogaFrom[k][0] + (to[k][0] - yogaFrom[k][0]) * x, yogaFrom[k][1] + (to[k][1] - yogaFrom[k][1]) * x];
+  drawYoga(j, pose.base === SIDE);
+  el('yoga-fill').style.width = Math.min(100, yogaSec / yogaLen * 100).toFixed(1) + '%';
+}
+function setYogaPaused(on) { yogaPaused = on; set('yoga-pause', on ? 'Continue' : 'Pause'); }
+function yogaPause() {
+  if (el('yoga-pause').innerHTML === 'Start again') { yogaGo(0); return; }
+  setYogaPaused(!yogaPaused);
+}
+function stopYoga() { if (yogaTimer) { clearInterval(yogaTimer); yogaTimer = null; } }
+function startYoga() {
+  stopYoga();
+  yogaAt = new Date().getTime();
+  yogaGo(0);
+  yogaTimer = setInterval(yogaTick, 50);
 }
 
 /* Server calls */
@@ -823,7 +1318,7 @@ function checkForUpdate() {
     if (pageText === null) { pageText = text; return; }
     if (text === pageText) { pendingText = null; return; }
     if (text !== pendingText) { pendingText = text; return; }
-    if (currentMode !== 'pranayama') location.reload();
+    if (currentMode !== 'pranayama' && currentMode !== 'yoga') location.reload();
   });
 }
 
@@ -845,7 +1340,6 @@ window.onresize = fitStage;
 fitStage();
 buildMandala();
 buildBreathControls();
-renderShloka();
 tick();
 function modeFromHash() {
   var mode = location.hash.slice(1);
@@ -859,7 +1353,6 @@ checkForUpdate();
 setInterval(tick, 1000);
 setInterval(refreshStatus, 30000);
 setInterval(refreshWeather, 600000);
-setInterval(nextShloka, 120000);
 </script>
 </body>
 </html>
