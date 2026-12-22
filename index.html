@@ -21,7 +21,7 @@
     background: radial-gradient(circle at 18% 20%, #2a1c15 0%, #100c0e 52%, #060507 100%);
   }
   #bg.mode-mandala { background: radial-gradient(circle at 50% 48%, #1e1828 0%, #0c0a12 58%, #050408 100%); }
-  #bg.mode-pranayama, #bg.mode-yoga { background: radial-gradient(circle at 50% 48%, #15211e 0%, #0a0f0e 58%, #040706 100%); }
+  #bg.mode-pranayama { background: radial-gradient(circle at 50% 48%, #15211e 0%, #0a0f0e 58%, #040706 100%); }
   #bg.mode-shlokas { background: radial-gradient(circle at 50% 35%, #261b12 0%, #0e0b09 62%, #060504 100%); }
 
   #stage {
@@ -102,20 +102,6 @@
   .pg-time { width: 322px; display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; }
   .pg-time .p-label { font-size: 17px; }
   .pg-right .u-row { padding: 5px 0; }
-
-  /* Yoga */
-  #view-yoga { justify-content: center; align-items: center; }
-  .yoga-figure { width: 500px; height: 540px; }
-  .yoga-text { width: 600px; margin-left: 50px; }
-  #yoga-step { font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; color: #dfb264; }
-  #yoga-name { margin-top: 8px; font-size: 46px; line-height: 1.15; color: #f8f2e6; }
-  #yoga-sanskrit { margin-top: 4px; font-size: 25px; font-style: italic; color: #e8c27a; }
-  #yoga-how { margin-top: 18px; min-height: 102px; font-size: 25px; line-height: 1.35; color: #e6ddcb; }
-  #yoga-cue { margin-top: 18px; font-size: 36px; color: #ffd58a; min-height: 44px; }
-  .yoga-bar { margin-top: 16px; width: 560px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); }
-  #yoga-fill { width: 0; height: 8px; border-radius: 4px; background: #e6bc70; }
-  .yoga-nav { margin-top: 24px; margin-left: -5px; display: flex; }
-  .yoga-care { margin-top: 20px; font-size: 18px; color: #bcc6bb; }
 
   /* Mandala */
   #view-mandala { flex-direction: column; justify-content: center; align-items: center; }
@@ -266,39 +252,6 @@
     </div>
   </div>
 
-  <!-- YOGA -->
-  <div class="view" id="view-yoga">
-    <svg class="yoga-figure" viewBox="0 0 400 432">
-      <g fill="none" stroke="#8a7a5c" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path id="y-chair"/>
-      </g>
-      <path d="M50,408 L350,408" stroke="#e4bc72" stroke-opacity="0.25" stroke-width="2"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path id="y-far" stroke="#a9814a" stroke-width="21"/>
-        <path id="y-torso" stroke="#d9a95a" stroke-width="54"/>
-        <path id="y-shoulders" stroke="#d9a95a" stroke-width="26"/>
-        <path id="y-near" stroke="#e8bd72" stroke-width="21"/>
-        <path id="y-arms" stroke="#f6d899" stroke-width="16"/>
-      </g>
-      <circle id="y-head" r="29" fill="#f0c980"/>
-      <path id="y-eyes" stroke="#7a5220" stroke-width="7" stroke-linecap="round"/>
-    </svg>
-    <div class="yoga-text">
-      <div id="yoga-step" class="sans"></div>
-      <div id="yoga-name"></div>
-      <div id="yoga-sanskrit"></div>
-      <div id="yoga-how" class="sans"></div>
-      <div id="yoga-cue"></div>
-      <div class="yoga-bar"><div id="yoga-fill"></div></div>
-      <div class="yoga-nav sans">
-        <button class="pill-btn" onclick="yogaGo(yogaIdx - 1)">&larr; Back</button>
-        <button class="pill-btn" id="yoga-pause" onclick="yogaPause()">Pause</button>
-        <button class="pill-btn" onclick="yogaGo(yogaIdx + 1)">Next &rarr;</button>
-      </div>
-      <div class="yoga-care sans">Use a steady chair without wheels. Move gently, and stop if anything hurts.</div>
-    </div>
-  </div>
-
   <!-- 2. MANDALA -->
   <div class="view" id="view-mandala">
     <div class="mandala-stage">
@@ -361,7 +314,6 @@
       <button class="dock-btn active" id="tab-home" onclick="setMode('home')">Sanctuary</button>
       <button class="dock-btn" id="tab-panchangam" onclick="setMode('panchangam')">Panchangam</button>
       <button class="dock-btn" id="tab-shlokas" onclick="setMode('shlokas')">Shlokas</button>
-      <button class="dock-btn" id="tab-yoga" onclick="setMode('yoga')">Yoga</button>
       <button class="dock-btn" id="tab-pranayama" onclick="setMode('pranayama')">Pranayama</button>
       <button class="dock-btn" id="tab-mandala" onclick="setMode('mandala')">Mandala</button>
     </div>
@@ -989,7 +941,7 @@ function buildMandala() {
 }
 
 
-var MODES = ['home', 'panchangam', 'shlokas', 'yoga', 'pranayama', 'mandala'];
+var MODES = ['home', 'panchangam', 'shlokas', 'pranayama', 'mandala'];
 function setMode(mode) {
   currentMode = mode;
   history.replaceState(null, '', '#' + mode); /* a reload returns to the same mode */
@@ -1000,7 +952,6 @@ function setMode(mode) {
   }
   el('bg').className = (mode === 'home') ? '' : ('mode-' + mode);
   if (mode === 'pranayama') { startBreath(); } else { stopBreath(); }
-  if (mode === 'yoga') { startYoga(); } else { stopYoga(); }
 }
 
 /* Pranayama: each step is [phase, seconds, orb scale, nostril]. */
@@ -1081,151 +1032,6 @@ function startBreath() {
     if (stepIdx === 0) cycleNum += 1;
     applyBreathStep();
   }, 1000);
-}
-
-/* Gentle seated yoga. A figure is a set of joints on a 400x432 drawing; each step of a pose moves to the
-   joints it names, over its seconds, while showing its cue. A pose repeats until about 40 seconds have passed. */
-var FRONT = { head: [200, 86], nose: [200, 92], neck: [200, 128], sp: [200, 190], hip: [200, 248], ls: [164, 148], rs: [236, 148],
-  le: [146, 202], lw: [166, 254], re: [254, 202], rw: [234, 254], lh: [180, 258], rh: [220, 258], lk: [166, 300], rk: [234, 300],
-  lf: [166, 396], rf: [234, 396] };
-var SIDE = { head: [192, 84], nose: [214, 88], neck: [186, 126], sp: [182, 190], hip: [180, 252], ls: [186, 146], rs: [186, 146],
-  le: [214, 202], lw: [258, 246], re: [214, 202], rw: [258, 246], lh: [182, 262], rh: [182, 262], lk: [274, 268], rk: [274, 268],
-  lf: [274, 392], rf: [274, 392] };
-var LEAN = { head: [246, 94], nose: [247, 100], neck: [230, 132], sp: [212, 192], ls: [194, 142], rs: [264, 164],
-  le: [206, 84], lw: [262, 44], re: [276, 214], rw: [262, 262] };
-var TWIST = { nose: [213, 90], sp: [204, 190], ls: [172, 144], rs: [228, 154], le: [178, 208], lw: [226, 270], re: [262, 200], rw: [272, 252] };
-function mirror(pose) { /* swap left and right */
-  var out = {};
-  for (var k in pose) {
-    var other = k.charAt(0) === 'l' ? 'r' + k.slice(1) : k.charAt(0) === 'r' ? 'l' + k.slice(1) : k;
-    out[other] = [400 - pose[k][0], pose[k][1]];
-  }
-  return out;
-}
-function elbows(x, y) { return { le: [x, y], re: [400 - x, y], lw: [164, 142], rw: [236, 142] }; }
-var ARMS_OUT = { le: [116, 154], lw: [62, 146], re: [284, 154], rw: [338, 146] };
-var YOGA = [
-  { name: 'Sit tall', sanskrit: 'Sukhasana', base: FRONT,
-    how: 'Feet flat on the floor, hands on your thighs. Let the shoulders drop and the back grow long.',
-    steps: [[{ head: [200, 80], nose: [200, 86], neck: [200, 123], ls: [161, 142], rs: [239, 142] }, 4, 'Breathe in'], [{}, 6, 'Breathe out']] },
-  { name: 'Neck turns', sanskrit: 'Griva Sanchalana', base: FRONT,
-    how: 'Keep the shoulders still. Turn the head only as far as is easy, with the chin level.',
-    steps: [[{ nose: [184, 91], head: [197, 86] }, 4, 'Turn to one side'], [{}, 3, 'Back to the centre'],
-      [{ nose: [216, 91], head: [203, 86] }, 4, 'Turn to the other side'], [{}, 3, 'Back to the centre']] },
-  { name: 'Elbow circles', sanskrit: 'Skandha Chakra', base: FRONT,
-    how: 'Rest your fingertips on your shoulders. Draw slow circles with the elbows.',
-    steps: [[elbows(120, 184), 2, 'Circle the elbows'], [elbows(104, 142), 2, 'Circle the elbows'],
-      [elbows(126, 100), 2, 'Circle the elbows'], [elbows(142, 176), 2, 'Circle the elbows']] },
-  { name: 'Arms overhead', sanskrit: 'Urdhva Hastasana', base: FRONT,
-    how: 'Sweep the arms out to the sides and up as you breathe in. Lower them as you breathe out. Halfway up is fine.',
-    steps: [[ARMS_OUT, 2, 'Breathe in, arms up'], [{ le: [146, 92], lw: [170, 36], re: [254, 92], rw: [230, 36] }, 2, 'Breathe in, arms up'],
-      [ARMS_OUT, 3, 'Breathe out, arms down'], [{}, 3, 'Breathe out, arms down']] },
-  { name: 'Side stretch', sanskrit: 'Parshva Sukhasana', base: FRONT,
-    how: 'Hold the chair with one hand. Reach the other arm up and over, with both hips staying on the seat.',
-    steps: [[LEAN, 5, 'Reach over'], [{}, 4, 'Back to the centre'], [mirror(LEAN), 5, 'Other side'], [{}, 4, 'Back to the centre']] },
-  { name: 'Round and lift', sanskrit: 'Marjari Bitilasana', base: SIDE,
-    how: 'Hands on your knees. Lift the chest as you breathe in. Round the back and lower the chin as you breathe out.',
-    steps: [[{ head: [206, 78], nose: [226, 72], neck: [196, 120], sp: [204, 192], ls: [198, 142], rs: [198, 142] }, 4, 'Breathe in, lift the chest'],
-      [{ head: [222, 116], nose: [238, 132], neck: [194, 138], sp: [150, 194], ls: [196, 156], rs: [196, 156], le: [220, 208], re: [220, 208] }, 5, 'Breathe out, round the back']] },
-  { name: 'Gentle twist', sanskrit: 'Parivritta Sukhasana', base: FRONT,
-    how: 'One hand on the opposite knee, the other on the chair. Turn from the waist, without pulling.',
-    steps: [[TWIST, 5, 'Turn slowly'], [{}, 4, 'Back to the centre'], [mirror(TWIST), 5, 'Turn the other way'], [{}, 4, 'Back to the centre']] },
-  { name: 'Leg stretch', sanskrit: 'Janu Naman', base: SIDE,
-    how: 'Hold the sides of the seat. Straighten one leg, pause, and lower it. Lift only as high as is comfortable.',
-    steps: [[{ rf: [386, 286], rk: [276, 264] }, 4, 'Straighten one leg'], [{}, 4, 'Lower it'],
-      [{ lf: [386, 286], lk: [276, 264] }, 4, 'Now the other leg'], [{}, 4, 'Lower it']],
-    hold: { le: [192, 206], lw: [200, 260], re: [192, 206], rw: [200, 260] } },
-  { name: 'Namaste', sanskrit: 'Anjali Mudra', base: FRONT,
-    how: 'Bring the palms together at the heart. Close your eyes and let the breath settle.',
-    steps: [[{}, 5, 'Breathe in'], [{}, 6, 'Breathe out']],
-    hold: { le: [146, 206], lw: [195, 176], re: [254, 206], rw: [205, 176] } }
-];
-var yogaIdx = 0, yogaTimer = null, yogaFrom = null, yogaStep = 0, yogaStepSec = 0, yogaSec = 0, yogaLen = 0, yogaAt = 0, yogaPaused = false;
-
-function yogaJoints(pose, step) {
-  var out = {}, k;
-  for (k in pose.base) out[k] = pose.base[k];
-  for (k in pose.hold || {}) out[k] = pose.hold[k];
-  for (k in step) out[k] = step[k];
-  return out;
-}
-function drawYoga(j, side) {
-  function line() {
-    var d = '';
-    for (var i = 0; i < arguments.length; i++) d += (i ? ' L' : 'M') + j[arguments[i]][0].toFixed(1) + ',' + j[arguments[i]][1].toFixed(1);
-    return d + ' ';
-  }
-  function put(id, d) { el(id).setAttribute('d', d); }
-  put('y-chair', side ? 'M142,120 L142,276 L252,276 M146,276 L142,404 M248,276 L252,404' :
-    'M138,116 L262,116 L262,276 L138,276 Z M138,276 L132,404 M262,276 L268,404');
-  put('y-far', side ? line('rh', 'rk', 'rf') : '');
-  put('y-near', side ? line('lh', 'lk', 'lf') : line('lh', 'lk', 'lf') + line('rh', 'rk', 'rf'));
-  put('y-torso', 'M' + j.neck[0].toFixed(1) + ',' + (j.neck[1] + 24).toFixed(1) + ' Q' + j.sp[0].toFixed(1) + ',' + j.sp[1].toFixed(1) +
-    ' ' + j.hip[0] + ',' + j.hip[1]);
-  put('y-shoulders', side ? line('neck', 'head') : line('ls', 'rs') + line('neck', 'head'));
-  put('y-arms', line('ls', 'le', 'lw') + line('rs', 're', 'rw'));
-  el('y-head').setAttribute('cx', j.head[0]); el('y-head').setAttribute('cy', j.head[1]);
-  var x = j.nose[0], y = (j.nose[1] - 6).toFixed(1); /* zero-length strokes draw as round dots */
-  function dot(at) { return 'M' + at.toFixed(1) + ',' + y + ' l0.1,0 '; }
-  put('y-eyes', side ? dot(x - 6) : dot(x - 10) + dot(x + 10));
-}
-function yogaGo(i) {
-  yogaIdx = mod(i, YOGA.length);
-  var pose = YOGA[yogaIdx], cycle = 0;
-  for (var n = 0; n < pose.steps.length; n++) cycle += pose.steps[n][1];
-  yogaLen = cycle * Math.ceil(40 / cycle);
-  yogaSec = yogaStep = yogaStepSec = 0;
-  yogaFrom = yogaJoints(pose, pose.steps[pose.steps.length - 1][0]);
-  set('yoga-step', 'Seated yoga &middot; ' + (yogaIdx + 1) + ' of ' + YOGA.length);
-  set('yoga-name', pose.name);
-  set('yoga-sanskrit', pose.sanskrit);
-  set('yoga-how', pose.how);
-  set('yoga-cue', pose.steps[0][2]);
-  el('yoga-fill').style.width = '0';
-  drawYoga(yogaFrom, pose.base === SIDE);
-  setYogaPaused(false);
-  playChime();
-}
-function yogaTick() {
-  var t = new Date().getTime(), dt = Math.min(t - yogaAt, 500) / 1000;
-  yogaAt = t;
-  if (yogaPaused) return;
-  var pose = YOGA[yogaIdx], step = pose.steps[yogaStep], to = yogaJoints(pose, step[0]);
-  yogaSec += dt;
-  yogaStepSec += dt;
-  if (yogaStepSec >= step[1]) {
-    if (yogaSec >= yogaLen - 0.3 && yogaStep === pose.steps.length - 1) {
-      if (yogaIdx < YOGA.length - 1) { yogaGo(yogaIdx + 1); return; }
-      drawYoga(to, pose.base === SIDE);
-      setYogaPaused(true);
-      set('yoga-cue', 'Om Shanti. All done.');
-      set('yoga-pause', 'Start again');
-      el('yoga-fill').style.width = '100%';
-      return;
-    }
-    yogaStepSec -= step[1];
-    yogaFrom = to;
-    yogaStep = (yogaStep + 1) % pose.steps.length;
-    step = pose.steps[yogaStep];
-    to = yogaJoints(pose, step[0]);
-    set('yoga-cue', step[2]);
-  }
-  var x = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, yogaStepSec / step[1])), j = {};
-  for (var k in to) j[k] = [yogaFrom[k][0] + (to[k][0] - yogaFrom[k][0]) * x, yogaFrom[k][1] + (to[k][1] - yogaFrom[k][1]) * x];
-  drawYoga(j, pose.base === SIDE);
-  el('yoga-fill').style.width = Math.min(100, yogaSec / yogaLen * 100).toFixed(1) + '%';
-}
-function setYogaPaused(on) { yogaPaused = on; set('yoga-pause', on ? 'Continue' : 'Pause'); }
-function yogaPause() {
-  if (el('yoga-pause').innerHTML === 'Start again') { yogaGo(0); return; }
-  setYogaPaused(!yogaPaused);
-}
-function stopYoga() { if (yogaTimer) { clearInterval(yogaTimer); yogaTimer = null; } }
-function startYoga() {
-  stopYoga();
-  yogaAt = new Date().getTime();
-  yogaGo(0);
-  yogaTimer = setInterval(yogaTick, 50);
 }
 
 /* Server calls */
@@ -1318,7 +1124,7 @@ function checkForUpdate() {
     if (pageText === null) { pageText = text; return; }
     if (text === pageText) { pendingText = null; return; }
     if (text !== pendingText) { pendingText = text; return; }
-    if (currentMode !== 'pranayama' && currentMode !== 'yoga') location.reload();
+    if (currentMode !== 'pranayama') location.reload();
   });
 }
 
