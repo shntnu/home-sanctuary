@@ -184,12 +184,12 @@
   .rw-top { display: flex; justify-content: space-between; align-items: center; height: 76px; }
   #rw-title { font-family: 'Head', serif; font-size: 42px; line-height: 1; white-space: nowrap; }
   #rw-deck { margin-top: 4px; font-size: 21px; line-height: 1.25; font-style: italic; white-space: nowrap; }
-  .rw-words { width: 756px; }
+  .rw-words { width: 688px; }
   .rw-tabs { display: flex; }
-  .rw-tabs .pill-btn { white-space: nowrap; }
+  .rw-tabs .pill-btn { padding: 8px 14px; white-space: nowrap; }
   .rw-plate { position: relative; width: 1192px; height: 302px; overflow: hidden; border: 1px solid #1d1812; }
   .rw-plate.sambalpur { height: 486px; }
-  .rw-plate canvas, #rw-names, #rw-trains { position: absolute; top: 0; left: 0; display: block; }
+  .rw-plate canvas, #rw-names, #rw-marks, #rw-trains { position: absolute; top: 0; left: 0; display: block; }
   .rw-plate svg { display: block; }
   #rw-table { display: none; position: absolute; top: 0; right: 0; width: 368px; height: 484px; padding: 8px 14px; border-left: 1px solid #1d1812; }
   .sambalpur #rw-table { display: block; }
@@ -198,6 +198,13 @@
   .sambalpur + #rw-chart { display: none; }
   #rw-chart { position: relative; height: 156px; margin-top: 8px; }
   #rw-now { position: absolute; top: 0; width: 3px; height: 134px; margin-left: -1px; background: #97231a; }
+  #rw-marks, #rw-stories { display: none; }
+  #rw-stories { height: 156px; margin-top: 8px; }
+  .rw-story { width: 397px; padding: 0 16px; border-left: 1px solid #1d1812; }
+  .rw-story:first-child { padding-left: 0; border-left: 0; }
+  .rw-story:last-child { padding-right: 0; }
+  .rw-story-head { font-family: 'Head', serif; font-size: 23px; line-height: 28px; white-space: nowrap; }
+  .rw-story-text { margin-top: 2px; font-size: 19px; line-height: 24px; }
   #rw-foot { display: flex; justify-content: space-between; margin-top: 5px; font-family: 'Small', serif; font-size: 16px; line-height: 20px; color: #473d2e; white-space: nowrap; }
 
   /* Dock */
@@ -373,16 +380,32 @@
       <div class="rw-tabs">
         <button class="pill-btn active" id="rw-ghat" onclick="showLine('ghat')">The Ghat</button>
         <button class="pill-btn" id="rw-sambalpur" onclick="showLine('sambalpur')">Sambalpur</button>
+        <button class="pill-btn" id="rw-tales" onclick="showLine('ghat', true)">Stories</button>
         <button class="pill-btn" id="rw-replay" onclick="replay()">Last 24 Hours</button>
       </div>
     </div>
     <div class="rw-plate ghat" id="rw-plate">
       <canvas id="rw-relief"></canvas>
+      <div id="rw-marks"></div>
       <div id="rw-names"></div>
       <div id="rw-trains"></div>
       <div id="rw-table"></div>
     </div>
     <div id="rw-chart"></div>
+    <div id="rw-stories">
+      <div class="rw-story">
+        <div class="rw-story-head">1. Edamann to Ottakkal, about 1971</div>
+        <div class="rw-story-text">The hill came down, trees and all, and buried the track. The young engineer stayed three days and nights without sleep, then slept for eighteen hours.</div>
+      </div>
+      <div class="rw-story">
+        <div class="rw-story-head">2. Punalur to Tenmalai</div>
+        <div class="rw-story-text">Under the fallen earth lay a boulder nobody had counted on. He tracked down a contractor with machinery from the Kallada dam works, and they blasted it apart.</div>
+      </div>
+      <div class="rw-story">
+        <div class="rw-story-head">3. Tenmalai to Shencottah</div>
+        <div class="rw-story-text">After a cloudburst, he was told the line was beyond saving. He said, &ldquo;I want to see&rdquo;, walked it from dawn to night, sketching as he went, and showed that it could be restored.</div>
+      </div>
+    </div>
     <div id="rw-foot"></div>
   </div>
 
@@ -1262,7 +1285,10 @@ var RAIL_VIEWS = {
       RAIR: [0, -14], ANGL: [-4, 28] },
     notes: [['Mahanadi', 84.46, 20.68, 'middle'], ['Hirakud Reservoir', 83.52, 21.79, 'middle']] }
 };
-var railLine = 'ghat', railFeeds = {}, railDrawn = '', trainsShown = '', railChartKey = '', replayFrom = 0, replayTimer = null, replayedAt = 0, railOpened = 0;
+/* The stretches in the stories, marked like dimensions on a drawing: number, from, to, height on the plate. The text is in #rw-stories. */
+var STORY_SPANS = [[2, 'PUU', 'TML', 128], [3, 'TML', 'SCT', 128], [1, 'EDN', 'OKL', 168]];
+var STORY_NEWS = ['Three Restorations', 'How one railway engineer reopened this line after floods and landslips.'];
+var railStories = false, railLine = 'ghat', railFeeds = {}, railDrawn = '', trainsShown = '', railChartKey = '', replayFrom = 0, replayTimer = null, replayedAt = 0, railOpened = 0;
 
 function railNow() { return replayTimer ? replayFrom + (new Date().getTime() - replayedAt) * 1440 / REPLAY_MS : now() / 60000; }
 function place(name) {
@@ -1445,6 +1471,20 @@ function drawNames(map) {
   el('rw-names').innerHTML = '<svg width="' + V.w + '" height="' + V.h + '">' + out + '</svg>';
 }
 
+function drawMarks(map) {
+  var out = '', at = {}, i, j, S = map.arms.A;
+  for (i = 0; i < S.s.length; i++) at[S.s[i]] = project(map, i ? S.seg[i - 1][S.seg[i - 1].length - 1] : S.seg[0][0]);
+  function line(d, colour, width) { return '<path d="' + d + '" fill="none" stroke="' + colour + '" stroke-width="' + width + '"/>'; }
+  for (j = 0; j < 2; j++) for (i = 0; i < STORY_SPANS.length; i++) {
+    var t = STORY_SPANS[i], a = at[t[1]], b = at[t[2]], y = t[3], mid = (a[0] + b[0]) / 2;
+    var d = 'M' + a[0].toFixed(1) + ' ' + (a[1] - 8).toFixed(1) + 'V' + (y - 8) + 'M' + b[0].toFixed(1) + ' ' + (b[1] - 8).toFixed(1) + 'V' + (y - 8) + 'M' + a[0].toFixed(1) + ' ' + y + 'H' + b[0].toFixed(1);
+    if (!j) { out += line(d, paperColour(), 7); continue; } /* first a clear edge under every line, then the lines */
+    out += line(d, INK, 2) + '<circle cx="' + mid.toFixed(1) + '" cy="' + y + '" r="15" fill="' + INK + '" stroke="' + paperColour() + '" stroke-width="3"/>' +
+      '<text x="' + mid.toFixed(1) + '" y="' + (y + 7) + '" font-family="Head" font-size="21" text-anchor="middle" fill="#f1e8d2">' + t[0] + '</text>';
+  }
+  el('rw-marks').innerHTML = '<svg width="' + map.view.w + '" height="' + map.view.h + '">' + out + '</svg>';
+}
+
 /* Expected times for each stop: a report where there is one, otherwise the timetable plus the last delay heard of. */
 function estimate(run) {
   var e = [], carry = null, i;
@@ -1591,7 +1631,7 @@ function inHills(s) { return onSection(s) && s[0] !== 'PUU' && s[0] !== 'SCT'; }
 function fitLine(id, size) {
   for (; size > 15; size--) {
     el(id).style.fontSize = size + 'px';
-    if (el(id).scrollWidth <= 756) return;
+    if (el(id).scrollWidth <= el(id).clientWidth) return;
   }
 }
 function railNews(list, m) {
@@ -1622,7 +1662,7 @@ function railNews(list, m) {
     for (i = 0; i < 2; i++) {
       run = onGhat[i].run;
       p = onGhat[i].p;
-      deck.push((twins ? run.no + ' ' : '') + trainName(run) + (p.at ? ' stands at ' + STATIONS[run.s[p.i][0]] : ' nears ' + STATIONS[run.s[p.i + 1][0]]));
+      deck.push((twins ? run.no : '') + (twins && i ? '' : (twins ? ' ' : '') + trainName(run)) + (p.at ? ' at ' + STATIONS[run.s[p.i][0]] : ' nears ' + STATIONS[run.s[p.i + 1][0]]));
     }
     return [capital(onGhat.length) + ' Trains on the Ghat', deck.join('; ') + '.'];
   }
@@ -1656,11 +1696,12 @@ function railwayDraw() {
     el('rw-plate').className = 'rw-plate ' + railLine;
     drawRelief(map, night);
     drawNames(map);
+    if (isGhat) drawMarks(map);
     railChartKey = '';
   }
   if (!feed) {
-    set('rw-title', isGhat ? 'The Ghat Section' : 'Sambalpur Junction');
-    set('rw-deck', 'Waiting for the railway&rsquo;s reports.');
+    set('rw-title', railStories ? STORY_NEWS[0] : isGhat ? 'The Ghat Section' : 'Sambalpur Junction');
+    set('rw-deck', railStories ? STORY_NEWS[1] : 'Waiting for the railway&rsquo;s reports.');
     set('rw-foot', '');
     set('rw-table', '');
     set('rw-chart', '');
@@ -1682,19 +1723,20 @@ function railwayDraw() {
   } else {
     trainTable(list);
   }
-  var news = replayTimer ? ['The Last Twenty-four Hours', WEEKDAYS[istParts(m * 60000).wd] + ', ' + clockOf(Math.floor(m / 5) * 5)] : railNews(list, m);
+  var news = replayTimer ? ['The Last Twenty-four Hours', WEEKDAYS[istParts(m * 60000).wd] + ', ' + clockOf(Math.floor(m / 5) * 5)] : railStories ? STORY_NEWS : railNews(list, m);
   set('rw-title', news[0]);
   set('rw-deck', news[1]);
   fitLine('rw-title', 42);
   fitLine('rw-deck', 21);
   var stale = now() / 60000 - feed.reported > 12;
   set('rw-foot', '<span>' + (stale ? 'No live reports' + (feed.reported ? ' since ' + clockOf(feed.reported) : '') + '; trains follow the timetable.' : 'Station reports received ' + clockOf(feed.reported) + '.') +
-    (isGhat ? ' Heavy line: as run; red, ' + LATE + ' minutes late or more. Broken line: timetable.' : ' Places between stations are estimates.') + '</span><span>Map &copy; OpenStreetMap contributors; heights, SRTM</span>');
+    (railStories ? ' Numbered lines mark each story&rsquo;s stretch.' : isGhat ? ' Heavy line: as run; red, ' + LATE + ' minutes late or more.' + (stale ? '' : ' Broken line: timetable.') : ' Places between stations are estimates.') + '</span><span>Map &copy; OpenStreetMap contributors; heights, SRTM</span>');
   /* A quiet line, as on most evenings, shows the day's trains again from time to time. */
   if (isGhat && news[0] === QUIET && !replayTimer && new Date().getTime() > Math.max(railOpened + 60000, replayedAt + REPLAY_MS + 900000)) replay();
 }
 function replay() {
   if (replayTimer) { stopReplay(); return; }
+  if (railStories) showLine('ghat'); /* the replay needs the chart */
   replayFrom = now() / 60000 - 1440;
   replayedAt = new Date().getTime();
   el('rw-replay').className = 'pill-btn active';
@@ -1710,9 +1752,15 @@ function stopReplay() {
   el('rw-replay').className = 'pill-btn';
   railwayDraw();
 }
-function showLine(line) {
+function showLine(line, stories) {
+  if (stories && replayTimer) stopReplay();
   railLine = line;
-  el('rw-ghat').className = 'pill-btn' + (line === 'ghat' ? ' active' : '');
+  railStories = !!stories;
+  el('rw-ghat').className = 'pill-btn' + (line === 'ghat' && !stories ? ' active' : '');
+  el('rw-tales').className = 'pill-btn' + (stories ? ' active' : '');
+  el('rw-marks').style.display = stories ? 'block' : 'none';
+  el('rw-stories').style.display = stories ? 'flex' : 'none';
+  el('rw-chart').style.display = stories ? 'none' : '';
   el('rw-sambalpur').className = 'pill-btn' + (line === 'sambalpur' ? ' active' : '');
   railwayFetch();
   railwayDraw();
