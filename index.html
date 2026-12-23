@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Sanctuary</title>
+<script>
+/* The page needs a browser from 2022 or later, such as the Fire TV's. The LG TV's own browser gets the plain edition. */
+if (!window.CSS || !CSS.supports || !CSS.supports('display', 'grid')) location.replace('classic.html' + location.hash);
+</script>
 <style>
   /* A vintage Indian newspaper: black ink and one red on newsprint, column rules, a nameplate
      with "ears", and leader dots in the tables. The typefaces are embedded at the end of the file.
      Everything is laid out on a fixed 1280x720 stage that fitStage() scales to the real viewport,
      so 16px here is 24px on the 1080p panel. Keep text at 16px or more.
-     Colours: paper #ddd0b1 (by night #c3b48f), ink #1d1812, faded ink #473d2e, kumkum #97231a, turmeric #c8922e. */
+     Colours: paper #ddd0b1 (by night #c3b48f), ink #1d1812, faded ink #473d2e, kumkum #97231a; .dark turns them over. */
   * { box-sizing: border-box; margin: 0; padding: 0; font-weight: normal; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    font-family: 'Text', "Times New Roman", serif; color: #1d1812; background: #ddd0b1;
+    font-family: 'Text', "Times New Roman", serif; color: var(--ink); background: #ddd0b1;
   }
+  :root { --ink: #1d1812; --on-ink: #e9dfc6; --red: #97231a; --faded: #473d2e; --paper: #ddd0b1; --gold: #97231a; --veil: rgba(226, 214, 184, 0.88); }
+  .by-night { --paper: #c3b48f; --veil: rgba(205, 190, 152, 0.88); }
+  .dark { --ink: #efe2c2; --on-ink: #17130f; --red: #ff8f63; --faded: #c0b08a; --paper: #0f1626; --gold: #ffcf7a; --veil: rgba(14, 19, 32, 0.62); color: var(--ink); }
   button { font-family: inherit; color: inherit; }
   .small { font-family: 'Small', "Times New Roman", serif; }
 
@@ -34,17 +41,17 @@
     -webkit-transform-origin: 0 0; transform-origin: 0 0;
     display: flex; flex-direction: column;
   }
-  .scotch { height: 7px; border-top: 4px solid #1d1812; border-bottom: 1px solid #1d1812; }
+  .scotch { height: 7px; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .scotch.flip { border-top-width: 1px; border-bottom-width: 4px; }
 
   /* Front page nameplate */
   .masthead { display: flex; justify-content: space-between; align-items: center; height: 86px; margin-bottom: 7px; }
-  .ear { width: 226px; height: 74px; border: 1px solid #1d1812; padding: 0 10px; display: flex; align-items: center; justify-content: center; }
+  .ear { width: 226px; height: 74px; border: 1px solid var(--ink); padding: 0 10px; display: flex; align-items: center; justify-content: center; }
   .w-temp { font-family: 'Head', serif; font-size: 50px; line-height: 1; margin-right: 10px; }
   .w-desc { font-size: 20px; line-height: 1.1; white-space: nowrap; }
-  .w-sub { font-size: 16px; line-height: 1.15; color: #473d2e; white-space: nowrap; }
+  .w-sub { font-size: 16px; line-height: 1.15; color: var(--faded); white-space: nowrap; }
   .ear-boston { flex-direction: column; }
-  .ear-boston .ear-label { font-size: 16px; line-height: 1.2; color: #473d2e; }
+  .ear-boston .ear-label { font-size: 16px; line-height: 1.2; color: var(--faded); }
   .ear-boston .ear-time { font-size: 26px; line-height: 1.15; }
   .nameplate {
     display: flex; align-items: center; font-family: 'Plate', 'Head', serif;
@@ -55,7 +62,7 @@
   .dateline div { width: 30%; white-space: nowrap; }
   .dateline .mid { width: 40%; text-align: center; text-transform: uppercase; letter-spacing: 0.03em; }
   .dateline .end { text-align: right; }
-  .red-letter .nameplate, .red-letter .day-name { color: #97231a; }
+  .red-letter .nameplate, .red-letter .day-name { color: var(--red); }
 
   /* Inside pages carry a page number line in place of the nameplate */
   .folio { display: none; justify-content: space-between; align-items: center; height: 32px; font-size: 18px; }
@@ -72,17 +79,17 @@
   /* Front page */
   #view-home { justify-content: space-between; align-items: stretch; }
   .lead { width: 762px; display: flex; flex-direction: column; }
-  .lead-top { display: flex; align-items: center; height: 146px; padding-bottom: 6px; border-bottom: 1px solid #1d1812; }
+  .lead-top { display: flex; align-items: center; height: 146px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
   .clock-digits { font-family: 'Head', serif; font-size: 172px; line-height: 139px; letter-spacing: -0.02em; white-space: nowrap; }
   .clock-ampm { font-family: 'Head', serif; font-size: 40px; line-height: 1; margin: 72px 0 0 10px; }
-  .day-block { flex: 1; margin-left: 20px; padding-left: 20px; border-left: 1px solid #1d1812; }
+  .day-block { flex: 1; margin-left: 20px; padding-left: 20px; border-left: 1px solid var(--ink); }
   .day-name { font-family: 'Head', serif; font-size: 54px; line-height: 0.95; }
   .date-line { font-size: 27px; line-height: 1.2; margin-top: 4px; white-space: nowrap; }
-  .red-note { font-size: 20px; line-height: 1.15; margin-top: 4px; color: #97231a; }
+  .red-note { font-size: 20px; line-height: 1.15; margin-top: 4px; color: var(--red); }
   .lead-low { flex: 1; display: flex; justify-content: space-between; margin-top: 12px; min-height: 0; }
   .plate { width: 188px; display: flex; flex-direction: column; }
-  .plate svg { display: block; border: 1px solid #1d1812; }
-  .nameplate svg, #mandala svg { display: block; }
+  .plate svg { display: block; border: 1px solid var(--ink); }
+  .nameplate svg { display: block; }
   .plate-cap { margin-top: 6px; font-size: 17px; line-height: 1.2; font-style: italic; text-align: center; }
 
   /* Printer's ornament round the edge of a verse; buildPrint() supplies the image for all four sides */
@@ -95,30 +102,30 @@
     width: 552px; height: 320px; padding: 20px 24px; cursor: pointer; text-align: center;
     display: flex; flex-direction: column; justify-content: center;
   }
-  .verse-src { font-family: 'Head', serif; font-size: 25px; line-height: 1.1; color: #97231a; }
+  .verse-src { font-family: 'Head', serif; font-size: 25px; line-height: 1.1; color: var(--red); }
   .verse-deva { margin-top: 8px; font-family: 'Deva', serif; font-size: 27px; line-height: 1.42; }
   .verse-translit { margin-top: 6px; font-size: 19px; font-style: italic; line-height: 1.28; }
   .verse-meaning { margin-top: 7px; font-size: 19px; line-height: 1.28; }
 
-  .side { width: 410px; padding-left: 20px; border-left: 1px solid #1d1812; display: flex; flex-direction: column; justify-content: space-between; }
-  .sec-head { font-family: 'Head', "Times New Roman", serif; font-size: 27px; line-height: 1.05; text-align: center; padding-bottom: 5px; border-bottom: 1px solid #1d1812; }
+  .side { width: 410px; padding-left: 20px; border-left: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: space-between; }
+  .sec-head { font-family: 'Head', "Times New Roman", serif; font-size: 27px; line-height: 1.05; text-align: center; padding-bottom: 5px; border-bottom: 1px solid var(--ink); }
   .side .scotch { margin-bottom: 7px; }
   .p-line { display: flex; align-items: baseline; }
   .p-line .p-label { margin-right: 10px; }
   .p-main { padding: 4px 0 6px; border-bottom: 1px solid rgba(29, 24, 18, 0.4); }
-  .p-label { font-family: 'Small', serif; font-size: 17px; color: #473d2e; }
+  .p-label { font-family: 'Small', serif; font-size: 17px; color: var(--faded); }
   .p-big { font-family: 'Head', serif; font-size: 32px; line-height: 1.08; white-space: nowrap; }
-  .p-until { font-family: 'Small', serif; font-size: 16px; line-height: 1.25; color: #473d2e; white-space: nowrap; }
+  .p-until { font-family: 'Small', serif; font-size: 16px; line-height: 1.25; color: var(--faded); white-space: nowrap; }
   .leader { display: flex; align-items: baseline; padding-top: 3px; }
   .leader i { flex: 1; margin: 0 6px; border-bottom: 2px dotted #6d604a; }
   .p-val { font-size: 20px; line-height: 1.2; white-space: nowrap; }
-  .p-val.now { color: #97231a; }
+  .p-val.now { color: var(--red); }
   .u-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-top: 1px solid rgba(29, 24, 18, 0.4); }
   .u-row:first-child { border-top: 0; }
   .u-name { font-size: 21px; line-height: 1.12; }
-  .u-date { font-family: 'Small', serif; font-size: 16px; line-height: 1.2; color: #473d2e; }
+  .u-date { font-family: 'Small', serif; font-size: 16px; line-height: 1.2; color: var(--faded); }
   .u-when { font-size: 20px; white-space: nowrap; margin-left: 12px; }
-  .u-row.today .u-name, .u-row.today .u-when { color: #97231a; }
+  .u-row.today .u-name, .u-row.today .u-when { color: var(--red); }
 
   /* Panchangam */
   #view-panchangam { justify-content: space-between; align-items: stretch; }
@@ -126,54 +133,27 @@
   .pg-title { font-family: 'Head', serif; font-size: 46px; line-height: 0.98; }
   .pg-deck { font-size: 21px; line-height: 1.25; margin-top: 5px; font-style: italic; }
   .pg-row { display: flex; align-items: baseline; padding: 9px 0; border-top: 1px solid rgba(29, 24, 18, 0.4); }
-  .pg-label { width: 104px; font-family: 'Small', serif; font-size: 18px; color: #473d2e; }
+  .pg-label { width: 104px; font-family: 'Small', serif; font-size: 18px; color: var(--faded); }
   .pg-name { width: 242px; font-family: 'Head', serif; font-size: 28px; line-height: 1.1; white-space: nowrap; }
   .pg-until { flex: 1; font-family: 'Small', serif; font-size: 17px; white-space: nowrap; }
   .pg-times { display: flex; flex-wrap: wrap; justify-content: space-between; padding-top: 3px; }
   .pg-times .leader { width: 340px; padding: 4px 0; }
-  .pg-right { width: 448px; padding-left: 20px; border-left: 1px solid #1d1812; }
+  .pg-right { width: 448px; padding-left: 20px; border-left: 1px solid var(--ink); }
   .pg-right .u-row { padding: 8px 0; }
 
-  /* Mandala, printed as a full-page plate */
-  #view-mandala { flex-direction: column; justify-content: center; align-items: center; }
-  .spin-slow { -webkit-animation: spinSlow 90s linear infinite; animation: spinSlow 90s linear infinite; -webkit-transform-origin: 200px 200px; transform-origin: 200px 200px; }
-  .spin-rev { -webkit-animation: spinSlow 60s linear infinite reverse; animation: spinSlow 60s linear infinite reverse; -webkit-transform-origin: 200px 200px; transform-origin: 200px 200px; }
-  @-webkit-keyframes spinSlow { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(360deg); } }
-  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .mandala-caption { margin-top: 8px; text-align: center; max-width: 1060px; cursor: pointer; }
-  .mandala-line { font-size: 29px; line-height: 1.25; font-style: italic; }
-  .mandala-sub { margin-top: 4px; font-size: 21px; line-height: 1.25; }
-
-  /* Pranayama */
-  #view-pranayama { flex-direction: column; justify-content: center; align-items: center; }
-  .breath-controls { display: flex; margin-bottom: 14px; }
   .pill-btn {
     position: relative; font-size: 20px; padding: 8px 18px; margin: 0 0 0 -1px; cursor: pointer; outline: none;
-    border: 1px solid #1d1812; border-radius: 0; background: transparent;
+    border: 1px solid var(--ink); border-radius: 0; background: transparent;
   }
-  .pill-btn.active { background: #1d1812; color: #e9dfc6; }
-  .breath-stage { position: relative; width: 420px; height: 420px; display: flex; justify-content: center; align-items: center; }
-  .breath-stage svg { position: absolute; top: 0; left: 0; }
-  #breath-orb {
-    position: absolute; top: 28px; left: 28px; width: 364px; height: 364px; border-radius: 999px;
-    background: #c8922e; border: 4px solid #1d1812;
-    -webkit-transform: scale(0.6); transform: scale(0.6);
-    -webkit-transition: -webkit-transform 4s ease-in-out; transition: transform 4s ease-in-out;
-  }
-  .breath-core { position: relative; z-index: 2; text-align: center; }
-  #breath-phase { font-family: 'Head', serif; font-size: 42px; line-height: 1; }
-  #breath-side { font-size: 21px; line-height: 26px; min-height: 26px; }
-  #breath-count { font-family: 'Head', serif; font-size: 92px; line-height: 0.95; }
-  #breath-meta { margin-top: 12px; font-size: 22px; font-style: italic; }
-
+  .pill-btn.active { background: var(--ink); color: var(--on-ink); }
   /* Shlokas */
   #view-shlokas { align-items: stretch; }
   .shloka-page {
     flex: 1; padding: 30px 60px; text-align: center;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
   }
-  #shloka-src { font-family: 'Head', serif; font-size: 38px; line-height: 1.05; color: #97231a; }
-  .orn-rule { width: 260px; height: 9px; margin-top: 12px; border-top: 3px solid #1d1812; border-bottom: 1px solid #1d1812; }
+  #shloka-src { font-family: 'Head', serif; font-size: 38px; line-height: 1.05; color: var(--red); }
+  .orn-rule { width: 260px; height: 9px; margin-top: 12px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
   #shloka-deva { margin-top: 16px; font-family: 'Deva', serif; font-size: 46px; line-height: 1.42; }
   #shloka-translit { margin-top: 12px; font-size: 29px; font-style: italic; line-height: 1.3; }
   #shloka-meaning { margin-top: 14px; font-size: 27px; line-height: 1.32; max-width: 900px; }
@@ -187,49 +167,129 @@
   .rw-words { width: 688px; }
   .rw-tabs { display: flex; }
   .rw-tabs .pill-btn { padding: 8px 14px; white-space: nowrap; }
-  .rw-plate { position: relative; width: 1192px; height: 302px; overflow: hidden; border: 1px solid #1d1812; }
-  .rw-plate.sambalpur { height: 486px; }
-  .rw-plate canvas, #rw-names, #rw-marks, #rw-trains { position: absolute; top: 0; left: 0; display: block; }
-  .rw-plate svg { display: block; }
-  #rw-table { display: none; position: absolute; top: 0; right: 0; width: 368px; height: 484px; padding: 8px 14px; border-left: 1px solid #1d1812; }
-  .sambalpur #rw-table { display: block; }
+  #rw-table { display: none; position: absolute; top: 0; right: 0; width: 368px; height: 484px; padding: 8px 14px; border-left: 1px solid var(--ink); }
   #rw-table .u-name { width: 258px; overflow: hidden; text-overflow: ellipsis; font-size: 18px; line-height: 1.24; white-space: nowrap; }
   #rw-table .u-when { font-size: 18px; margin-left: 4px; }
-  .sambalpur + #rw-chart { display: none; }
   #rw-chart { position: relative; height: 156px; margin-top: 8px; }
-  #rw-now { position: absolute; top: 0; width: 3px; height: 134px; margin-left: -1px; background: #97231a; }
-  #rw-marks, #rw-stories { display: none; }
-  #rw-stories { height: 166px; margin-top: 8px; }
-  .rw-story { width: 397px; padding: 0 16px; border-left: 1px solid #1d1812; }
-  .rw-story:first-child { padding-left: 0; border-left: 0; }
-  .rw-story:last-child { padding-right: 0; }
-  .rw-story-head { font-family: 'Head', serif; font-size: 23px; line-height: 28px; white-space: nowrap; }
-  .rw-story-text { margin-top: 2px; font-size: 18px; line-height: 22px; }
-  #rw-foot { display: flex; justify-content: space-between; margin-top: 5px; font-family: 'Small', serif; font-size: 16px; line-height: 20px; color: #473d2e; white-space: nowrap; }
+  #rw-now { position: absolute; top: 0; width: 3px; height: 134px; margin-left: -1px; background: var(--red); }
+  #rw-foot { display: flex; justify-content: space-between; margin-top: 5px; font-family: 'Small', serif; font-size: 16px; line-height: 20px; color: var(--faded); white-space: nowrap; }
 
   /* Dock */
-  .dock-row { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #1d1812; }
+  .dock-row { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--ink); }
   .btn-group { display: flex; align-items: center; }
   .dock-btn {
-    position: relative; border: 1px solid #1d1812; border-radius: 0; background: transparent;
+    position: relative; border: 1px solid var(--ink); border-radius: 0; background: transparent;
     font-size: 18px; line-height: 22px; padding: 9px 13px; margin-left: -1px;
     cursor: pointer; outline: none; white-space: nowrap;
   }
-  .dock-btn.active { background: #1d1812; color: #e9dfc6; }
+  .dock-btn.active { background: var(--ink); color: var(--on-ink); }
   .dock-btn.step { min-width: 46px; font-family: 'Small', serif; }
-  .dock-btn.power { color: #97231a; }
-  .dock-btn.power.armed { background: #97231a; color: #f1e8d2; }
-  .dock-btn:hover, .pill-btn:hover { box-shadow: inset 0 -4px 0 #97231a; }
-  .dock-btn:focus, .pill-btn:focus { z-index: 3; box-shadow: 0 0 0 4px #97231a; }
+  .dock-btn.power { color: var(--red); }
+  .dock-btn.power.armed { background: var(--red); color: #f1e8d2; }
+  .dock-btn:hover, .pill-btn:hover { box-shadow: inset 0 -4px 0 var(--red); }
+  .dock-btn:focus, .pill-btn:focus { z-index: 3; box-shadow: 0 0 0 4px var(--red); }
   .offline .needs-server { opacity: 0.35; }
   .hosted .needs-server { display: none; }
   .dock-row.hosted { justify-content: center; }
+
+  /* THE MOVING PAGES. The Mandala and the Railway fill the page behind the type, in the same two inks as the rest of the
+     paper. After dark the Railway is printed light on dark. Idle buttons fade so that only the picture is left. */
+  #gl { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; z-index: -1; display: none; }
+  .folio, .dock-row, .scotch.flip { transition: opacity 1.2s; }
+  .bleed.idle .folio, .bleed.idle .dock-row, .bleed.idle > .scotch.flip { opacity: 0; pointer-events: none; }
+  .bleed .folio, .bleed .dock-row, .bleed .view { position: relative; }
+  .bleed .folio, .bleed > .scotch.flip { position: relative; z-index: 2; }
+  .bleed .dock-row { border-top-color: transparent; }
+  .bleed .dock-btn:not(.active), .bleed .pill-btn:not(.active) { background: var(--veil); }
+  .view.active { animation: press 0.7s ease-out; }
+  @keyframes press { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .view.active, .fl, .rays, .tw { animation: none !important; } }
+
+  /* Front page: the lamp burns, the Sun's rays turn, the stars twinkle */
+  .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.9s ease-in-out infinite; }
+  .fl.b { animation-duration: 1.5s; animation-delay: -0.6s; }
+  .fl.c { animation-duration: 1.7s; animation-delay: -1.1s; }
+  @keyframes flicker { 0%, 100% { transform: scale(1, 1); } 22% { transform: scale(0.94, 1.09) skewX(2deg); } 47% { transform: scale(1.04, 0.95); } 71% { transform: scale(0.96, 1.06) skewX(-2deg); } }
+  #plate { position: relative; }
+  #plate > svg { position: relative; }
+  .sky { position: absolute; top: 1px; left: 1px; width: 186px; height: 226px; overflow: hidden; }
+  .rays { position: absolute; left: -164px; top: -256px; width: 620px; height: 620px; animation: turn 260s linear infinite; will-change: transform; }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  .tw { animation: twinkle 3.4s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: 0.25; } }
+
+  .dim #bg { background: #0a0c12; }
+  .dim #age { display: none; }
+  /* Mandala */
+  #m-words { position: absolute; left: 640px; right: 0; top: 50%; transform: translateY(-50%); cursor: pointer; }
+  #m-hour { font-family: 'Small', serif; font-size: 20px; color: var(--faded); }
+  #m-tithi { font-family: 'Head', serif; font-size: 76px; line-height: 1.02; margin-top: 6px; color: var(--gold); white-space: nowrap; }
+  #m-where { font-size: 27px; line-height: 1.25; margin-top: 6px; }
+  #m-line { font-size: 27px; line-height: 1.32; font-style: italic; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--faded); }
+  #m-sub { font-size: 22px; line-height: 1.32; margin-top: 10px; }
+  #m-key { font-family: 'Small', serif; font-size: 17px; line-height: 1.4; margin-top: 24px; color: var(--faded); }
+
+  /* Shlokas */
+  #view-shlokas { position: relative; animation: none; }
+  #shloka-words { position: absolute; left: 442px; right: 34px; top: 46px; bottom: 34px; display: flex; flex-direction: column; justify-content: center; text-align: center; overflow: hidden; }
+  #shloka-src { font-size: 36px; }
+  .orn-rule { margin: 10px auto 0; }
+  #shloka-deva { margin-top: 18px; line-height: 1.5; }
+  #shloka-translit { margin-top: 12px; line-height: 1.34; }
+  #shloka-meaning { margin: 16px auto 0; max-width: 690px; line-height: 1.3; }
+  .say { width: max-content; margin: 0 auto; white-space: nowrap; }
+  .shloka-nav { justify-content: center; margin-top: 20px; }
+
+  /* Railway */
+  #view-railway { margin: 0; }
+  #view-railway > div { position: relative; }
+  #rw-shade { position: absolute !important; left: -44px; top: -80px; width: 1280px; height: 236px; background: linear-gradient(to bottom, var(--paper) 46%, transparent); opacity: 0.9; pointer-events: none; }
+  #rw-floor { display: none; position: absolute !important; left: -44px; top: 424px; width: 1280px; height: 300px; background: var(--paper); border-top: 3px solid var(--ink); }
+  .floor #rw-floor { display: block; }
+  .rw-top { margin-top: 6px; }
+  .rw-words { width: 652px; }
+  .rw-tabs { position: relative; }
+  .rw-tabs .pill-btn { padding: 8px 9px; font-size: 18px; }
+  #rw-sky { position: absolute; right: 2px; top: 52px; font-size: 19px; font-style: italic; white-space: nowrap; }
+  .plain #rw-sky { display: none; }
+  #rw-names { position: absolute !important; left: -44px; top: -55px; width: 1280px; height: 720px; overflow: hidden; pointer-events: none; }
+  #rw-names > div { position: absolute; left: 0; top: 0; will-change: transform; transition: opacity 0.4s; }
+  #rw-names span { position: absolute; white-space: nowrap; }
+  .rw-st span { font-family: 'Head', serif; font-size: 21px; line-height: 24px; transform: translate(-50%, -48px); text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper), 0 0 7px var(--paper), 0 0 10px var(--paper); }
+  .rw-st::before { content: ''; position: absolute; left: -1px; top: -24px; width: 2px; height: 20px; background: var(--ink); }
+  .rw-st::after { content: ''; position: absolute; left: -5px; top: -5px; width: 6px; height: 6px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); }
+  .rw-st.under span { transform: translate(-50%, 23px); }
+  .rw-st.under::before { top: 4px; }
+  .rw-note span { font-size: 18px; font-style: italic; transform: translate(-50%, -50%); text-shadow: 0 0 4px var(--paper), 0 0 6px var(--paper), 0 0 9px var(--paper); }
+  .rw-tr i { position: absolute; left: -1px; bottom: 4px; width: 2px; background: var(--ink); }
+  .rw-tr span { padding: 0 9px; font-size: 18px; line-height: 26px; background: var(--paper); border: 1px solid var(--ink); }
+  .rw-tr.late span, .rw-no.late span { color: var(--red); }
+  .rw-tr.none span { color: var(--faded); }
+  .rw-no span { left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; text-align: center; font-family: 'Small', serif; font-size: 16px; line-height: 23px; background: var(--ink); color: var(--on-ink) !important; border: 2px solid var(--paper); }
+  .rw-no.late span { background: var(--red); }
+  .rw-no.none span { background: var(--faded); }
+  #rw-table { position: absolute !important; top: 90px; right: 0; width: 372px; height: 496px; background: var(--veil); border: 1px solid var(--ink); }
+  .plain #rw-table { display: block; }
+  #rw-chart { position: absolute !important; top: 424px; height: 156px; }
+  #rw-stories { position: absolute !important; top: 424px; width: 1192px; height: 170px; display: none; }
+  #rw-foot { position: absolute !important; left: 0; right: 0; top: 584px; margin: 0; }
+  .plain #rw-foot, .riding #rw-foot { top: 584px; text-shadow: 0 0 4px var(--paper), 0 0 8px var(--paper); }
+  .plain #rw-chart, .riding #rw-chart, .tales #rw-chart { display: none; }
+  .tales #rw-stories { display: block; }
+  .rw-story { display: none; width: auto; padding: 0; border: 0; }
+  .rw-story.on { display: block; animation: press 1s; }
+  .rw-story-head { font-size: 34px; line-height: 40px; }
+  .rw-story-text { margin-top: 4px; font-size: 25px; line-height: 32px; }
+  .tale-nav { position: absolute; right: 0; top: 0; display: flex; }
+  .tale-nav .pill-btn { padding: 4px 15px; }
+  #rw-now { background: var(--red); }
 </style>
 </head>
 <body>
 <div id="bg"></div>
 <div id="age"></div>
 <div id="stage">
+  <canvas id="gl"></canvas>
   <div class="masthead">
     <div class="ear">
       <div class="w-temp" id="w-temp">--&deg;</div>
@@ -333,7 +393,7 @@
 
   <!-- 3. SHLOKAS -->
   <div class="view" id="view-shlokas">
-    <div class="shloka-page ornate">
+    <div id="shloka-words">
       <div id="shloka-src"></div>
       <div class="orn-rule"></div>
       <div id="shloka-deva"></div>
@@ -346,32 +406,23 @@
     </div>
   </div>
 
-  <!-- 4. PRANAYAMA -->
-  <div class="view" id="view-pranayama">
-    <div class="breath-controls" id="breath-controls"></div>
-    <div class="breath-stage">
-      <div id="breath-rays"></div>
-      <div id="breath-orb"></div>
-      <div class="breath-core">
-        <div id="breath-phase"></div>
-        <div id="breath-side"></div>
-        <div id="breath-count"></div>
-      </div>
-    </div>
-    <div id="breath-meta"></div>
-  </div>
-
-  <!-- 5. MANDALA -->
+  <!-- 4. MANDALA -->
   <div class="view" id="view-mandala">
-    <div id="mandala"></div>
-    <div class="mandala-caption" onclick="nextShloka()">
-      <div class="mandala-line" id="m-line"></div>
-      <div class="mandala-sub" id="m-sub"></div>
+    <div id="m-words" onclick="nextShloka()">
+      <div id="m-hour"></div>
+      <div id="m-tithi"></div>
+      <div id="m-where"></div>
+      <div id="m-line"></div>
+      <div id="m-sub"></div>
+      <div id="m-key">The outer ring is the sky itself: the 27 nakshatras, rising at the left and setting at the right, with the Sun and the Moon in their true places. Inside it, the 30 tithis.</div>
     </div>
   </div>
 
   <!-- 6. RAILWAY -->
   <div class="view" id="view-railway">
+    <div id="rw-names"></div>
+    <div id="rw-shade"></div>
+    <div id="rw-floor"></div>
     <div class="rw-top">
       <div class="rw-words">
         <div id="rw-title"></div>
@@ -381,18 +432,19 @@
         <button class="pill-btn active" id="rw-ghat" onclick="showLine('ghat')">The Ghat</button>
         <button class="pill-btn" id="rw-sambalpur" onclick="showLine('sambalpur')">Sambalpur</button>
         <button class="pill-btn" id="rw-tales" onclick="showLine('ghat', true)">Stories</button>
+        <button class="pill-btn" id="rw-ride" onclick="rideLine()">Ride the Line</button>
         <button class="pill-btn" id="rw-replay" onclick="replay()">Last 24 Hours</button>
+        <div id="rw-sky"></div>
       </div>
     </div>
-    <div class="rw-plate ghat" id="rw-plate">
-      <canvas id="rw-relief"></canvas>
-      <div id="rw-marks"></div>
-      <div id="rw-names"></div>
-      <div id="rw-trains"></div>
-      <div id="rw-table"></div>
-    </div>
+    <div id="rw-table"></div>
     <div id="rw-chart"></div>
     <div id="rw-stories">
+      <div class="tale-nav">
+        <button class="pill-btn" id="tale-1" onclick="showStory(1)">1</button>
+        <button class="pill-btn" id="tale-2" onclick="showStory(2)">2</button>
+        <button class="pill-btn" id="tale-3" onclick="showStory(3)">3</button>
+      </div>
       <div class="rw-story">
         <div class="rw-story-head">1. Edamann to Ottakkal, about 1971</div>
         <div class="rw-story-text">A hillside slid down and buried the track, with its trees still standing on top. The engineer worked there for three days and nights without sleep, until he could not stand. Then he slept for 18 hours. The line was open again within ten days.</div>
@@ -415,7 +467,6 @@
       <button class="dock-btn active" id="tab-home" onclick="setMode('home')">Front Page</button>
       <button class="dock-btn" id="tab-panchangam" onclick="setMode('panchangam')">Panchangam</button>
       <button class="dock-btn" id="tab-shlokas" onclick="setMode('shlokas')">Shlokas</button>
-      <button class="dock-btn" id="tab-pranayama" onclick="setMode('pranayama')">Pranayama</button>
       <button class="dock-btn" id="tab-mandala" onclick="setMode('mandala')">Mandala</button>
       <button class="dock-btn" id="tab-railway" onclick="setMode('railway')">Railway</button>
     </div>
@@ -435,9 +486,995 @@
   </div>
 </div>
 
+<script id="scenes">
+/* SCENES: the pictures behind the Shlokas, Mandala and Railway pages.
+   They share one WebGL canvas and one clock, and nothing runs while a page without a scene is showing.
+   The Fire TV Stick 4K Plus draws big meshes at 60 frames a second but is slow at arithmetic for every pixel: the first
+   versions of these scenes ran at 6 to 15. So light, tint and line width are worked out at the corners of the mesh, the ruled
+   lines come from one small texture, and the pixel shaders only look up and mix, in half precision. Keep it that way. */
+const Scenes = {
+  gl: null, all: {}, now: null, raf: 0, last: 0, started: 0, res: 1.5, slow: 0, frames: 0, fps: 0,
+  open(name) {
+    this.close();
+    if (!this.gl && !this.boot()) return;
+    const s = this.all[name];
+    if (!s) return;
+    if (!s.ready) { s.make(this.gl); s.ready = true; }
+    this.now = s;
+    el('gl').style.display = 'block';
+    this.size();
+    this.started = this.last = performance.now();
+    this.frames = 0;
+    if (s.enter) s.enter();
+    this.raf = requestAnimationFrame(t => this.frame(t));
+  },
+  close() {
+    cancelAnimationFrame(this.raf);
+    if (this.now && this.now.leave) this.now.leave();
+    this.now = null;
+    el('gl').style.display = 'none';
+  },
+  boot() {
+    const c = el('gl');
+    this.gl = c.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
+    if (!this.gl) { location.replace('classic.html' + location.hash); return false; }
+    c.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(this.raf); });
+    c.addEventListener('webglcontextrestored', () => { /* the TV may take the graphics memory back while another app is open */
+      this.ruled = null;
+      for (const k in this.all) this.all[k].ready = false;
+      if (SCENE_OF[currentMode]) this.open(SCENE_OF[currentMode]);
+    });
+    return true;
+  },
+  size() {
+    const c = el('gl'), k = Math.min(this.res, Math.max(1, stageScale * (window.devicePixelRatio || 1)));
+    const w = Math.round(1280 * k), h = Math.round(720 * k);
+    this.k = k;
+    if (c.width !== w) { c.width = w; c.height = h; this.refresh(); }
+  },
+  /* Draw a still page again: for a new verse, at nightfall, or when the app comes back to the front */
+  refresh() {
+    if (!this.now || !this.now.still) return;
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(t => this.frame(t));
+  },
+  frame(t) {
+    if (!this.now) return;
+    if (!this.now.still) this.raf = requestAnimationFrame(u => this.frame(u));
+    t = Math.max(t, this.last); /* the first frame can carry a time from just before the page was opened */
+    const dt = Math.min(0.1, (t - this.last) / 1000), g = this.gl;
+    this.last = t;
+    if (++this.frames > 30 && !document.hidden && !this.now.still) { /* a screen that cannot keep up is drawn a little coarser */
+      this.fps = this.fps ? this.fps * 0.98 + 0.02 / Math.max(dt, 0.001) : 60;
+      this.slow = dt > 0.03 ? this.slow + 1 : Math.max(0, this.slow - 0.5);
+      if (this.slow > 90 && this.res > 1) { this.res -= 0.25; this.slow = 0; this.size(); }
+    }
+    g.viewport(0, 0, g.drawingBufferWidth, g.drawingBufferHeight);
+    this.now.frame(g, (t - this.started) / 1000, dt);
+  },
+
+  program(g, vs, fs) {
+    const p = g.createProgram();
+    for (const [type, text] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]]) {
+      const s = g.createShader(type);
+      g.shaderSource(s, '#version 300 es\nprecision highp float;precision highp int;\n' + text);
+      g.compileShader(s);
+      if (!g.getShaderParameter(s, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(s), text);
+      g.attachShader(p, s);
+    }
+    ['p', 'n', 'a', 'b', 'c', 'uv'].forEach((name, i) => g.bindAttribLocation(p, i, name)); /* so that programs can share a mesh */
+    g.linkProgram(p);
+    if (!g.getProgramParameter(p, g.LINK_STATUS)) console.error(g.getProgramInfoLog(p));
+    const at = {}, n = g.getProgramParameter(p, g.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const name = g.getActiveUniform(p, i).name; at[name.replace('[0]', '')] = g.getUniformLocation(p, name); }
+    /* Uniforms by name: a number, an array of 2 to 4 numbers, a 4x4 matrix, or a texture as { tex, unit } */
+    return {
+      p, at,
+      use(values) {
+        g.useProgram(p);
+        for (const k in values) {
+          const v = values[k], loc = at[k];
+          if (!loc) continue;
+          if (typeof v === 'number') g.uniform1f(loc, v);
+          else if (v.tex) { g.activeTexture(g.TEXTURE0 + v.unit); g.bindTexture(g.TEXTURE_2D, v.tex); g.uniform1i(loc, v.unit); }
+          else if (v.length === 16) g.uniformMatrix4fv(loc, false, v);
+          else g['uniform' + v.length + 'fv'](loc, v);
+        }
+        return this;
+      }
+    };
+  },
+  /* Vertices from { name: [floats, size, once per instance] }, bound to the program's attributes */
+  mesh(g, prog, parts, index) {
+    const vao = g.createVertexArray(), bufs = {};
+    g.bindVertexArray(vao);
+    for (const k in parts) {
+      const [data, n, each] = parts[k], loc = g.getAttribLocation(prog.p, k);
+      bufs[k] = g.createBuffer();
+      g.bindBuffer(g.ARRAY_BUFFER, bufs[k]);
+      g.bufferData(g.ARRAY_BUFFER, data, g.STATIC_DRAW);
+      if (loc < 0) continue;
+      g.enableVertexAttribArray(loc);
+      g.vertexAttribPointer(loc, n, g.FLOAT, false, 0, 0);
+      if (each) g.vertexAttribDivisor(loc, 1);
+    }
+    if (index) { g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ELEMENT_ARRAY_BUFFER, index, g.STATIC_DRAW); }
+    g.bindVertexArray(null);
+    return { vao, bufs };
+  },
+  screen(g, prog) { return this.mesh(g, prog, { p: [new Float32Array([-1, -1, 3, -1, -1, 3]), 2] }); },
+  texture(g, src, mips, old) {
+    const t = old || g.createTexture();
+    g.bindTexture(g.TEXTURE_2D, t);
+    if (src.getContext) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, src);
+    else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, src.w, src.h, 0, g.RGBA, g.UNSIGNED_BYTE, src.data || null);
+    if (mips) g.generateMipmap(g.TEXTURE_2D);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mips ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+    return t;
+  },
+  /* An engraver's ruled lines. The texture holds the distance to the nearest line, 128 lines across. Each smaller copy of it holds
+     half as many lines at the same spacing, so the graphics chip itself thins them out with distance and they never shimmer.
+     In a shader: rule(l, wide), where l is the number of lines so far divided by 128 and wide runs from 0 to 1. */
+  rules(g) {
+    if (this.ruled) return this.ruled;
+    const t = this.ruled = g.createTexture();
+    g.bindTexture(g.TEXTURE_2D, t);
+    for (let level = 0, w = 1536; ; level++, w >>= 1) {
+      const d = new Uint8Array(w * 4);
+      for (let i = 0; i < w; i++) { const a = (i + 0.5) / 12; d[i * 4] = Math.round(255 * 2 * Math.abs(a - Math.round(a))); d[i * 4 + 3] = 255; }
+      g.texImage2D(g.TEXTURE_2D, level, g.RGBA, w, 1, 0, g.RGBA, g.UNSIGNED_BYTE, d);
+      if (w === 1) break;
+    }
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT);
+    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAX_LEVEL, 7);
+    return t;
+  },
+  RULE: `uniform sampler2D lines;
+    mediump float rule(highp float l,mediump float wide){mediump float d=texture(lines,vec2(l,.5),-1.).r;return clamp((wide-d)*max(.0035/fwidth(l),2.7)+.5,0.,1.);}
+  `,
+  /* A flat sheet of n by m squares over the screen, for soft gradients worked out at its corners */
+  sheet(g, prog, n, m) {
+    const P = [];
+    for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]) P.push((i + a) / n * 2 - 1, (j + b) / m * 2 - 1);
+    return { ...this.mesh(g, prog, { p: [new Float32Array(P), 2] }), n: P.length / 2 };
+  },
+  draw(g, mesh) { g.bindVertexArray(mesh.vao); g.drawArrays(g.TRIANGLES, 0, mesh.n); },
+  canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+};
+document.addEventListener('visibilitychange', () => Scenes.refresh());
+const SCENE_OF = { mandala: 'mandala', shlokas: 'leaf', railway: 'relief' };
+const lerp = (a, b, f) => a + (b - a) * f, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+
+/* 4x4 matrices, column by column */
+function matMul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  return o;
+}
+/* A camera at eye looking at a point; shift moves the picture on the screen without turning the camera. */
+function cameraMatrix(eye, at, fov, near, far, shiftX, shiftY) {
+  const f = 1 / Math.tan(fov * RAD / 2), n = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+  const z = n([eye[0] - at[0], eye[1] - at[1], eye[2] - at[2]]), x = n([z[2], 0, -z[0]]);
+  const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+  const dot = a => -(a[0] * eye[0] + a[1] * eye[1] + a[2] * eye[2]);
+  const view = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, dot(x), dot(y), dot(z), 1];
+  const proj = [f * 9 / 16, 0, 0, 0, 0, f, 0, 0, -(shiftX || 0), -(shiftY || 0), (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
+  return matMul(proj, view);
+}
+
+/* MANDALA: a printed chart of the sky in black and one red, like the plates of an old almanac.
+   The outer ring is the real sky over Bengaluru: the 27 nakshatras turn so that whatever is rising stands at the left
+   and whatever is setting at the right, and the Sun and the Moon ride on the rim at their true places. Inside it are
+   the 30 tithis, drawn as moons, with the full moon at the top. The lotuses turn slowly; the Sri Yantra does not. */
+const NAKSHATRA_DEVA = ['अश्विनी', 'भरणी', 'कृत्तिका', 'रोहिणी', 'मृगशिरा', 'आर्द्रा', 'पुनर्वसु', 'पुष्य', 'आश्लेषा', 'मघा', 'पू.फा.', 'उ.फा.', 'हस्त',
+  'चित्रा', 'स्वाती', 'विशाखा', 'अनुराधा', 'ज्येष्ठा', 'मूल', 'पू.षा.', 'उ.षा.', 'श्रवण', 'धनिष्ठा', 'शतभिषा', 'पू.भा.', 'उ.भा.', 'रेवती'];
+/* The nine triangles as [base height, half the base, height of the point] in a circle of radius 1. The old rule for drawing them
+   (lines at 6, 12, 17, 20, 23, 27, 30, 36 and 42 parts of a diameter of 48) nearly closes; these values make every crossing exact. */
+const SRI_YANTRA = [[0.73613, 0.55811, -0.09634], [0.48814, 0.66064, -0.75605], [0.28083, 0.95976, -1], [0.17954, 0.30912, -0.49662],
+  [0.06201, 0.25539, -0.26098], [-0.09634, 0.35029, 0.48814], [-0.26098, 0.96534, 1], [-0.49662, 0.68463, 0.73613], [-0.75605, 0.50307, 0.28083]];
+
+/* The point of the zodiac now rising in the east at Bengaluru, in the same sidereal degrees as moonSidereal(). */
+function ascendant(ms) {
+  const t = centuries(ms), tilt = (23.4393 - 0.013 * t) * RAD, lat = LAT * RAD;
+  const th = mod(280.46062 + 360.98564737 * (ms / DAY_MS + 2440587.5 - 2451545) + LON, 360) * RAD;
+  return mod(Math.atan2(Math.cos(th), -(Math.sin(th) * Math.cos(tilt) + Math.tan(lat) * Math.sin(tilt))) / RAD - ayanamsa(ms), 360);
+}
+
+Scenes.all.mandala = {
+  N: 1800, /* pixels across the drawing */
+  make(g) {
+    /* The plate is five rings, each turned by its own angle. The drawing says where there is solid ink (red), where there is
+       the red colour (green), and how dark the ruled shading is (blue). The shading follows the rings, as on a banknote. */
+    this.art = Scenes.program(g, `in vec4 p;uniform vec4 at;uniform float turn,grow;out highp vec4 u;void main(){
+        float c=cos(turn),s=sin(turn);vec2 q=p.xy;u=vec4(vec2(c*q.x-s*q.y,s*q.x+c*q.y)*vec2(.4716,-.4716)+.5,p.w*62./128.,grow*2.2-p.w*1.0-p.z*.2);
+        gl_Position=vec4((at.xy+q*at.z)/vec2(640.,360.),0.,1.);}`, `precision mediump float;in highp vec4 u;out vec4 o;uniform sampler2D art;uniform vec3 inkc,red;` + Scenes.RULE + `
+      void main(){
+        vec3 m=texture(art,u.xy,-.7).rgb;
+        float ink=max(clamp((m.r-.5)*1.8+.5,0.,1.),rule(u.z,m.b*1.25-.22)*(1.-m.g)),spot=clamp((m.g-.5)*1.8+.5,0.,1.)*(1.-ink);
+        o=vec4(inkc*ink+red*spot,ink+spot)*clamp(u.w*12.,0.,1.);
+      }`);
+    this.rings = [[0.8265, 1.003], [0.744, 0.8265], [0.578, 0.744], [0.4115, 0.578], [0, 0.4115]].map(([r1, r2]) => {
+      const P = [], at = (i, j) => { const f = i / 160, a = f * 2 * Math.PI, r = lerp(r1, r2, j); return [Math.sin(a) * r, Math.cos(a) * r, f, r]; };
+      for (let i = 0; i < 160; i++) P.push(...at(i, 0), ...at(i + 1, 0), ...at(i, 1), ...at(i + 1, 0), ...at(i + 1, 1), ...at(i, 1));
+      return { ...Scenes.mesh(g, this.art, { p: [new Float32Array(P), 4] }), n: P.length / 4 };
+    });
+    /* The Sun and the Moon on the rim. First the plate is wiped clean under them, then they are printed. */
+    this.orb = Scenes.program(g, `in vec2 p;uniform vec4 at;uniform vec3 orb;out vec2 w;void main(){w=p*orb.z;gl_Position=vec4((at.xy+(orb.xy+w)*at.z)/vec2(640.,360.),0.,1.);}`, `precision mediump float;
+      in vec2 w;out vec4 o;uniform vec4 face;uniform float kind,show;uniform vec3 inkc,red;
+      void main(){
+        float r=length(w),f=fwidth(r);
+        if(kind<.5){o=vec4(0.,0.,0.,smoothstep(face.w,face.w-f,r)*show);return;}
+        if(kind<1.5){                                               /* the Sun: a disc and sixteen rays */
+          float a=abs(fract(atan(w.y,w.x)*2.5465)-.5)*2.,ray=clamp((1.-(r-.046)/.030-a)*r*20./f*.02,0.,1.)*step(.046,r);
+          o=vec4(red,1.)*max(smoothstep(.039,.039-f,r),ray)*show;
+        }else{                                                      /* the Moon: face.xy points to the Sun, face.z is the edge of the light */
+          vec2 z=vec2(dot(w,face.xy),dot(w,vec2(-face.y,face.x)));
+          float dark=smoothstep(f,-f,z.x-face.z*sqrt(max(0.,.00152-z.y*z.y))),in1=smoothstep(.039,.039-f,r),rim=smoothstep(.0365-f,.0365,r)*in1;
+          o=vec4(inkc,1.)*max(rim,dark*in1)*show;
+        }
+      }`);
+    this.square = { ...Scenes.mesh(g, this.orb, { p: [new Float32Array([-1, -1, 1, -1, -1, 1, 1, -1, 1, 1, -1, 1]), 2] }), n: 6 };
+    this.plate = null; this.key = '';
+  },
+  enter() { this.key = ''; this.away = 0; },
+  paint(g, ms) {
+    /* A canvas does not wait for a font as the page does, so draw again when it has come. */
+    if (!document.fonts.check('40px Deva', NAKSHATRA_DEVA[0])) document.fonts.load('40px Deva', NAKSHATRA_DEVA[0]).then(() => { this.key = ''; });
+    const N = this.N, R = N / 2.12, C = Scenes.canvas(N, N), c = C.getContext('2d'), INK = '#f00', RED = '#0f0', tone = v => `rgb(0,0,${Math.round(v * 255)})`;
+    c.fillStyle = '#000'; c.fillRect(0, 0, N, N);
+    c.translate(N / 2, N / 2); c.scale(R, R); c.lineJoin = 'round'; c.lineCap = 'round';
+    const disc = (r, fill) => { c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = fill; c.fill(); };
+    const line = (r, w) => { c.beginPath(); c.arc(0, 0, r, 0, 7); c.lineWidth = w; c.strokeStyle = INK; c.stroke(); };
+    const dot = (a, r, s, fill) => { c.beginPath(); c.arc(Math.cos(a) * r, Math.sin(a) * r, s, 0, 7); c.fillStyle = fill || INK; c.fill(); };
+    const shade = (r1, r2, a, b) => { const q = c.createRadialGradient(0, 0, r1, 0, 0, r2); q.addColorStop(0, tone(a)); q.addColorStop(1, tone(b)); return q; };
+
+    /* The ring of nakshatras, with 108 beads: four quarters for each of the 27 */
+    line(0.992, 0.011); line(0.952, 0.004); line(0.838, 0.010); line(0.826, 0.003);
+    for (let i = 0; i < 108; i++) dot(i * Math.PI / 54 + Math.PI / 108, 0.971, i % 4 === 3 ? 0.0085 : 0.0045, i % 4 === 3 ? RED : INK);
+    for (let i = 0; i < 27; i++) {
+      const a = Math.PI - i * 2 * Math.PI / 27; /* longitude grows anticlockwise from the left */
+      c.beginPath(); c.moveTo(Math.cos(a) * 0.838, Math.sin(a) * 0.838); c.lineTo(Math.cos(a) * 0.952, Math.sin(a) * 0.952);
+      c.lineWidth = 0.004; c.strokeStyle = INK; c.stroke();
+      c.save(); c.rotate(a - Math.PI / 27 + Math.PI / 2); c.translate(0, -0.877); c.scale(1 / R, 1 / R);
+      const size = 0.066 * R;
+      c.font = size + 'px Deva'; c.textAlign = 'center'; c.fillStyle = INK;
+      const wide = c.measureText(NAKSHATRA_DEVA[i]).width;
+      if (wide > 0.175 * R) c.font = size * 0.175 * R / wide + 'px Deva';
+      c.fillText(NAKSHATRA_DEVA[i], 0, 0); c.restore();
+    }
+    /* Thirty moons, new at the foot and full at the head. To-day's has a red ring. */
+    const today = tithiIndex(ms);
+    for (let i = 0; i < 30; i++) {
+      const a = Math.PI / 2 + (i + 1) * Math.PI / 15, x = Math.cos(a) * 0.784, y = Math.sin(a) * 0.784, r = 0.0225;
+      const e = (i + 1) * 12 * RAD, side = i < 15 ? 1 : -1, bulge = Math.cos(e) * r;
+      c.save(); c.translate(x, y); c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = INK; c.fill();
+      c.beginPath(); c.arc(0, 0, r * 0.88, -Math.PI / 2, Math.PI / 2, side < 0); c.ellipse(0, 0, Math.abs(bulge) * 0.88, r * 0.88, 0, Math.PI / 2, -Math.PI / 2, side > 0 === bulge > 0);
+      c.fillStyle = '#000'; c.fill();
+      if (i === today) { c.beginPath(); c.arc(0, 0, r + 0.011, 0, 7); c.lineWidth = 0.008; c.strokeStyle = RED; c.stroke(); }
+      c.restore();
+    }
+    /* Lotuses. The petals behind are shaded dark and the ones in front are left light, dark only at the foot. */
+    const petals = (n, r1, r2, wide, front) => {
+      for (let i = 0; i < n; i++) {
+        c.save(); c.rotate((i + (front ? 0 : 0.5)) * 2 * Math.PI / n);
+        const m = r2 - r1, q = (u, v) => `${(u * wide).toFixed(4)} ${(-r1 - v * m).toFixed(4)}`; /* broad at the foot, drawn in to a point */
+        const p = new Path2D(`M${q(0.55, 0)}C${q(1.0, 0.20)} ${q(1.04, 0.50)} ${q(0.52, 0.76)}Q${q(0.16, 0.90)} ${q(0, 1)}Q${q(-0.16, 0.90)} ${q(-0.52, 0.76)}C${q(-1.04, 0.50)} ${q(-1.0, 0.20)} ${q(-0.55, 0)}Z`);
+        c.fillStyle = tone(0);
+        if (!front) { const f = c.createLinearGradient(0, -r1, 0, -r2); f.addColorStop(0, tone(0.95)); f.addColorStop(1, tone(0.5)); c.fillStyle = f; }
+        c.fill(p); c.strokeStyle = INK; c.lineWidth = 0.0068; c.stroke(p);
+        if (front) { /* strokes that rise from the foot, thick to thin, longest in the middle */
+          c.save(); c.clip(p); c.fillStyle = INK;
+          const k = Math.round(wide * 90);
+          for (let j = -k; j <= k; j++) {
+            const u = j / k, top = 0.62 - 0.30 * u * u - (j % 2 ? 0.20 : 0), w = 0.36 / k;
+            c.beginPath(); c.moveTo((u * 0.62 - w) * wide, -r1); c.quadraticCurveTo(u * 1.12 * wide, -r1 - m * top * 0.5, u * 0.86 * wide, -r1 - m * top); c.quadraticCurveTo(u * 1.12 * wide + w * wide, -r1 - m * top * 0.5, (u * 0.62 + w) * wide, -r1); c.fill();
+          }
+          c.restore();
+          c.beginPath(); c.arc(0, -r1 - m * 0.80, 0.0065, 0, 7); c.fillStyle = RED; c.fill();
+        }
+        c.restore();
+      }
+    };
+    disc(0.742, shade(0.58, 0.742, 0.62, 0.16)); line(0.742, 0.009);
+    petals(16, 0.59, 0.735, 0.105, false);
+    petals(16, 0.586, 0.727, 0.112, true);
+    disc(0.584, '#000'); line(0.584, 0.009); line(0.571, 0.003);
+    for (let i = 0; i < 48; i++) dot(i * Math.PI / 24, 0.5605, 0.0042, i % 6 ? INK : RED);
+    disc(0.55, shade(0.41, 0.55, 0.62, 0.16)); line(0.55, 0.004);
+    petals(8, 0.422, 0.545, 0.155, false);
+    petals(8, 0.418, 0.540, 0.166, true);
+    /* The Sri Yantra: its small triangles in red, then the lines */
+    disc(0.418, '#000'); line(0.414, 0.011); line(0.400, 0.003);
+    disc(0.398, shade(0.24, 0.398, 0, 0.42));
+    const Y = 0.392, tri = ([b, w, a]) => new Path2D(`M${-w * Y} ${-b * Y}H${w * Y}L0 ${-a * Y}Z`), all = new Path2D();
+    for (const s of SRI_YANTRA) all.addPath(tri(s)); /* odd depths of overlap are the small triangles */
+    c.fillStyle = RED; c.fill(all, 'evenodd');
+    c.lineJoin = 'miter'; c.strokeStyle = INK; c.lineWidth = 0.0058;
+    for (const s of SRI_YANTRA) c.stroke(tri(s));
+    c.beginPath(); c.arc(0, 0.002, 0.0105, 0, 7); c.fillStyle = INK; c.fill();
+    this.plate = Scenes.texture(g, C, true, this.plate);
+    C.width = 1;
+  },
+  frame(g, t, dt) {
+    const ms = now(), key = String(tithiIndex(ms));
+    if (key !== this.key) { this.paint(g, ms); this.key = key; }
+    /* After a while alone the chart moves to the middle of the page and the words fade. */
+    this.away = clamp(this.away + (idleFor() > 45 ? dt : -dt * 3) / 4, 0, 1);
+    const f = ease(this.away), at = [lerp(-300, 0, f), lerp(3, 0, f), lerp(268, 316, f), 0], asc = ascendant(ms), inkc = [0.114, 0.094, 0.071], red = [0.592, 0.137, 0.102];
+    const place = lon => { const a = Math.PI + (lon - asc) * RAD; return [Math.cos(a) * 1.035, Math.sin(a) * 1.035]; };
+    const s = place(sunSidereal(ms)), m = place(moonSidereal(ms)), e = elongation(ms) * RAD, grow = Math.min(1, t / 5), show = clamp(t - 3, 0, 1);
+    g.disable(g.DEPTH_TEST); g.disable(g.BLEND);
+    g.clear(g.COLOR_BUFFER_BIT);
+    this.rings.forEach((ring, i) => {
+      this.art.use({ at, grow, inkc, red, turn: [asc * RAD, 0, t * 0.021, -t * 0.03, 0][i], art: { tex: this.plate, unit: 0 }, lines: { tex: Scenes.rules(g), unit: 1 } });
+      Scenes.draw(g, ring);
+    });
+    const d = Math.hypot(s[0] - m[0], s[1] - m[1]) || 1, moon = [(s[0] - m[0]) / d, (s[1] - m[1]) / d, Math.cos(e), 0.052];
+    g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+    for (const [orb, face, kind] of [[[...s, 0.09], [0, 0, 0, 0.082], 1], [[...m, 0.06], moon, 2]]) for (const k of [0, kind]) { g.blendFunc(k ? g.ONE : g.ZERO, g.ONE_MINUS_SRC_ALPHA); this.orb.use({ at, orb, face, kind: k, show, inkc, red }); Scenes.draw(g, this.square); }
+    g.disable(g.BLEND);
+    el('m-words').style.opacity = (1 - f).toFixed(2);
+  }
+};
+
+/* SHLOKAS: an engraving for each verse inside a kolam. The drawings below are only soft shapes in grey; the shader cuts them
+   into lines that bend with the light, the way a banknote is engraved. The page is still, like print: it is drawn once a verse.
+   A plate is 400 wide and 540 high. shape(), tube() and turned() draw the tone and, beside it, a mask: red ink, figure, part. */
+function Plate(size) {
+  const T = Scenes.canvas(400 * size, 540 * size), M = Scenes.canvas(400 * size, 540 * size), a = T.getContext('2d'), b = M.getContext('2d');
+  let part = 0;
+  a.scale(size, size); b.scale(size, size);
+  a.lineCap = b.lineCap = 'round';
+  const grey = v => { const n = Math.round(clamp(v, 0, 1) * 255); return `rgb(${n},${n},${n})`; };
+  const mark = red => `rgb(${red ? 255 : 0},255,${part * 37 % 200 + 40})`;
+  const P = {
+    T, M, cut: { rays: null, water: 0, ripple: 1 },
+    next() { part++; return P; },
+    sky(top, foot) { const q = a.createLinearGradient(0, 0, 0, 540); q.addColorStop(0, grey(top)); q.addColorStop(1, grey(foot)); a.fillStyle = q; a.fillRect(0, 0, 400, 540); b.fillStyle = '#000'; b.fillRect(0, 0, 400, 540); },
+    glow(x, y, r, v) { const q = a.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(255,255,255,${v})`); q.addColorStop(1, 'rgba(255,255,255,0)'); a.fillStyle = q; a.fillRect(0, 0, 400, 540); },
+    /* tone: a number, or [x1, y1, v1, x2, y2, v2] for a straight blend, or { x, y, r, in, out } for a round one */
+    fill(tone) {
+      if (typeof tone === 'number') return grey(tone);
+      const q = Array.isArray(tone) ? a.createLinearGradient(tone[0], tone[1], tone[3], tone[4]) : a.createRadialGradient(tone.x, tone.y, 0, tone.x, tone.y, tone.r);
+      q.addColorStop(0, grey(Array.isArray(tone) ? tone[2] : tone.in)); q.addColorStop(1, grey(Array.isArray(tone) ? tone[5] : tone.out));
+      return q;
+    },
+    shape(d, tone, red) { const p = typeof d === 'string' ? new Path2D(d) : d; part++; a.fillStyle = P.fill(tone); a.fill(p); b.fillStyle = mark(red); b.fill(p); return P; },
+    round(x, y, r, tone, red) { const p = new Path2D(); p.arc(x, y, r, 0, 7); return P.shape(p, tone === undefined ? { x: x - r * 0.35, y: y - r * 0.4, r: r * 1.5, in: 1, out: 0.05 } : tone, red); },
+    line(d, width, v, red) { const p = new Path2D(d); part++; a.lineWidth = b.lineWidth = width; a.strokeStyle = grey(v); a.stroke(p); b.strokeStyle = mark(red); b.stroke(p); return P; },
+    shade(d, width, v) { a.lineWidth = width; a.strokeStyle = grey(v); a.stroke(new Path2D(d)); return P; }, /* a change of tone inside a shape, with no edge */
+    /* A round rod through the points, thick to thin */
+    tube(pts, r1, r2, red, lit) {
+      part++;
+      const n = pts.length - 1, steps = 26 * n, at = (i, k) => { const g = j => pts[clamp(j, 0, n)][k], s = Math.min(n - 1, Math.floor(i)), f = i - s, p0 = g(s - 1), p1 = g(s), p2 = g(s + 1), p3 = g(s + 2); return 0.5 * (2 * p1 + (p2 - p0) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (3 * p1 - p0 - 3 * p2 + p3) * f * f * f); };
+      for (let k = 0; k < 9; k++) { /* from the dark rim in to the lit side, one coat over another */
+        const f = k / 8, coat = grey((lit || 1) * (0.06 + 0.94 * Math.pow(f, 0.8)));
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps * n, r = lerp(r1, r2, i / steps), x = at(u, 0), y = at(u, 1);
+          a.fillStyle = coat; a.beginPath(); a.arc(x - r * 0.42 * f, y - r * 0.12 * f, r * (1 - 0.86 * f), 0, 7); a.fill();
+          if (!k) { b.fillStyle = mark(red); b.beginPath(); b.arc(x, y, r, 0, 7); b.fill(); }
+        }
+      }
+      return P;
+    },
+    /* A form turned on a lathe: pairs of height and radius down the axis */
+    turned(cx, pts, red) {
+      part++;
+      const n = pts.length - 1;
+      for (let i = 0; i < n; i++) {
+        const [y1, r1] = pts[i], [y2, r2] = pts[i + 1];
+        for (let y = y1; y < y2; y += 0.8) {
+          const f = (y - y1) / (y2 - y1), k = f * f * (3 - 2 * f), r = lerp(r1, r2, k), lean = clamp((r2 - r1) / (y2 - y1), -1.5, 1.5) * -0.16, q = a.createLinearGradient(cx - r, 0, cx + r, 0);
+          for (const [s, v] of [[0, 0.1], [0.3, 0.98], [0.46, 0.86], [0.8, 0.22], [0.93, 0.05], [1, 0.3]]) q.addColorStop(s, grey(v + lean));
+          a.fillStyle = q; b.fillStyle = mark(red);
+          a.fillRect(cx - r, y, 2 * r, 1.2); b.fillRect(cx - r, y, 2 * r, 1.2);
+        }
+      }
+      return P;
+    },
+    flame(x, y, k) {
+      const d = (w, h) => `M${x} ${y - h * k}C${x + w * 1.1 * k} ${y - h * 0.5 * k} ${x + w * k} ${y} ${x} ${y}C${x - w * k} ${y} ${x - w * 0.8 * k} ${y - h * 0.45 * k} ${x} ${y - h * k}Z`;
+      P.shape(d(20, 62), 0.3, true); return P.shape(d(9, 30), 1);
+    },
+    petal(x, y, turn, len, wide, tone, red) {
+      const c = Math.cos(turn), s = Math.sin(turn), q = (u, v) => `${(x + u * c - v * s).toFixed(1)} ${(y + u * s + v * c).toFixed(1)}`;
+      const g = [x, y, 0.25, x + len * s, y - len * c, 1], t = tone || g;
+      return P.shape(`M${q(0, 0)}C${q(wide, -len * 0.22)} ${q(wide * 0.8, -len * 0.75)} ${q(0, -len)}C${q(-wide * 0.8, -len * 0.75)} ${q(-wide, -len * 0.22)} ${q(0, 0)}Z`, t, red);
+    },
+    moon(x, y, r, bite) { P.round(x, y, r, 1); if (bite) { const p = new Path2D(); p.arc(x + r * 0.42, y - r * 0.2, r * 0.86, 0, 7); a.fillStyle = grey(0.3); a.fill(p); b.fillStyle = '#000'; b.fill(p); } return P; }
+  };
+  return P;
+}
+
+function lotusBloom(P, x, y, k, red) {
+  for (const [n, len, wide, spread] of [[8, 150, 30, 1.5], [7, 140, 32, 1.12], [6, 132, 33, 0.8], [5, 124, 33, 0.52], [3, 112, 32, 0.24]]) {
+    for (let i = 0; i < n; i++) { /* from the outside in, so the middle petals lie on top */
+      const j = i % 2 ? n - 1 - (i - 1) / 2 : i / 2, u = n === 1 ? 0 : j / (n - 1) * 2 - 1;
+      P.petal(x + u * 26 * k, y, u * spread, len * k * (1 - 0.12 * Math.abs(u)), wide * k, null, red && n === 3);
+    }
+  }
+}
+function tree(P, x, foot, k) {
+  P.tube([[x, foot], [x - 5 * k, foot - 90 * k], [x + 4 * k, foot - 170 * k]], 30 * k, 20 * k);
+  for (const [dx, dy, r] of [[-92, -190, 12], [-50, -230, 12], [48, -232, 12], [96, -186, 12]]) P.tube([[x, foot - 120 * k], [x + dx * 0.5 * k, foot + (dy * 0.86) * k], [x + dx * k, foot + dy * k]], 15 * k, 7 * k);
+  for (const [dx, len] of [[-116, 150], [-84, 172], [-62, 120], [-40, 168], [42, 150], [70, 176], [94, 128], [120, 158]]) P.tube([[x + dx * k, foot - 190 * k], [x + (dx + 3) * k, foot - (190 - len * 0.5) * k], [x + (dx - 1) * k, foot - (190 - len) * k]], 3.6 * k, 2.2 * k);
+  /* leaves in clumps, the higher ones behind */
+  const clumps = [];
+  for (let i = 0; i < 150; i++) { const a = i * 2.39996, m = Math.sqrt((i + 0.5) / 150), dy = Math.sin(a) * m; clumps.push([Math.cos(a) * m * 158, dy * (dy > 0 ? 44 : 118) - 212, 17 + 8 * Math.abs(Math.sin(i * 7.7))]); }
+  clumps.sort((p, q) => p[1] - q[1]);
+  for (const [dx, dy, r] of clumps) P.round(x + dx * k, foot + dy * k, r * k);
+}
+function wheel(P, x, y, r, n, tips) {
+  if (tips) for (let i = 0; i < 24; i++) P.petal(x + Math.sin(i * Math.PI / 12) * r * 0.98, y - Math.cos(i * Math.PI / 12) * r * 0.98, i * Math.PI / 12 + 0.35, r * 0.27, r * 0.085, 0.35, true);
+  const ring = (r1, r2, v, red) => { const p = new Path2D(); p.arc(x, y, r1, 0, 2 * Math.PI); p.moveTo(x + r2, y); p.arc(x, y, r2, 2 * Math.PI, 0, true); P.shape(p, v, red); };
+  ring(r, r * 0.86, { x: x - r * 0.3, y: y - r * 0.4, r: r * 1.5, in: 1, out: 0.2 }); ring(r * 0.86, r * 0.80, 0.12);
+  for (let i = 0; i < n; i++) {
+    const a = i * 2 * Math.PI / n, c = Math.sin(a), s = -Math.cos(a), w = i % 2 && n > 12 ? 0.022 : 0.05;
+    P.shape(`M${x + c * r * 0.2 - s * r * w * 1.6} ${y + s * r * 0.2 + c * r * w * 1.6}L${x + c * r * 0.82 - s * r * w * 0.7} ${y + s * r * 0.82 + c * r * w * 0.7}L${x + c * r * 0.82 + s * r * w * 0.7} ${y + s * r * 0.82 - c * r * w * 0.7}L${x + c * r * 0.2 + s * r * w * 1.6} ${y + s * r * 0.2 - c * r * w * 1.6}Z`, 0.62);
+    if (w > 0.03) P.round(x + c * r * 0.53, y + s * r * 0.53, r * 0.082);
+  }
+  P.round(x, y, r * 0.22); P.round(x, y, r * 0.1, 0.2, true);
+}
+function hills(P, y, heights, light) { /* ridges with a lit side and a dark side */
+  heights.forEach(([x, h, w], i) => {
+    P.shape(`M${x} ${y - h}L${x - w * 0.35} ${y - h * 0.52}L${x - w * 0.62} ${y - h * 0.36}L${x - w} ${y}H${x + w * 0.12}L${x - w * 0.05} ${y - h * 0.3}L${x + w * 0.1} ${y - h * 0.58}Z`, [x, y - h, 1, x - w * 0.4, y, light]);
+    P.shape(`M${x} ${y - h}L${x + w * 0.1} ${y - h * 0.58}L${x - w * 0.05} ${y - h * 0.3}L${x + w * 0.12} ${y}H${x + w}L${x + w * 0.55} ${y - h * 0.4}L${x + w * 0.3} ${y - h * 0.56}Z`, [x, y - h, 0.42, x + w * 0.5, y, light * 0.35]);
+  });
+}
+const PLATES = {
+  hand(P) {
+    P.sky(0.62, 0.86); P.glow(200, 170, 190, 0.8);
+    P.tube([[200, 420], [200, 560]], 50, 56);
+    P.shape('M142 300C138 360 150 420 172 440H232C256 418 266 350 260 296C250 262 150 258 142 300Z', { x: 178, y: 320, r: 130, in: 1, out: 0.16 });
+    for (const f of [[[250, 318], [262, 262], [266, 200]], [[222, 296], [228, 220], [228, 142]], [[190, 292], [190, 210], [188, 122]], [[160, 300], [154, 226], [148, 156]], [[164, 400], [122, 350], [92, 282]]]) P.tube(f, 20, 13.5);
+    for (let i = 0; i < 8; i++) P.petal(200, 362, i * Math.PI / 4, 38, 11, 0.3, true);
+    P.round(200, 362, 9, 1);
+    for (const y of [462, 482]) P.shape(`M148 ${y}Q200 ${y + 18} 252 ${y}V${y + 11}Q200 ${y + 29} 148 ${y + 11}Z`, [148, 0, 0.3, 252, 0, 0.1], y > 470);
+    P.cut.rays = [200, 168, 60];
+  },
+  lamp(P) {
+    P.sky(0.32, 0.5); P.glow(200, 150, 250, 0.95);
+    P.turned(200, [[492, 96], [506, 104], [526, 112]]); P.turned(200, [[232, 11], [262, 9], [272, 22], [284, 10], [330, 9], [342, 20], [356, 28], [370, 14], [398, 11], [420, 16], [446, 40], [474, 78], [494, 92]]);
+    P.shape('M96 196C112 238 168 246 200 246C232 246 288 238 304 196Z', [110, 0, 0.98, 296, 0, 0.06]);
+    P.shape('M88 192C120 184 280 184 312 192C300 208 100 208 88 192Z', [88, 0, 0.35, 312, 0, 0.8]);
+    P.flame(200, 194, 1.5); for (const [x, k] of [[128, 0.8], [272, 0.8]]) P.flame(x, 194, k);
+    P.cut.rays = [200, 140, 58];
+  },
+  sun(P) {
+    P.sky(0.7, 0.95); P.glow(200, 205, 230, 0.7);
+    P.round(200, 205, 88, 1); P.round(200, 205, 78, { x: 175, y: 180, r: 130, in: 0.55, out: 0.12 }, true);
+    hills(P, 392, [[60, 60, 110], [330, 74, 130]], 0.6);
+    P.shape('M0 390H400V540H0Z', [0, 390, 0.75, 0, 540, 0.25]);
+    for (let i = 0; i < 11; i++) P.shape(`M${200 - 14 - i * 5.5} ${398 + i * 12.5}h${28 + i * 11}v5h${-28 - i * 11}Z`, 1, i % 3 === 0);
+    P.cut.rays = [200, 205, 92]; P.cut.water = 394;
+  },
+  kailash(P) {
+    P.sky(0.3, 0.72); P.moon(292, 92, 42, true); P.glow(292, 92, 150, 0.35);
+    hills(P, 430, [[330, 190, 150], [70, 200, 150], [190, 318, 230]], 0.6);
+    P.shape('M0 428C90 402 300 404 400 428V540H0Z', [0, 420, 0.8, 0, 540, 0.3]);
+    P.tube([[112, 540], [112, 236]], 6, 5.5);
+    P.shape('M112 118C124 156 122 190 118 232H106C102 190 100 156 112 118Z', [98, 0, 1, 126, 0, 0.1], true);
+    P.shape('M106 238C70 236 58 206 66 152C74 184 82 208 106 214Z', [60, 0, 1, 106, 0, 0.2], true); P.shape('M118 238C154 236 166 206 158 152C150 184 142 208 118 214Z', [118, 0, 0.7, 162, 0, 0.1], true);
+    P.shape('M84 266H140L117 290L140 314H84L107 290Z', [84, 0, 1, 140, 0, 0.1]); P.line('M112 290C140 300 148 320 142 344', 2.5, 0.1);
+    P.cut.rays = [292, 92, 46];
+  },
+  kalasha(P) {
+    P.sky(0.62, 0.9); P.glow(200, 190, 220, 0.7);
+    for (const u of [-1.15, 1.15, -0.78, 0.78, -0.4, 0.4]) P.petal(200 + u * 34, 262, u, 126 - Math.abs(u) * 14, 23);
+    P.turned(200, [[112, 3], [130, 13], [160, 42], [196, 54], [232, 46], [258, 30]]);
+    P.line('M200 118C184 160 184 210 194 250M200 118C216 160 218 210 208 250', 2, 0.15);
+    P.turned(200, [[252, 62], [264, 68], [272, 50], [292, 44], [312, 62], [350, 106], [390, 122], [428, 104], [458, 64], [470, 50], [480, 64], [496, 74], [506, 74]]);
+    P.shape('M84 372Q200 414 316 372V390Q200 434 84 390Z', [84, 0, 0.7, 316, 0, 0.1], true);
+    for (let i = 0; i < 13; i++) { const u = i / 12 * 2 - 1; P.round(200 + u * 112, 392 + 20 * (1 - u * u), 4.6, 1); }
+    for (let i = 0; i < 6; i++) P.petal(200, 356, i * Math.PI / 3, 26, 8, 0.25, true);
+    P.cut.rays = [200, 180, 64];
+  },
+  feather(P) {
+    P.sky(0.86, 0.66); P.glow(232, 150, 210, 0.6);
+    /* the vane: loose barbs down the shaft, longest at the top */
+    for (let i = 26; i >= 0; i--) {
+      const f = i / 26, y = 176 + f * 262, x = 230 - f * f * 80, l = 92 * Math.pow(1 - f * 0.62, 0.9) * Math.min(1, 0.62 + f * 2.4);
+      for (const s of [-1, 1]) P.shape(`M${x} ${y + 16}Q${x + s * l * 0.5} ${y + 8} ${x + s * l} ${y - 44}Q${x + s * l * 0.42} ${y - 22} ${x} ${y - 6}Z`, s < 0 ? [x - l, 0, 1, x, 0, 0.55] : [x, 0, 0.7, x + l, 0, 0.25]);
+    }
+    P.tube([[234, 190], [214, 300], [168, 420], [118, 520]], 3, 5);
+    const eye = (rx, ry, dy, v, red) => { const p = new Path2D(); p.ellipse(233, 142 + dy, rx, ry, 0.08, 0, 7); P.shape(p, v, red); };
+    eye(66, 88, 0, { x: 220, y: 110, r: 120, in: 0.95, out: 0.35 }); eye(50, 66, 8, 0.24); eye(39, 50, 14, 0.9); eye(29, 36, 20, 0.35, true); eye(15, 19, 26, 0.02);
+    P.tube([[34, 420], [366, 296]], 13, 12);
+    for (let i = 0; i < 7; i++) P.round(150 + i * 27, 377 - i * 10.1, 4.6, 0);
+    for (const x of [62, 336]) P.tube([[x, 409.5 - (x - 62) * 0.3735 + 13], [x + 1, 409.5 - (x - 62) * 0.3735 - 13]], 5, 5, true);
+    P.line('M62 424C56 452 70 470 60 500M62 424C70 452 82 470 78 498', 4, 0.3, true);
+    P.cut.rays = [233, 142, 95];
+  },
+  banyan(P) {
+    P.sky(0.7, 0.96); P.glow(200, 190, 230, 0.7); P.round(200, 150, 128, 1);
+    P.shape('M0 462C120 444 290 446 400 462V540H0Z', [0, 450, 0.85, 0, 540, 0.3]); tree(P, 200, 470, 1.12);
+    P.shape('M112 462H288L300 484H100Z', [100, 0, 1, 300, 0, 0.3]); P.shape('M100 484H300V506H100Z', [100, 0, 0.7, 300, 0, 0.1]); P.flame(200, 462, 0.62);
+    P.cut.rays = [200, 150, 130];
+  },
+  lotus(P) {
+    P.sky(0.62, 0.95); P.glow(200, 250, 240, 0.75); P.shape('M0 398H400V540H0Z', [0, 398, 0.8, 0, 540, 0.2]);
+    for (const [x, y, r] of [[78, 446, 74], [330, 452, 82], [196, 494, 92]]) P.shape(`M${x - r} ${y}C${x - r * 0.6} ${y - r * 0.3} ${x + r * 0.6} ${y - r * 0.3} ${x + r} ${y}C${x + r * 0.6} ${y + r * 0.3} ${x - r * 0.6} ${y + r * 0.3} ${x - r} ${y}Z`, [x - r, 0, 0.7, x + r, 0, 0.12]);
+    lotusBloom(P, 200, 412, 1.42, true); P.cut.rays = [200, 246, 70]; P.cut.water = 440;
+  },
+  gada(P) {
+    P.sky(0.7, 0.92); hills(P, 470, [[84, 210, 130], [318, 250, 150]], 0.62); P.glow(200, 170, 200, 0.6);
+    P.shape('M0 468C120 452 290 452 400 468V540H0Z', [0, 460, 0.8, 0, 540, 0.3]);
+    P.turned(200, [[40, 2], [58, 8], [70, 5], [78, 20], [92, 16], [104, 46], [138, 84], [176, 96], [214, 84], [246, 46], [258, 24], [268, 32], [280, 34], [290, 18]]);
+    P.line('M200 100C130 130 130 214 200 250M200 100C168 130 168 214 200 250M200 100C232 130 232 214 200 250M200 100C270 130 270 214 200 250', 2.4, 0.1);
+    P.shape('M104 168Q200 200 296 168V186Q200 218 104 186Z', [104, 0, 0.7, 296, 0, 0.1], true);
+    P.turned(200, [[288, 12], [380, 13], [396, 20], [408, 13], [474, 14], [486, 26], [504, 30], [516, 18]]);
+    P.cut.rays = [200, 172, 104];
+  },
+  ganesha(P) {
+    P.sky(0.62, 0.9); P.glow(200, 200, 230, 0.75);
+    for (const s of [-1, 1]) { const x = u => 200 + s * u; P.shape(`M${x(58)} 190C${x(96)} 128 ${x(182)} 138 ${x(178)} 214C${x(176)} 282 ${x(142)} 336 ${x(96)} 330C${x(76)} 326 ${x(64)} 290 ${x(56)} 262Z`, { x: 200 + s * 104 - 16, y: 206, r: 110, in: 0.96, out: 0.12 }); P.shape(`M${x(76)} 208C${x(104)} 172 ${x(156)} 180 ${x(152)} 224C${x(150)} 270 ${x(126)} 304 ${x(98)} 300C${x(84)} 290 ${x(74)} 250 ${x(76)} 208Z`, 0.42, true); }
+    P.turned(200, [[38, 3], [52, 11], [62, 7], [80, 26], [108, 42], [122, 34], [132, 62], [150, 74], [164, 76]]);
+    P.shape('M126 160H274V176Q200 192 126 176Z', 0.3, true);
+    P.shape('M124 178C112 236 126 296 160 326H240C274 296 288 236 276 178C240 160 160 160 124 178Z', { x: 178, y: 206, r: 140, in: 1, out: 0.12 });
+    for (const s of [-1, 1]) { P.shape(`M${200 + s * 34} 246Q${200 + s * 52} 230 ${200 + s * 70} 246Q${200 + s * 52} 256 ${200 + s * 34} 246Z`, 0.98); P.round(200 + s * 52, 245, 6, 0); P.line(`M${200 + s * 30} 228Q${200 + s * 54} 210 ${200 + s * 78} 230`, 3, 0.1); P.tube([[200 + s * 44, 306], [200 + s * 62, 336], [200 + s * (s < 0 ? 78 : 66), s < 0 ? 372 : 348]], 9, s < 0 ? 3.5 : 7); }
+    P.tube([[200, 238], [200, 300], [204, 366], [190, 430], [146, 458], [112, 432], [124, 402]], 34, 11);
+    for (let i = 0; i < 8; i++) P.line(`M${172 + i * 1.5} ${290 + i * 17}Q${201 - i * 0.6} ${300 + i * 17} ${231 - i * 2.7} ${288 + i * 17}`, 1.8, 0.1);
+    P.shape('M196 184C206 196 206 214 200 224C194 214 194 196 196 184Z', 0.2, true);
+    P.shape('M108 392C98 372 118 350 124 338C130 350 150 372 140 392C130 400 118 400 108 392Z', { x: 118, y: 368, r: 34, in: 1, out: 0.3 });
+    P.cut.rays = [200, 200, 190];
+  },
+  chakra(P) {
+    P.sky(0.55, 0.9); P.glow(200, 196, 220, 0.75); wheel(P, 200, 196, 124, 16, true);
+    P.shape('M0 408C60 384 90 424 150 404C210 384 240 424 300 404C340 390 370 402 400 408V540H0Z', [0, 396, 0.95, 0, 540, 0.2]);
+    for (let j = 0; j < 3; j++) for (let i = -1; i < 5; i++) { const x = i * 100 + (j % 2) * 50, y = 440 + j * 34; P.line(`M${x} ${y}C${x + 30} ${y - 26} ${x + 64} ${y - 20} ${x + 70} ${y - 2}C${x + 72} ${y + 10} ${x + 54} ${y + 10} ${x + 54} ${y - 1}`, 5, j % 2 ? 0.95 : 0.12); }
+    P.cut.rays = [200, 196, 168]; P.cut.water = 424;
+  },
+  bow(P) {
+    P.sky(0.7, 0.94); P.glow(212, 220, 220, 0.6); P.round(212, 214, 84, { x: 190, y: 190, r: 130, in: 0.6, out: 0.14 }, true);
+    P.shape('M0 470C120 452 290 452 400 470V540H0Z', [0, 460, 0.85, 0, 540, 0.3]);
+    P.line('M128 64L128 474', 2.4, 0.05);
+    P.tube([[128, 62], [150, 70], [214, 150], [226, 268], [214, 388], [150, 466], [128, 476]], 6, 6); P.tube([[222, 238], [227, 268], [222, 300]], 11, 11, true);
+    P.tube([[74, 268], [330, 268]], 4, 4); P.shape('M326 254L372 268L326 282L336 268Z', [326, 0, 1, 372, 0, 0.1]);
+    for (const s of [-1, 1]) P.shape(`M66 268L88 ${268 + s * 20}H122L106 268Z`, s < 0 ? 0.9 : 0.35, true);
+    P.cut.rays = [212, 214, 88];
+  },
+  wheel(P) {
+    P.sky(0.66, 0.92); P.glow(200, 240, 250, 0.6); P.shape('M0 423H400V540H0Z', [0, 423, 0.9, 0, 540, 0.25]);
+    for (let i = 0; i < 6; i++) P.line(`M0 ${436 + i * i * 3.4}H400`, 1.5 + i * 0.4, 0.2);
+    wheel(P, 200, 250, 166, 16, false); P.cut.rays = [200, 250, 170];
+  },
+  lake(P) {
+    P.sky(0.16, 0.62); P.glow(200, 136, 230, 0.6); P.moon(200, 136, 60);
+    for (const [x, y] of [[52, 60], [96, 128], [330, 72], [364, 160], [300, 200], [40, 210]]) P.shape(`M${x} ${y - 8}L${x + 2} ${y - 2}L${x + 8} ${y}L${x + 2} ${y + 2}L${x} ${y + 8}L${x - 2} ${y + 2}L${x - 8} ${y}L${x - 2} ${y - 2}Z`, 1);
+    hills(P, 306, [[70, 92, 120], [336, 112, 140], [210, 50, 120]], 0.4); P.shape('M0 304H400V540H0Z', [0, 304, 0.42, 0, 540, 0.1]);
+    for (let i = 0; i < 17; i++) { const w = 26 + i * 3.6 + (i % 3) * 8; P.shape(`M${200 - w} ${314 + i * 13}H${200 + w}V${319.5 + i * 13}H${200 - w}Z`, 1); }
+    P.cut.rays = [200, 136, 64]; P.cut.water = 306; P.cut.ripple = 0.12;
+  },
+  door(P) {
+    P.sky(0.05, 0.12);
+    const arch = (w, top, foot, v, red) => P.shape(`M${200 - w} ${foot}V${top + w * 0.9}C${200 - w} ${top + w * 0.3} ${200 - w * 0.5} ${top + w * 0.18} 200 ${top}C${200 + w * 0.5} ${top + w * 0.18} ${200 + w} ${top + w * 0.3} ${200 + w} ${top + w * 0.9}V${foot}Z`, v, red);
+    arch(178, 34, 470, [22, 0, 0.42, 378, 0, 0.12]); arch(152, 70, 462, 0.06); arch(138, 88, 460, [62, 0, 0.62, 338, 0, 0.2]); arch(112, 122, 452, 0.08); arch(100, 138, 450, [100, 0, 0.8, 300, 0, 0.34]);
+    arch(76, 172, 444, 0.3, true); arch(68, 184, 442, 1);
+    for (let i = 0; i < 5; i++) P.shape(`M${132 - i * 22} ${442 + i * 20}H${268 + i * 22}L${276 + i * 24} ${462 + i * 20}H${124 - i * 24}Z`, [0, 442 + i * 20, 1 - i * 0.12, 0, 462 + i * 20, 0.25]);
+    P.round(200, 318, 26, 1); P.flame(200, 372, 1.35); P.cut.rays = [200, 320, 70];
+  },
+  lights(P) {
+    P.sky(0.14, 0.4); P.shape('M0 170H400V540H0Z', [0, 170, 0.34, 0, 540, 0.08]);
+    hills(P, 172, [[80, 60, 120], [320, 74, 140]], 0.3);
+    for (const [x, y, k] of [[96, 206, 0.34], [180, 196, 0.3], [256, 210, 0.36], [330, 200, 0.32], [140, 254, 0.52], [286, 262, 0.55], [60, 304, 0.68], [212, 326, 0.82], [346, 340, 0.78], [118, 424, 1.1], [290, 456, 1.22]]) {
+      P.glow(x, y - 20 * k, 84 * k, 0.75); P.shape(`M${x - 50 * k} ${y}C${x - 40 * k} ${y + 34 * k} ${x + 40 * k} ${y + 34 * k} ${x + 50 * k} ${y}C${x + 30 * k} ${y - 9 * k} ${x - 30 * k} ${y - 9 * k} ${x - 50 * k} ${y}Z`, [x - 50 * k, 0, 1, x + 50 * k, 0, 0.1]);
+      P.flame(x, y - 1, k * 0.95); for (let i = 0; i < 3; i++) P.shape(`M${x - (20 - i * 5) * k} ${y + (36 + i * 11) * k}h${(40 - i * 10) * k}v${4 * k}h${-(40 - i * 10) * k}Z`, 0.95);
+    }
+    P.cut.water = 176; P.cut.ripple = 0.18;
+  },
+  steps(P) {
+    P.sky(0.6, 0.95); P.glow(200, 120, 220, 0.75); P.round(200, 118, 58, { x: 180, y: 98, r: 96, in: 0.6, out: 0.16 }, true);
+    hills(P, 480, [[62, 220, 130], [344, 250, 140], [200, 326, 220]], 0.62);
+    for (let i = 0; i < 26; i++) { const f = i / 25, y = 196 + 330 * Math.pow(f, 1.25), w = 5 + 62 * Math.pow(f, 1.4), x = 200 + Math.sin(f * 5.2) * 34 * (1 - f * 0.5), h = 3 + 13 * f; P.shape(`M${x - w} ${y}H${x + w}V${y + h * 0.55}H${x - w}Z`, 1); P.shape(`M${x - w} ${y + h * 0.55}H${x + w}V${y + h}H${x - w}Z`, 0.1); }
+    P.tube([[200, 194], [200, 118]], 2.4, 2); P.shape('M201 120C222 112 232 130 254 122C246 136 252 142 240 150C226 142 214 156 201 148Z', 0.9);
+    P.cut.rays = [200, 118, 62];
+  },
+  world(P) {
+    P.sky(0.4, 0.94); P.round(84, 92, 38, { x: 72, y: 80, r: 62, in: 0.6, out: 0.2 }, true); P.moon(318, 88, 34, true); P.glow(200, 240, 230, 0.6);
+    P.shape('M0 452C120 424 290 426 400 452V540H0Z', [0, 436, 0.9, 0, 540, 0.25]);
+    hills(P, 456, [[50, 70, 90], [352, 86, 100]], 0.7); tree(P, 200, 480, 1.0);
+    for (const [x, y] of [[128, 88], [160, 66], [196, 92], [246, 70]]) P.line(`M${x - 13} ${y - 5}Q${x - 6} ${y - 9} ${x} ${y}Q${x + 6} ${y - 9} ${x + 13} ${y - 5}`, 3, 0.05);
+    P.cut.rays = [200, 250, 150];
+  },
+  scales(P) {
+    P.sky(0.72, 0.94); P.glow(200, 200, 230, 0.6); P.round(200, 96, 40, { x: 186, y: 82, r: 66, in: 0.6, out: 0.16 }, true);
+    P.turned(200, [[470, 60], [486, 96], [506, 104], [516, 104]]); P.turned(200, [[128, 5], [146, 13], [158, 8], [176, 18], [196, 11], [320, 10], [336, 20], [350, 12], [440, 14], [472, 56]]);
+    P.tube([[52, 192], [120, 176], [200, 180], [280, 176], [348, 192]], 5, 5); P.round(200, 178, 16);
+    for (const x of [58, 342]) { P.line(`M${x} 194L${x - 46} 334M${x} 194L${x + 46} 334M${x} 194V334`, 2, 0.1); P.shape(`M${x - 54} 334C${x - 40} 378 ${x + 40} 378 ${x + 54} 334Z`, [x - 54, 0, 1, x + 54, 0, 0.08]); P.shape(`M${x - 54} 334C${x - 30} 326 ${x + 30} 326 ${x + 54} 334C${x + 30} 342 ${x - 30} 342 ${x - 54} 334Z`, 0.5); }
+    for (let i = -1; i < 2; i++) { P.petal(58, 334, i * 0.5, 46, 13, null, true); P.round(342 + i * 18, 322 - (i ? 0 : 6), 12); }
+    P.cut.rays = [200, 96, 44];
+  }
+};
+
+Scenes.all.leaf = {
+  still: true,
+  make(g) {
+    this.cut = Scenes.program(g, `in vec2 p;uniform vec4 box;out vec2 u;void main(){vec2 f=p*.5+.5;u=vec2(f.x,1.-f.y);vec2 s=box.xy+u*box.zw;gl_Position=vec4(s.x/640.-1.,1.-s.y/360.,0.,1.);}`, `
+      in vec2 u;out vec4 o;uniform sampler2D tone,mask;uniform vec3 rays,inkc,red,paper;uniform float water,ripple;
+      float cut(float ph,float w){float f=fwidth(ph);return smoothstep(w+f,w-f,abs(fract(ph)-.5)*2.)*step(.02,w);}
+      void main(){
+        vec2 p=u*vec2(400.,540.);
+        float wy=max(0.,p.y-water)*step(1.,water);
+        if(wy>0.)p.x+=sin(p.y*.21+sin(p.x*.02)*2.)*min(5.,wy*.06)*ripple;
+        vec2 q=p/vec2(400.,540.);
+        float T=texture(tone,q).r;vec4 m=texture(mask,q);
+        vec2 e=vec2(1.1/400.,1.1/540.);
+        vec4 m1=texture(mask,q+vec2(e.x,0.)),m2=texture(mask,q-vec2(e.x,0.)),m3=texture(mask,q+vec2(0.,e.y)),m4=texture(mask,q-vec2(0.,e.y));
+        float edge=smoothstep(.05,.22,max(abs(m1.b-m2.b),abs(m3.b-m4.b))+max(abs(m1.g-m2.g),abs(m3.g-m4.g)));
+        float ink=0.;
+        if(m.g>.5){
+          float w=clamp(1.02-T*1.12,0.,.94);
+          ink=cut((p.y+T*15.)/4.6,w);
+          ink=max(ink,cut((p.x*.62+p.y*.8-T*9.)/4.8,clamp((.30-T)*1.9,0.,.6)));  /* a second set of lines in the shadows */
+        }else{
+          vec2 r=p-rays.xy;float R=length(r);
+          float w=clamp(1.-T,.06,.92);
+          if(rays.z>0.){
+            float a=atan(r.y,r.x)/6.28318,n=R<150.?72.:144.;
+            float ph=a*n;float ww=w*(.74+.26*sin(a*6.28318*12.))*smoothstep(rays.z*.96,rays.z+16.,R);
+            float f=n/(6.28318*max(R,1.))*1.1;ink=smoothstep(ww+f,ww-f,abs(fract(ph)-.5)*2.)*step(.02,ww);
+          }else ink=cut(p.y/4.4,w);
+        }
+        ink=max(ink,edge);
+        vec3 c=mix(inkc,red,step(.5,m.r));
+        if(m.r>.5)ink=max(ink,.62*step(T,.9)+.0);
+        o=vec4(mix(paper,c,ink),1.);
+      }`);
+    this.quad = Scenes.screen(g, this.cut);
+    g.bindVertexArray(this.quad.vao); g.bindBuffer(g.ARRAY_BUFFER, this.quad.bufs.p); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); g.bindVertexArray(null);
+    this.tone = this.mask = null; this.drawn = '';
+
+    /* The kolam: one unbroken line that goes twice round the page, passing over and under itself about a row of dots */
+    this.thread = Scenes.program(g, `in vec3 p;out float side;void main(){side=p.z;gl_Position=vec4(p.x/640.-1.,1.-p.y/360.,0.,1.);}`,
+      `in float side;out vec4 o;uniform vec3 inkc;void main(){o=vec4(inkc,1.)*smoothstep(1.,1.-fwidth(side)*1.4,abs(side));}`);
+    const x0 = 58, y0 = 74, W = 1164, H = 556, r = 20, straight = 2 * (W - 2 * r) + 2 * (H - 2 * r), L = straight + 2 * Math.PI * r;
+    const at = s => { /* a point on a rounded rectangle and the direction outward */
+      s = mod(s, L); const q = Math.PI / 2 * r, side = [W - 2 * r, H - 2 * r, W - 2 * r, H - 2 * r], from = [[x0 + r, y0], [x0 + W, y0 + r], [x0 + W - r, y0 + H], [x0, y0 + H - r]], dir = [[1, 0], [0, 1], [-1, 0], [0, -1]], mid = [[x0 + W - r, y0 + r], [x0 + W - r, y0 + H - r], [x0 + r, y0 + H - r], [x0 + r, y0 + r]];
+      for (let i = 0; i < 4; i++) {
+        if (s < side[i]) return [from[i][0] + dir[i][0] * s, from[i][1] + dir[i][1] * s, dir[i][1], -dir[i][0]];
+        s -= side[i];
+        if (s < q) { const a = -Math.PI / 2 + i * Math.PI / 2 + s / r; return [mid[i][0] + Math.cos(a) * r, mid[i][1] + Math.sin(a) * r, Math.cos(a), Math.sin(a)]; }
+        s -= q;
+      }
+      return [x0 + r, y0, 0, -1];
+    };
+    const n = 9600, V = [], amp = 11, waves = [41, 1, 19, 1, 40, 1, 19, 1], loops = 123; /* an odd number of half waves brings the line back on the other side, so it closes only after two rounds */
+    const runs = waves.map((_, i) => i % 2 ? Math.PI / 2 * r : i % 4 ? H - 2 * r : W - 2 * r);
+    const turns = s => { let k = 0, i = 0; s = mod(s, L); while (i < 7 && s > runs[i]) { s -= runs[i]; k += waves[i++]; } return k + waves[i] * s / runs[i]; }; /* half waves passed, one to each corner */
+    const pt = i => { const f = i / n * 2, p = at(f * L), a = amp * Math.sin(Math.PI * (turns(f * L) + (f >= 1 ? loops : 0))); return [p[0] + p[2] * a, p[1] + p[3] * a]; };
+    for (let i = 0; i <= n; i++) { const a = pt(i - 1), b = pt(i + 1), c = pt(i), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = 1.7; for (const s of [-1, 1]) V.push(c[0] - dy / l * w * s, c[1] + dx / l * w * s, s); }
+    this.line = Scenes.mesh(g, this.thread, { p: [new Float32Array(V), 3] }); this.lineN = V.length / 3;
+    const D = [];
+    for (let i = 0, s = 0; i < 8; s += runs[i++]) for (let j = 0; j < waves[i]; j++) { const p = at(s + (j + 0.5) / waves[i] * runs[i]); D.push(p[0], p[1]); }
+    this.spot = Scenes.program(g, `in vec2 p;uniform float k;void main(){gl_Position=vec4(p.x/640.-1.,1.-p.y/360.,0.,1.);gl_PointSize=5.6*k;}`, `out vec4 o;uniform vec3 red;void main(){float d=length(gl_PointCoord-.5)*2.;o=vec4(red,1.)*smoothstep(1.,.7,d);}`);
+    this.spots = Scenes.mesh(g, this.spot, { p: [new Float32Array(D), 2] }); this.spotN = loops;
+  },
+  frame(g) {
+    const s = SHLOKAS[shlokaIdx];
+    if (this.drawn !== s.art || !this.mask) {
+      const P = Plate(2);
+      (PLATES[s.art] || PLATES.lotus)(P);
+      this.tone = Scenes.texture(g, P.T, true, this.tone); this.mask = Scenes.texture(g, P.M, false, this.mask);
+      P.T.width = P.M.width = 1;
+      this.how = P.cut; this.drawn = s.art;
+    }
+    const ink = [0.114, 0.094, 0.071], red = [0.592, 0.137, 0.102], paper = isNight() ? [0.765, 0.706, 0.561] : [0.867, 0.816, 0.694];
+    g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
+    g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.disable(g.DEPTH_TEST);
+    this.spot.use({ red, k: Scenes.k }); g.bindVertexArray(this.spots.vao); g.drawArrays(g.POINTS, 0, this.spotN);
+    this.thread.use({ inkc: ink }); g.bindVertexArray(this.line.vao); g.drawArrays(g.TRIANGLE_STRIP, 0, this.lineN);
+    this.cut.use({ box: [92, 108, 362, 488], tone: { tex: this.tone, unit: 0 }, mask: { tex: this.mask, unit: 1 }, rays: this.how.rays || [0, 0, 0], water: this.how.water, ripple: this.how.ripple, inkc: ink, red, paper });
+    g.bindVertexArray(this.quad.vao); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    g.disable(g.BLEND);
+  }
+};
+
+/* RAILWAY RELIEF: the ghat, and the country round Sambalpur, as an engraved block of land in three dimensions.
+   It is ruled in ink on paper by day and in light on dark by night, and the light comes from where the Sun really is.
+   Units: the map is 10 wide, x runs east, z runs south, y is height made taller by the map's lift. */
+const RELIEF = {
+  ghat: { lift: 2.7, grade: 0.027, step: 0.08, cover: 0.035, wide: 1, survey: { x: 0.1, z: 0.1, az: 0, el: 34, dist: 8.9, sx: 0, sy: 0.16 },
+    names: { PUU: 1, EDN: 1, OKL: 1, TML: 1, KTHY: 0, EDP: 0, AYVN: 0, AYV: 1, BJM: 1, SCT: 1, TSI: 0 },
+    notes: [['Kallada River', 76.942, 8.963]] },
+  sambalpur: { lift: 11, grade: 1, step: 0.5, cover: 9, wide: 1.2, survey: { x: 0.35, z: 0.45, az: 0, el: 50, dist: 16.4, sx: -0.22, sy: 0.0 },
+    names: { SBP: 1, JSG: 1, RGL: 1, HKG: 1, BRGA: 1, BLGR: 1, TIG: 1, RAIR: 1, ANGL: 1 },
+    notes: [['Mahanadi', 84.46, 20.68], ['Hirakud Reservoir', 83.62, 21.72]] }
+};
+/* Where the Sun stands at the middle of the map: height and compass bearing, in degrees */
+function sunPlace(ms, lon, lat) {
+  const tilt = (23.4393 - 0.013 * centuries(ms)) * RAD, l = sunLon(ms) * RAD, dec = Math.asin(Math.sin(tilt) * Math.sin(l)), ra = Math.atan2(Math.cos(tilt) * Math.sin(l), Math.cos(l));
+  const h = mod(280.46062 + 360.98564737 * (ms / DAY_MS + 2440587.5 - 2451545) + lon, 360) * RAD - ra, f = lat * RAD;
+  return { alt: Math.asin(Math.sin(f) * Math.sin(dec) + Math.cos(f) * Math.cos(dec) * Math.cos(h)) / RAD, az: mod(Math.atan2(-Math.sin(h), Math.tan(dec) * Math.cos(f) - Math.sin(f) * Math.cos(h)) / RAD, 360) };
+}
+/* Heights in metres, smoothed a little because they are stored in steps of 7.5 m */
+function heightAt(map, u, v) {
+  if (!map.m) {
+    const raw = atob(map.z), w = map.w, h = map.h, a = Float32Array.from(raw, c => c.charCodeAt(0) * 7.5);
+    map.m = new Float32Array(a.length);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const at = (x, y) => a[clamp(j + y, 0, h - 1) * w + clamp(i + x, 0, w - 1)];
+      map.m[j * w + i] = (at(0, 0) * 4 + 2 * (at(1, 0) + at(-1, 0) + at(0, 1) + at(0, -1)) + at(1, 1) + at(-1, 1) + at(1, -1) + at(-1, -1)) / 16;
+    }
+    /* The mesh has every second point, which is a quarter of the triangles; the light still uses them all, from a texture.
+       Points between are put level with the mesh, so that the railway lies on it. */
+    map.fine = map.m; map.m = map.m.slice();
+    for (let j = 0; j < h; j += 1) for (let i = 1; i < w - 1; i += 2) map.m[j * w + i] = (map.m[j * w + i - 1] + map.m[j * w + i + 1]) / 2;
+    for (let j = 1; j < h - 1; j += 2) for (let i = 0; i < w; i++) map.m[j * w + i] = (map.m[(j - 1) * w + i] + map.m[(j + 1) * w + i]) / 2;
+  }
+  u = clamp(u, 0, map.w - 1.001); v = clamp(v, 0, map.h - 1.001);
+  const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * map.w + i, m = map.m;
+  return (m[k] * (1 - a) + m[k + 1] * a) * (1 - b) + (m[k + map.w] * (1 - a) + m[k + map.w + 1] * a) * b;
+}
+function reliefScale(map) { /* units in a kilometre, and the depth of the block */
+  if (!map.unit) { map.unit = 10 / ((map.b[1] - map.b[0]) * RAIL_KM * Math.cos((map.b[2] + map.b[3]) / 2 * RAD)); map.deep = (map.b[2] - map.b[3]) * RAIL_KM * map.unit; }
+  return map.unit;
+}
+/* Longitude and latitude to a place on the block; the height may be given in metres */
+function onBlock(map, p, metres) {
+  const k = reliefScale(map), u = (p[0] - map.b[0]) / (map.b[1] - map.b[0]), v = (map.b[2] - p[1]) / (map.b[2] - map.b[3]);
+  const m = metres === undefined ? heightAt(map, u * (map.w - 1), v * (map.h - 1)) : metres;
+  return [u * 10 - 5, m / 1000 * k * map.look.lift, (v - 0.5) * map.deep];
+}
+/* The line in short steps. A railway cannot climb like the land does, so its height is held to a railway's slope;
+   where the hill stands well above that, the line is in a tunnel and the hill hides it. */
+function smoothLine(map, raw) {
+  const L = map.look, out = [];
+  let km = 0;
+  raw.forEach((p, i) => {
+    if (!i) { out.push({ p, km }); return; }
+    const a = raw[i - 1], d = railDistance(a, p), n = Math.max(1, Math.ceil(d / L.step));
+    for (let j = 1; j <= n; j++) out.push({ p: [lerp(a[0], p[0], j / n), lerp(a[1], p[1], j / n)], km: km + d * j / n });
+    km += d;
+  });
+  const land = out.map(o => onBlock(map, o.p)[1] / reliefScale(map) / L.lift), h = land.slice();
+  for (let i = 1; i < h.length; i++) h[i] = Math.min(h[i], h[i - 1] + L.grade * (out[i].km - out[i - 1].km));
+  for (let i = h.length - 2; i >= 0; i--) h[i] = Math.min(h[i], h[i + 1] + L.grade * (out[i + 1].km - out[i].km));
+  return out.map((o, i) => { const under = land[i] - h[i] > L.cover, q = onBlock(map, o.p, (under ? h[i] : land[i]) * 1000); return { x: q[0], y: q[1], z: q[2], km: o.km, high: h[i] * 1000, under }; });
+}
+function armLine(map, arm) {
+  const A = map.arms[arm];
+  if (!A.line) {
+    A.line = smoothLine(map, [].concat(...A.seg));
+    A.at = [0];
+    let km = 0;
+    for (const s of A.seg) { for (let j = 1; j < s.length; j++) km += railDistance(s[j - 1], s[j]); A.at.push(km); }
+    /* pieces that do not quite meet add their gaps to the line's own count, so scale the stations to it */
+    const k = A.line[A.line.length - 1].km / km;
+    A.at = A.at.map(x => x * k);
+  }
+  return A;
+}
+function cutArm(map, arm, a, b) {
+  const A = armLine(map, arm), p = A.at[A.s.indexOf(a)], q = A.at[A.s.indexOf(b)], lo = Math.min(p, q) - 1e-6, hi = Math.max(p, q) + 1e-6, out = A.line.filter(o => o.km >= lo && o.km <= hi);
+  return p > q ? out.reverse() : out;
+}
+function pointOn(line, km) { /* a place some way along a run of points */
+  let lo = 0, hi = line.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (line[m].km <= km) lo = m; else hi = m; }
+  const a = line[lo], b = line[hi], f = clamp((km - a.km) / (b.km - a.km || 1), 0, 1);
+  return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), z: lerp(a.z, b.z, f), high: lerp(a.high, b.high, f), under: a.under && b.under };
+}
+
+Scenes.all.relief = {
+  make(g) {
+    this.blocks = {};
+    /* The ground. One texture holds the slope of the land (red, green), and where there is water (alpha). Tints are worked out at each
+       corner of the mesh; on water the ruled lines are made to sway. */
+    this.land = Scenes.program(g, `in vec4 p;uniform mat4 cam;uniform sampler2D form;uniform vec3 paper,dark;uniform vec2 size;uniform float t,near,tall,rain;uniform highp float night;
+      out vec4 l;out vec3 base;
+      void main(){
+        vec3 w=p.xyz;l.yz=(w.xz+size*.5)/size;float h=clamp(w.y/tall,0.,1.);
+        vec3 tint=mix(vec3(.93,.93,.74),vec3(.80,.87,.66),smoothstep(.0,.16,h));tint=mix(tint,vec3(.90,.83,.60),smoothstep(.22,.5,h));tint=mix(tint,vec3(.97,.87,.70),smoothstep(.5,.85,h));
+        base=mix(paper*mix(vec3(1.),tint,.85),dark*(1.+h*.9),night);
+        l.x=(w.z*30.+textureLod(form,l.yz,2.).a*(sin(w.x*9.+t*.6)*.30+sin(w.x*23.-t*.4)*.16))/128.;
+        gl_Position=cam*vec4(w,1.);l.w=min(.9,smoothstep(near*1.05,near*2.6,gl_Position.w)*(.62+rain*.25));
+      }`, `precision mediump float;
+      in highp vec4 l;in vec3 base;out vec4 o;uniform sampler2D form;uniform vec3 haze,sun,pool,wave,strokeA,strokeB;uniform vec4 ways;uniform highp float night;` + Scenes.RULE + `
+      void main(){
+        vec4 m=texture(form,l.yz);vec2 n=2.-m.xy*4.;
+        float lean=sun.y-dot(vec3(n.x,1.,n.y),sun)*inversesqrt(1.+dot(n,n)),water=clamp(m.a*3.3-1.15,0.,1.);      /* how far the ground leans from the light */
+        float wide=mix(clamp(ways.x+lean*ways.y,ways.z,ways.w),.18,water);
+        vec3 s=mix(strokeA+strokeB*base.r,wave,water),b=mix(base*(1.+clamp(-lean,0.,.3)*.3),pool,water);
+        o=vec4(mix(mix(b,s,rule(l.x,wide)*mix(.80,.6,water)),haze,l.w),1.);
+      }`);
+    /* The cut sides of the block, fading into the page below */
+    this.side = Scenes.program(g, `in vec4 p;in vec2 n;uniform mat4 cam;uniform float near,rain;out vec3 w;out float mist;void main(){w=vec3((n.x>.5?p.z:p.x)*52./128.,p.y,0.);gl_Position=cam*vec4(p.xyz,1.);mist=min(.9,smoothstep(near*1.05,near*2.6,gl_Position.w)*(.62+rain*.25));}`, `precision mediump float;
+      in highp vec3 w;in float mist;out vec4 o;uniform vec3 paper,ink,dark,light,haze;uniform float night;` + Scenes.RULE + `
+      void main(){float r=rule(w.x,.42),d=smoothstep(-.62,-.05,w.y);vec3 c=mix(mix(paper*.86,ink,r*.8),mix(dark*.6,light*.4,r*.4),night);o=vec4(mix(mix(mix(paper,dark*.6,night),c,d),haze,mist),1.);}`);
+    this.air = Scenes.program(g, `in vec2 p;uniform vec3 haze,paper,dark,warm;uniform float night,edge,east,low;out highp vec2 u;out float y;out vec3 c;void main(){
+        u=vec2(p.x,mix(edge-.02,1.,p.y*.5+.5));y=clamp((u.y-edge)/(1.-edge),0.,1.);
+        c=mix(mix(haze,paper*mix(vec3(1.),vec3(.86,.93,.95),y),smoothstep(0.,.5,y)),mix(haze,dark*.72,smoothstep(0.,.55,y)),night);
+        c+=warm*low*exp(-y*3.2)*exp(-pow((u.x-east*.8)*.9,2.))*.55;gl_Position=vec4(u,.99999,1.);}`, `precision mediump float;
+      in highp vec2 u;in float y;in vec3 c;out vec4 o;uniform vec3 ink,light;uniform highp float t;uniform float rain;uniform highp float night,low;` + Scenes.RULE + `
+      float r(highp vec2 p){highp float s=sin(dot(p,vec2(12.98,78.23)))*43758.5;return fract(s);}
+      void main(){
+        vec3 k=c;
+        if(night<1.)k=mix(k,ink,rule((1.-u.y)*90./128.,mix(.02,.20+.25*rain,y))*.62*smoothstep(0.,.25,y)*(1.-low*.5)*(1.-night));
+        if(night>0.){
+          highp vec2 g=vec2(u.x*1.777,u.y)*46.,q=floor(g);vec2 f=g-q-.5;float s=r(q);
+          if(s>.965)k+=light*night*smoothstep(.16+.10*fract(s*77.),0.,length(f+(vec2(r(q+3.),r(q+7.))-.5)*.5))*(.55+.45*sin(t*(1.+fract(s*31.)*2.)+s*400.))*smoothstep(.05,.3,y)*(1.-rain);
+        }
+        o=vec4(k,1.);
+      }`);
+    this.sky = Scenes.sheet(g, this.air, 24, 16);
+    /* The line: rails and sleepers on a pale bed. A story's stretch is painted over in red. */
+    this.way = Scenes.program(g, `in vec4 p;in vec3 a;uniform mat4 cam;uniform vec3 eye;uniform float wide;out float side,km,x;void main(){vec3 q=p.xyz+vec3(a.x,0.,a.y)*a.z*wide;q.y+=.010;x=q.x;q=mix(q,eye,.0045);side=a.z;km=p.w;gl_Position=cam*vec4(q,1.);}`, `
+      in float side,km,x;out vec4 o;uniform vec3 paper,ink,dark,light,red;uniform float night,ties,run;uniform vec2 mark;
+      void main(){if(abs(x)>5.)discard;float s=abs(side),f=fwidth(side),k=km*ties,fk=fwidth(k);
+        float rail=smoothstep(.30-f,.30+f,s)*(1.-smoothstep(.66-f,.66+f,s));
+        float tie=mix(smoothstep(.25+fk,.25-fk,abs(fract(k)-.5)),.5,smoothstep(.3,.8,fk))*(1.-step(.66,s));
+        float body=max(rail,tie);
+        vec3 c=mix(mix(paper,ink,body),mix(dark*.7,light*1.05,body),night);
+        float on=step(mark.x,km)*step(km,mark.x+(mark.y-mark.x)*run)*step(s,.85);
+        c=mix(c,mix(red,vec3(1.,.95,.85),tie*.0+rail*.0),on);
+        o=vec4(c,1.);}`);
+    this.solid = Scenes.program(g, `in vec3 p,n,c;uniform mat4 cam;uniform vec3 eye;out vec3 N,C;void main(){N=n;C=c;gl_Position=cam*vec4(mix(p,eye,.009),1.);}`,
+      `in vec3 N,C;out vec4 o;uniform vec3 sun;uniform float night;void main(){float d=.62+.38*max(0.,dot(normalize(N),normalize(vec3(-.3,.8,.5))));o=vec4(C*d*(1.+night*.35),1.);}`);
+    this.box = { vao: g.createVertexArray(), buf: g.createBuffer() };
+    g.bindVertexArray(this.box.vao); g.bindBuffer(g.ARRAY_BUFFER, this.box.buf);
+    ['p', 'n', 'c'].forEach((k, i) => { const l = g.getAttribLocation(this.solid.p, k); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 3, g.FLOAT, false, 36, i * 12); });
+    this.lampP = Scenes.program(g, `in vec4 p;in vec4 c;uniform mat4 cam;uniform vec3 eye;uniform float k;out vec4 C;void main(){C=c;gl_Position=cam*vec4(mix(p.xyz,eye,.02),1.);gl_PointSize=k*p.w;}`, `in vec4 C;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;o=vec4(C.rgb*(exp(-d*d*5.)*.8+exp(-d*d*60.))*C.a*smoothstep(1.,.8,d),0.);}`);
+    this.lamps = { vao: g.createVertexArray(), buf: g.createBuffer() };
+    g.bindVertexArray(this.lamps.vao); g.bindBuffer(g.ARRAY_BUFFER, this.lamps.buf);
+    ['p', 'c'].forEach((k, i) => { const l = g.getAttribLocation(this.lampP.p, k); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 4, g.FLOAT, false, 32, i * 16); });
+    this.wetP = Scenes.program(g, `in vec3 p;uniform float t;out float a;void main(){float e=mod(float(gl_VertexID),2.);float y=1.-2.*fract(p.y+t*(.9+.6*p.z));vec2 q=vec2(p.x*2.4-1.2,y*1.1)+vec2(-.018,-.075)*(.6+p.z)*e;a=.20+.35*p.z;gl_Position=vec4(q,0.,1.);}`,
+      `in float a;out vec4 o;uniform vec3 tone;void main(){o=vec4(tone,1.)*a;}`);
+    const drops = []; for (let i = 0; i < 420; i++) { const d = [Math.random(), Math.random(), Math.random()]; drops.push(...d, ...d); }
+    this.drops = Scenes.mesh(g, this.wetP, { p: [new Float32Array(drops), 3] });
+    g.bindVertexArray(null);
+    this.view = null;
+  },
+  /* Build one map: the ground, its cut sides, the water drawn as a picture to lie on it, and the line */
+  block(g, name) {
+    if (this.blocks[name]) return this.blocks[name];
+    const map = RAIL_MAPS[name], w = map.w, h = map.h, k = reliefScale(map), D = map.deep, up = k * map.look.lift / 1000, V = [], N = [], I = [];
+    heightAt(map, 0, 0);
+    const at = (i, j) => map.m[clamp(j, 0, h - 1) * w + clamp(i, 0, w - 1)] * up, px = i => i / (w - 1) * 10 - 5, pz = j => (j / (h - 1) - 0.5) * D;
+    let tall = 0;
+    const cols = [], rows = [];
+    for (let i = 0; i < w - 1; i += 2) cols.push(i); cols.push(w - 1);
+    for (let j = 0; j < h - 1; j += 2) rows.push(j); rows.push(h - 1);
+    for (const j of rows) for (const i of cols) { const y = at(i, j); tall = Math.max(tall, y); V.push(px(i), y, pz(j), 0); N.push(0, 0); }
+    const n = cols.length;
+    for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < n - 1; i++) { const a = j * n + i; I.push(a, a + n, a + 1, a + 1, a + n, a + n + 1); }
+    const flat = I.length, wall = (n, f, nx) => { const from = V.length / 4; for (let i = 0; i < n; i++) { const [x, y, z] = f(i); V.push(x, y, z, 1, x, -0.7, z, 1); N.push(nx, 0, nx, 0); if (i) { const a = from + i * 2; I.push(a - 2, a - 1, a, a, a - 1, a + 1); } } };
+    wall(w, i => [px(i), at(i, h - 1), pz(h - 1)], 0); wall(h, j => [-5, at(0, j), pz(j)], 1); wall(h, j => [5, at(w - 1, j), pz(j)], 1);
+    const c = Scenes.canvas(1024, Math.round(102.4 * D)), x = c.getContext('2d'), draw = p => { x.beginPath(); for (const q of p) x.lineTo((q[0] - map.b[0]) / (map.b[1] - map.b[0]) * c.width, (map.b[2] - q[1]) / (map.b[2] - map.b[3]) * c.height); };
+    x.fillRect(0, 0, c.width, c.height); x.fillStyle = x.strokeStyle = '#fff'; x.lineJoin = x.lineCap = 'round'; x.lineWidth = name === 'ghat' ? 4 : 5;
+    for (const p of map.water) { draw(p); x.closePath(); x.fill(); }
+    for (const p of map.river) { draw(p); x.stroke(); }
+    const lines = [];
+    for (const a of [...Object.keys(map.arms), 'X']) {
+      if (a === 'X' && !map.X) continue;
+      const L = a === 'X' ? smoothLine(map, map.X) : armLine(map, a).line, P = [], A = [];
+      L.forEach((o, i) => { const q = L[Math.max(0, i - 1)], r = L[Math.min(L.length - 1, i + 1)], dx = r.x - q.x, dz = r.z - q.z, m = Math.hypot(dx, dz) || 1; for (const s of [-1, 1]) { P.push(o.x, o.y, o.z, o.km); A.push(-dz / m, dx / m, s); } });
+      lines.push({ mesh: Scenes.mesh(g, this.way, { p: [new Float32Array(P), 4], a: [new Float32Array(A), 3] }), n: P.length / 4 });
+    }
+    const W = c.width, H = c.height, form = x.getImageData(0, 0, W, H).data, sx = new Float32Array(w * h), sz = new Float32Array(w * h), high = (i, j) => map.fine[clamp(j, 0, h - 1) * w + clamp(i, 0, w - 1)] * up;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { sx[j * w + i] = (high(i + 1, j) - high(i - 1, j)) / (20 / (w - 1)); sz[j * w + i] = (high(i, j + 1) - high(i, j - 1)) / (2 * D / (h - 1)); }
+    for (let y = 0, o = 0; y < H; y++) {
+      const v = y / (H - 1) * (h - 1.001), j = Math.floor(v), f = v - j;
+      for (let q = 0; q < W; q++, o += 4) {
+        const u = q / (W - 1) * (w - 1.001), i = Math.floor(u), e = u - i, k = j * w + i, A = (1 - e) * (1 - f), B = e * (1 - f), C = (1 - e) * f, E = e * f;
+        form[o + 3] = form[o];
+        form[o] = 127.5 + 63.75 * (sx[k] * A + sx[k + 1] * B + sx[k + w] * C + sx[k + w + 1] * E);
+        form[o + 1] = 127.5 + 63.75 * (sz[k] * A + sz[k + 1] * B + sz[k + w] * C + sz[k + w + 1] * E);
+      }
+    }
+    const land = Scenes.texture(g, { w: W, h: H, data: new Uint8Array(form.buffer) }, true);
+    c.width = 1;
+    return (this.blocks[name] = { map, D, tall, lines, land, flat, n: I.length, mesh: Scenes.mesh(g, this.land, { p: [new Float32Array(V), 4], n: [new Float32Array(N), 2] }, new Uint32Array(I)) });
+  },
+  /* What the camera is looking at. It drifts all the time and glides from one subject to the next. */
+  shot(t, map, list) {
+    const S = map.look.survey, sway = Math.sin(t * 0.055), base = { x: S.x + sway * 0.25, y: 0.12, z: S.z, az: S.az + sway * (railLine === 'ghat' ? 17 : 5), el: S.el + Math.sin(t * 0.041) * 3, dist: S.dist, sx: S.sx, sy: S.sy };
+    if (railRide) {
+      const A = armLine(map, 'A'), from = A.at[A.s.indexOf('PUU')], to = A.at[A.s.indexOf('SCT')], f = clamp((performance.now() - railRide) / RIDE_MS, 0, 1), km = lerp(from + 0.6, to, f);
+      const p = pointOn(A.line, km), q = pointOn(A.line, Math.min(to, km + 1.6)), r = pointOn(A.line, Math.max(from, km - 1.2));
+      this.ride = { km: km - from, high: p.high, p, under: p.under, station: A.s[A.at.reduce((b, x, i) => Math.abs(x - km) < Math.abs(A.at[b] - km) ? i : b, 0)] };
+      return { x: p.x, y: p.y + 0.06, z: p.z, az: Math.atan2(-(q.x - r.x), -(q.z - r.z)) / RAD, el: 24 + 7 * Math.sin(f * 9), dist: 1.55, sx: 0, sy: -0.12, quick: 1.1 };
+    }
+    if (railStories) {
+      const s = STORY_SPANS.find(o => o[0] === railStory), A = armLine(map, 'A'), a = pointOn(A.line, A.at[A.s.indexOf(s[1])]), b = pointOn(A.line, A.at[A.s.indexOf(s[2])]), long = Math.hypot(a.x - b.x, a.z - b.z);
+      return { x: (a.x + b.x) / 2, y: 0.15, z: (a.z + b.z) / 2, az: Math.sin(t * 0.06) * 24, el: 30 + 4 * Math.sin(t * 0.05), dist: 1.6 + long * 1.45, sx: 0, sy: 0.30 };
+    }
+    if (railLine !== 'ghat' || replayTimer || !list.length) return base;
+    /* Live trains: a long view, then each train in turn from close by */
+    const turn = Math.floor(t / 36) % (list.length + 1);
+    if (!turn) return base;
+    const h = list[turn - 1].at;
+    return h && Math.abs(h.x) < 4.8 ? { x: h.x, y: h.y + 0.05, z: h.z, az: Math.sin(t * 0.05) * 40, el: 27, dist: 2.7, sx: 0, sy: 0.18 } : base;
+  },
+  frame(g, t, dt) {
+    if (!window.RAIL_MAPS || !RAIL_MAPS[railLine]) return;
+    const m = railNow(), ms = m * 60000, map = railMap();
+    map.look = RELIEF[railLine];
+    const B = this.block(g, railLine), sun = sunPlace(ms, (map.b[0] + map.b[1]) / 2, (map.b[2] + map.b[3]) / 2), night = 1 - ease((sun.alt + 5) / 8), low = Math.exp(-Math.pow((sun.alt + 0.5) / 7, 2));
+    const list = placeTrains(map, m), want = this.shot(t, map, list), fresh = !this.view || this.at !== railLine;
+    if (fresh) this.view = { ...want, dist: want.dist * 1.35, el: want.el + 12 };
+    this.at = railLine;
+    const v = this.view, soft = 1 - Math.exp(-dt * (want.quick || 0.85));
+    for (const k of ['x', 'y', 'z', 'el', 'dist', 'sx', 'sy']) v[k] = lerp(v[k], want[k], soft);
+    v.az += (mod(want.az - v.az + 180, 360) - 180) * soft;
+    const a = v.az * RAD, e = v.el * RAD, eye = [v.x + Math.sin(a) * Math.cos(e) * v.dist, v.y + Math.sin(e) * v.dist, v.z + Math.cos(a) * Math.cos(e) * v.dist];
+    /* never let a hill get in front of the lens */
+    const ground = onBlock(map, [map.b[0] + (eye[0] + 5) / 10 * (map.b[1] - map.b[0]), map.b[2] - (eye[2] / B.D + 0.5) * (map.b[2] - map.b[3])])[1];
+    if (Math.abs(eye[0]) < 5 && Math.abs(eye[2]) < B.D / 2) this.up = lerp(this.up || 0, Math.max(0, ground + 0.22 - eye[1]), soft * 2); else this.up = lerp(this.up || 0, 0, soft);
+    eye[1] += this.up;
+    const cam = this.cam = cameraMatrix(eye, [v.x, v.y, v.z], 32, 0.08, 60, v.sx, v.sy);
+    const paper = [0.875, 0.825, 0.705], ink = [0.114, 0.094, 0.071], dark = [0.058, 0.082, 0.145], light = [0.86, 0.80, 0.66], warm = [0.80, 0.33, 0.13], mix3 = (p, q, f) => p.map((x, i) => lerp(x, q[i], f));
+    const haze = mix3(mix3([0.90, 0.86, 0.76], [0.10, 0.135, 0.215], night), [0.80, 0.52, 0.36], low * 0.42), high = clamp(sun.alt, 24, 48) * RAD, az = night > 0.5 ? 315 * RAD : sun.az * RAD;
+    const S = [Math.sin(az) * Math.cos(high), Math.sin(high), -Math.cos(az) * Math.cos(high)], rain = railLine === 'ghat' && !replayTimer ? ghatRain : 0;
+    const hz = matMul(cam, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, v.x - Math.sin(a) * 30, 0, v.z - Math.cos(a) * 30, 1])), edge = clamp(hz[13] / hz[15], -1, 0.9);
+    g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.disable(g.CULL_FACE); g.depthFunc(g.LEQUAL); g.depthMask(true);
+    /* Under the chart and the stories nothing is seen, so nothing is drawn. */
+    const floor = railLine === 'ghat' && !railRide, cw = g.drawingBufferWidth, ch = g.drawingBufferHeight;
+    if (floor) { g.enable(g.SCISSOR_TEST); g.scissor(0, Math.floor(ch * 0.325), cw, ch); }
+    g.clear(g.DEPTH_BUFFER_BIT);
+    const lines = { tex: Scenes.rules(g), unit: 1 };
+    this.land.use({ cam, lines, form: { tex: B.land, unit: 0 }, sun: S, paper, dark, haze, size: [10, B.D], night, t: t % 900, near: v.dist, tall: B.tall, rain,
+      ways: [lerp(0.13, 0.14, night), lerp(1.45, -1.7, night), lerp(0.05, 0.04, night), lerp(0.90, 0.85, night)], pool: mix3([0.63, 0.676, 0.606], [0.075, 0.137, 0.258], night), wave: mix3([0.16, 0.27, 0.36], [0.45, 0.62, 0.78], night),
+      strokeA: mix3(ink, light.map(q => q * 0.05), night), strokeB: light.map(q => q * 0.5 / dark[0] * night) });
+    g.bindVertexArray(B.mesh.vao); g.drawElements(g.TRIANGLES, B.flat, g.UNSIGNED_INT, 0);
+    this.side.use({ cam, lines, paper, ink, dark, light, haze, night, near: v.dist, rain });
+    g.drawElements(g.TRIANGLES, B.n - B.flat, g.UNSIGNED_INT, B.flat * 4);
+    const wide = map.look.wide * clamp(0.0088 * v.dist, 0.017, 0.09), s = railStories && STORY_SPANS.find(o => o[0] === railStory), A = s && armLine(map, 'A');
+    this.way.use({ cam, eye, wide, paper, ink, dark, light, red: mix3([0.72, 0.15, 0.10], [0.98, 0.42, 0.24], night), night, ties: 0.16 / wide * reliefScale(map) * 1.6, mark: s ? [A.at[A.s.indexOf(s[1])], A.at[A.s.indexOf(s[2])]] : [-9, -9], run: s ? ease((performance.now() - railStoryAt - 1200) / 4000) : 0 });
+    for (const l of B.lines) { g.bindVertexArray(l.mesh.vao); g.drawArrays(g.TRIANGLE_STRIP, 0, l.n); }
+    this.trains(g, cam, eye, list, v.dist, night, S);
+    this.air.use({ lines, haze, paper, ink, dark, light, warm, night, edge, east: sun.az < 180 ? 1 : -1, low, t: t % 900, rain });
+    Scenes.draw(g, this.sky);
+    this.glow(g, cam, eye, list, v.dist, night, map);
+    if (rain) {
+      g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.disable(g.DEPTH_TEST);
+      this.wetP.use({ t, tone: mix3(ink, [0.6, 0.7, 0.85], night) }); g.bindVertexArray(this.drops.vao); g.drawArrays(g.LINES, 0, Math.round(rain * 420) * 2);
+    }
+    g.disable(g.BLEND); g.disable(g.DEPTH_TEST); g.depthFunc(g.LESS); g.disable(g.SCISSOR_TEST);
+    railDark(night > 0.5);
+    railLabels(map, cam, list, v.dist);
+  },
+  trains(g, cam, eye, list, dist, night, sun) {
+    const V = [], k = clamp(dist / 6.5, 0.36, 1.5) * (railLine === 'ghat' ? 1 : 0.85), long = 0.072 * k, wide = 0.021 * k, high = 0.036 * k, tones = { late: night > 0.5 ? [1, 0.40, 0.22] : [0.66, 0.13, 0.09], fine: night > 0.5 ? [0.96, 0.88, 0.70] : [0.13, 0.11, 0.085], none: [0.48, 0.43, 0.34] };
+    for (const o of list) {
+      const c = o.p.late === null ? tones.none : o.p.late >= LATE ? tones.late : tones.fine;
+      for (let i = 0; i < 6; i++) {
+        const a = pointOn(o.line, Math.max(0, o.km - i * long * 1.16 / map0())), b = pointOn(o.line, Math.max(0, o.km - (i * 1.16 + 1) * long / map0()));
+        let dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, l = Math.hypot(dx, dz);
+        if (l < long * 0.4 || (a.under && b.under)) continue;
+        const nx = -dz / l * wide, nz = dx / l * wide, y0 = 0.012, tint = i ? c : c.map(x => Math.min(1, x * 1.0 + (night > 0.5 ? 0 : 0.0))), P = [[a.x + nx, a.y + y0, a.z + nz], [a.x - nx, a.y + y0, a.z - nz], [b.x - nx, b.y + y0, b.z - nz], [b.x + nx, b.y + y0, b.z + nz]], Q = P.map(p => [p[0], p[1] + high, p[2]]);
+        const face = (p, q, r, s, n, m) => { for (const x of [p, q, r, p, r, s]) V.push(...x, ...n, ...tint.map(y => Math.min(1, y * (m || 1)))); };
+        face(Q[0], Q[1], Q[2], Q[3], [0, 1, 0], night > 0.5 ? 1 : 1.7); face(P[0], P[1], Q[1], Q[0], [dx / l, 0, dz / l]); face(P[1], P[2], Q[2], Q[1], [-nx, 0, -nz]); face(P[3], P[0], Q[0], Q[3], [nx, 0, nz]); face(P[2], P[3], Q[3], Q[2], [-dx / l, 0, -dz / l]);
+      }
+    }
+    if (!V.length) return;
+    this.solid.use({ cam, eye, sun, night });
+    g.bindVertexArray(this.box.vao); g.bindBuffer(g.ARRAY_BUFFER, this.box.buf); g.bufferData(g.ARRAY_BUFFER, new Float32Array(V), g.DYNAMIC_DRAW); g.drawArrays(g.TRIANGLES, 0, V.length / 9);
+  },
+  /* Lamps after dark: a head lamp for each train, a small light at each station */
+  glow(g, cam, eye, list, dist, night, map) {
+    if (night < 0.05) return;
+    const V = [], n = 7 / dist;
+    for (const o of list) if (o.at && !o.at.under) { const c = o.p.late !== null && o.p.late >= LATE ? [1, 0.38, 0.2] : [1, 0.78, 0.42]; V.push(o.at.x, o.at.y + 0.03, o.at.z, 46 * Math.sqrt(n), ...c, night); }
+    for (const a in map.arms) armLine(map, a).at.forEach(km => { const p = pointOn(map.arms[a].line, km); if (Math.abs(p.x) < 5) V.push(p.x, p.y + 0.02, p.z, 15 * Math.sqrt(n), 1, 0.72, 0.36, night * 0.8); });
+    if (!V.length) return;
+    g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); g.depthMask(false);
+    this.lampP.use({ cam, eye, k: Scenes.k });
+    g.bindVertexArray(this.lamps.vao); g.bindBuffer(g.ARRAY_BUFFER, this.lamps.buf); g.bufferData(g.ARRAY_BUFFER, new Float32Array(V), g.DYNAMIC_DRAW); g.drawArrays(g.POINTS, 0, V.length / 8);
+    g.depthMask(true);
+  }
+};
+function map0() { return reliefScale(railMap()); }
+
+</script>
+
 <script>
 /* PANCHANG-BEGIN: pure functions, no DOM; test_panchang.js runs this block in Node.
-   All times are UTC epoch milliseconds. ES5 only (webOS 3.5 is Chromium 38). */
+   All times are UTC epoch milliseconds. */
 var LAT = 12.9719, LON = 77.5937;
 var IST_MS = 19800000, DAY_MS = 86400000, RAD = Math.PI / 180;
 var TITHIS = ['Pratipada', 'Dvitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami',
@@ -708,118 +1745,118 @@ function bostonOffset(ms) {
 /* PANCHANG-END */
 
 /* The first group are daily prayers. "on" says when each one is shown first:
-   dawn, dusk, a weekday number (Sunday is 0), or words found in the day's festival or fast. */
+   dawn, dusk, a weekday number (Sunday is 0), or words found in the day's festival or fast. "art" names its drawing in PLATES. */
 var SHLOKAS = [
   {
-    src: 'Morning prayer', on: ['dawn'],
+    art: 'hand', src: 'Morning prayer', on: ['dawn'],
     deva: 'कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती ।<br>करमूले तु गोविन्दः प्रभाते करदर्शनम् ॥',
     translit: 'Karagre vasate Lakshmih karamadhye Saraswati,<br>karamule tu Govindah prabhate karadarshanam.',
     meaning: 'Lakshmi dwells at the fingertips, Saraswati in the palm, Govinda at the wrist. So look upon your hands at dawn.'
   },
   {
-    src: 'Prayer at lamp lighting', on: ['dusk', 'Deepavali'],
+    art: 'lamp', src: 'Prayer at lamp lighting', on: ['dusk', 'Deepavali'],
     deva: 'शुभं करोति कल्याणमारोग्यं धनसम्पदः ।<br>शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तु ते ॥',
     translit: 'Shubham karoti kalyanam arogyam dhanasampadah,<br>shatrubuddhi vinashaya dipajyotir namostu te.',
     meaning: 'Salutations to the light of the lamp, which brings goodness, health and plenty, and ends ill will.'
   },
   {
-    src: 'Surya, Navagraha Stotram', on: [0, 'Ratha Saptami', 'Makara Sankranti'],
+    art: 'sun', src: 'Surya, Navagraha Stotram', on: [0, 'Ratha Saptami', 'Makara Sankranti'],
     deva: 'जपाकुसुमसङ्काशं काश्यपेयं महाद्युतिम् ।<br>तमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम् ॥',
     translit: 'Japakusuma sankasham kashyapeyam mahadyutim,<br>tamorim sarvapapaghnam pranatosmi divakaram.',
     meaning: 'I bow to the Sun, red as the hibiscus, the radiant son of Kashyapa, who dispels darkness and every wrong.'
   },
   {
-    src: 'Shiva, Mahamrityunjaya Mantra', on: [1, 'Shivaratri', 'Pradosha'],
+    art: 'kailash', src: 'Shiva, Mahamrityunjaya Mantra', on: [1, 'Shivaratri', 'Pradosha'],
     deva: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥',
     translit: 'Om tryambakam yajamahe sugandhim pushtivardhanam,<br>urvarukamiva bandhanan mrityor mukshiya mamritat.',
     meaning: 'We worship the three-eyed One who nourishes all. May we be freed from death, as a ripe fruit from its stem, but not from immortality.'
   },
   {
-    src: 'Devi Mahatmya 11.10', on: [2, 'Navaratri', 'Navami', 'Vijayadashami', 'Gowri'],
+    art: 'kalasha', src: 'Devi Mahatmya 11.10', on: [2, 'Navaratri', 'Navami', 'Vijayadashami', 'Gowri'],
     deva: 'सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके ।<br>शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥',
     translit: 'Sarvamangala mangalye shive sarvartha sadhike,<br>sharanye tryambake Gauri Narayani namostu te.',
     meaning: 'Salutations to you, Narayani: the blessing in all that is blessed, giver of every good, refuge of all.'
   },
   {
-    src: 'Krishna Ashtakam', on: [3, 'Janmashtami'],
+    art: 'feather', src: 'Krishna Ashtakam', on: [3, 'Janmashtami'],
     deva: 'वसुदेवसुतं देवं कंसचाणूरमर्दनम् ।<br>देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥',
     translit: 'Vasudeva sutam devam Kamsa Chanura mardanam,<br>Devaki paramanandam Krishnam vande jagadgurum.',
     meaning: 'I bow to Krishna, teacher of the world: son of Vasudeva, conqueror of Kamsa and Chanura, supreme joy of Devaki.'
   },
   {
-    src: 'Guru Stotram', on: [4, 'Guru Purnima', 'Dattatreya'],
+    art: 'banyan', src: 'Guru Stotram', on: [4, 'Guru Purnima', 'Dattatreya'],
     deva: 'गुरुर्ब्रह्मा गुरुर्विष्णुर्गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥',
     translit: 'Gurur Brahma gurur Vishnur gurur devo Maheshwarah,<br>guruh sakshat param brahma tasmai shri gurave namah.',
     meaning: 'The guru is Brahma, Vishnu and Shiva. The guru is the Supreme itself. Salutations to that guru.'
   },
   {
-    src: 'Mahalakshmi Ashtakam', on: [5, 'Varamahalakshmi', 'Akshaya'],
+    art: 'lotus', src: 'Mahalakshmi Ashtakam', on: [5, 'Varamahalakshmi', 'Akshaya'],
     deva: 'नमस्तेऽस्तु महामाये श्रीपीठे सुरपूजिते ।<br>शङ्खचक्रगदाहस्ते महालक्ष्मि नमोऽस्तु ते ॥',
     translit: 'Namastestu mahamaye shripithe surapujite,<br>shankha chakra gada haste Mahalakshmi namostu te.',
     meaning: 'Salutations to you, Mahalakshmi, worshipped by the gods, who hold the conch, the discus and the mace.'
   },
   {
-    src: 'Hanuman, Rama Raksha Stotram', on: [6, 'Hanuman'],
+    art: 'gada', src: 'Hanuman, Rama Raksha Stotram', on: [6, 'Hanuman'],
     deva: 'मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ।<br>वातात्मजं वानरयूथमुख्यं श्रीरामदूतं शरणं प्रपद्ये ॥',
     translit: 'Manojavam maruta tulya vegam jitendriyam buddhimatam varishtham,<br>vatatmajam vanarayutha mukhyam shri Rama dutam sharanam prapadye.',
     meaning: 'I take refuge in the messenger of Rama: swift as thought and wind, master of the senses, wisest of the wise.'
   },
   {
-    src: 'Ganesha Prayer', on: ['Ganesha', 'Sankashti'],
+    art: 'ganesha', src: 'Ganesha Prayer', on: ['Ganesha', 'Sankashti'],
     deva: 'वक्रतुण्ड महाकाय सूर्यकोटिसमप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥',
     translit: 'Vakratunda mahakaya suryakoti samaprabha,<br>nirvighnam kuru me deva sarvakaryeshu sarvada.',
     meaning: 'Lord with the curved trunk, bright as ten million suns, keep all my work free of obstacles, always.'
   },
   {
-    src: 'Vishnu, Dvadashakshari Mantra', on: ['Ekadashi', 'Narasimha'],
+    art: 'chakra', src: 'Vishnu, Dvadashakshari Mantra', on: ['Ekadashi', 'Narasimha'],
     deva: 'ॐ नमो भगवते वासुदेवाय ॥',
     translit: 'Om namo bhagavate Vasudevaya.',
     meaning: 'Salutations to Lord Vasudeva, who dwells in all.'
   },
   {
-    src: 'Rama Prayer', on: ['Rama Navami'],
+    art: 'bow', src: 'Rama Prayer', on: ['Rama Navami'],
     deva: 'रामाय रामभद्राय रामचन्द्राय वेधसे ।<br>रघुनाथाय नाथाय सीतायाः पतये नमः ॥',
     translit: 'Ramaya Ramabhadraya Ramachandraya vedhase,<br>Raghunathaya nathaya Sitayah pataye namah.',
     meaning: 'Salutations to Rama, gentle as the moon, lord of the Raghus and husband of Sita.'
   },
   {
-    src: 'Bhagavad Gita 2.47',
+    art: 'wheel', src: 'Bhagavad Gita 2.47',
     deva: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।',
     translit: 'Karmanye vadhikaraste ma phaleshu kadachana.',
     meaning: 'You have the right to perform your duty with full presence, never to be bound by anxiety over the outcome.'
   },
   {
-    src: 'Patanjali Yoga Sutra 1.2',
+    art: 'lake', src: 'Patanjali Yoga Sutra 1.2',
     deva: 'योगश्चित्तवृत्तिनिरोधः ॥',
     translit: 'Yogas chitta vritti nirodhah.',
     meaning: 'Yoga is the stilling of the restless ripples of the mind.'
   },
   {
-    src: 'Brihadaranyaka Upanishad',
+    art: 'door', src: 'Brihadaranyaka Upanishad',
     deva: 'असतो मा सद्गमय । तमसो मा ज्योतिर्गमय ।',
     translit: 'Asato ma sadgamaya. Tamaso ma jyotirgamaya.',
     meaning: 'Lead us from the unreal to the real; lead us from darkness into light.'
   },
   {
-    src: 'Shanti Mantra',
+    art: 'lights', src: 'Shanti Mantra',
     deva: 'सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।',
     translit: 'Sarve bhavantu sukhinah, sarve santu niramayah.',
     meaning: 'May all beings everywhere be happy, healthy, and live in peace.'
   },
   {
-    src: 'Bhagavad Gita 6.5',
+    art: 'steps', src: 'Bhagavad Gita 6.5',
     deva: 'उद्धरेदात्मनात्मानं नात्मानमवसादयेत् ।',
     translit: 'Uddhared atmanatmanam natmanam avasadayet.',
     meaning: 'Lift yourself by your own steady mind; never let yourself be weighed down.'
   },
   {
-    src: 'Isha Upanishad 1',
+    art: 'world', src: 'Isha Upanishad 1',
     deva: 'ईशावास्यमिदं सर्वं यत्किञ्च जगत्यां जगत् ।',
     translit: 'Ishavasyam idam sarvam yat kincha jagatyam jagat.',
     meaning: 'All that moves in this changing universe is pervaded by the Divine.'
   },
   {
-    src: 'Bhagavad Gita 2.48',
+    art: 'scales', src: 'Bhagavad Gita 2.48',
     deva: 'समत्वं योग उच्यते ॥',
     translit: 'Samatvam yoga uchyate.',
     meaning: 'Equanimity of mind in success and setback is the very essence of yoga.'
@@ -830,8 +1867,11 @@ var SHLOKAS = [
 function el(id) { return document.getElementById(id); }
 function set(id, html) { var n = el(id); if (n.innerHTML !== html) n.innerHTML = html; }
 
+var stageScale = 1;
 function fitStage() {
   var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1280, h / 720);
+  stageScale = s;
+  if (Scenes.now) Scenes.size();
   var t = 'translate(' + Math.round((w - 1280 * s) / 2) + 'px,' + Math.round((h - 720 * s) / 2) + 'px) scale(' + s + ')';
   el('stage').style.webkitTransform = t;
   el('stage').style.transform = t;
@@ -905,6 +1945,7 @@ function tick() {
   showWindow('ab', 'Abhijit Muhurat', day.abhijit, ms);
   renderUpcoming(ms);
   renderPanchangam(ms, day);
+  renderSky(ms);
   updateFeatured(ms, day);
 }
 
@@ -926,7 +1967,13 @@ function timeCell(label, text, active) {
 }
 /* A festival, Ekadashi, Purnima or Amavasya prints the nameplate in red: a red-letter day. */
 var agendaDay = -1, redLetter = false;
-function markStage() { el('stage').className = (currentMode === 'home' ? '' : 'inside') + (redLetter ? ' red-letter' : ''); }
+function isNight() { return el('bg').className === 'night'; }
+function markStage() {
+  var dark = currentMode === 'railway' && railIsDark, bleed = currentMode === 'mandala' || currentMode === 'railway', s = el('stage');
+  s.className = (currentMode === 'home' ? '' : 'inside') + (redLetter ? ' red-letter' : '') + (isNight() ? ' by-night' : '') + (bleed ? ' bleed' : '') + (dark ? ' dark' : '') +
+    (bleed && s.classList.contains('idle') ? ' idle' : '');
+  document.body.className = dark ? 'dim' : '';
+}
 function renderPanchangam(ms, today) {
   var ti = tithiIndex(ms), ni = nakshatraIndex(ms), yi = yogaIndex(ms), ki = karanaIndex(ms), wd = istParts(ms).wd;
   set('pg-year', samvatsaraName(ms) + ' Samvatsara &middot; ' + ayanaName(ms) + ' &middot; ' + rituName(ms) + ' Ritu');
@@ -1008,13 +2055,14 @@ function renderShloka() {
   set('home-translit', s.translit);
   set('home-meaning', s.meaning);
   set('home-src', s.src);
-  set('m-line', s.translit);
+  set('m-line', s.translit.replace('<br>', ' '));
   set('m-sub', s.meaning);
   set('shloka-src', s.src);
-  set('shloka-deva', s.deva);
-  set('shloka-translit', s.translit);
   set('shloka-meaning', s.meaning);
+  setLines(s);
   fitVerse();
+  fitShloka();
+  Scenes.refresh();
 }
 /* A long verse is set in smaller type, so it stays inside its ornamental border. */
 function fitVerse() {
@@ -1055,7 +2103,7 @@ function rays(cx, cy, n, from, to, r1, r2, r3, w) { /* wedges from r1 to r2 and 
   return '<path fill="' + INK + '" d="' + d + '"/>';
 }
 function flame(x, y, k) {
-  return '<path fill="' + RED + '" transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -24C7 -13 8 -6 0 0C-8 -6 -7 -13 0 -24Z"/>';
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><path class="fl' + (x < 45 ? ' b' : x > 55 ? ' c' : '') + '" fill="' + RED + '" d="M0 -24C7 -13 8 -6 0 0C-8 -6 -7 -13 0 -24Z"/></g>';
 }
 function crestSvg() { /* a standing brass lamp before a rising sun */
   return '<svg viewBox="0 0 100 100" width="84" height="84">' + rays(50, 45, 36, 180, 360, 30, 47, 40, 1.3) + flame(50, 42, 1) + flame(31, 42, 0.62) + flame(69, 42, 0.62) +
@@ -1074,13 +2122,13 @@ function plateSvg(ms, night) {
     for (y = -7; y < 214; y += 4) rect(0, y, 188, (3.1 - y / 90).toFixed(2));
     var stars = [[22, 34], [58, 18], [98, 40], [28, 84], [170, 98], [128, 92], [146, 132]];
     for (i = 0; i < stars.length; i++) {
-      out += '<path fill="' + paper + '" transform="translate(' + stars[i][0] + ' ' + stars[i][1] + ')" d="M0 -6L1.6 -1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6 -1.6Z"/>';
+      out += '<path class="tw" style="animation-delay:' + (-i * 0.77).toFixed(2) + 's" fill="' + paper + '" transform="translate(' + stars[i][0] + ' ' + stars[i][1] + ')" d="M0 -6L1.6 -1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6 -1.6Z"/>';
     }
     var e = elongation(ms), bulge = (26 * Math.abs(Math.cos(e * RAD))).toFixed(1), crescent = e < 90 || e > 270;
     out += '<g transform="translate(146 42)' + (e > 180 ? ' scale(-1 1)' : '') + '"><circle r="28.5" fill="' + INK + '"/>' +
       '<path fill="' + paper + '" d="M0 -26A26 26 0 0 1 0 26A' + bulge + ' 26 0 0 ' + (crescent ? 0 : 1) + ' 0 -26Z"/></g>';
   } else {
-    out += '<g clip-path="url(#sky)">' + rays(146, 44, 60, 0, 354, 31, 260, 260, 3.2) + '</g><circle cx="146" cy="44" r="23" fill="' + RED + '"/>';
+    out += '<circle cx="146" cy="44" r="23" fill="' + RED + '"/>';
   }
   /* The tower: six storeys of niches, a barrel roof and its row of finials */
   rect(26, 184, 112, 32);
@@ -1116,12 +2164,16 @@ function plateSvg(ms, night) {
   /* Steps down to the tank */
   rect(0, 214, 188, 3);
   for (i = 0; i < 9; i++) rect(0, 220 + i * 4.4, 188, (2.6 - i * 0.2).toFixed(1));
-  return '<svg viewBox="0 -9 188 267" width="188" height="272" preserveAspectRatio="xMidYMax slice"><clipPath id="sky"><rect y="-9" width="188" height="223"/></clipPath>' + out + '</svg>';
+  /* The rays are a layer of their own behind the engraving, so that turning them costs the TV almost nothing. */
+  return (night ? '' : '<div class="sky"><div class="rays"><svg viewBox="0 0 620 620" width="620" height="620">' + rays(310, 310, 60, 0, 354, 31, 310, 310, 3.8) + '</svg></div></div>') +
+    '<svg viewBox="0 -9 188 267" width="188" height="272" preserveAspectRatio="xMidYMax slice">' + out + '</svg>';
 }
 function renderPlate(ms, day) {
   var night = ms < day.rise || ms >= day.set, light = Math.round((day.set - day.rise) / 60000);
   var lit = Math.round((1 - Math.cos(elongation(ms) * RAD)) * 50);
   el('bg').className = night ? 'night' : '';
+  markStage();
+  Scenes.refresh();
   set('plate-cap', !night ? 'Daylight to-day,<br>' + Math.floor(light / 60) + ' hours ' + light % 60 + ' minutes' :
     lit < 2 ? 'The new moon' : lit > 98 ? 'The full moon' : 'The moon to-night,<br>' + lit + ' per cent. lit');
   var key = (night ? 'n' : 'd') + lit;
@@ -1138,29 +2190,14 @@ function editionName(ms, day) {
 }
 
 function buildPrint() {
-  function petals(n, d, fill) {
-    var s = '';
-    for (var i = 0; i < n; i++) s += '<path d="' + d + '" fill="' + fill + '" stroke="' + INK + '" stroke-width="2" transform="rotate(' + i * 360 / n + ' 200 200)"/>';
-    return s;
-  }
-  function triangle(points) { return '<polygon points="' + points + '" fill="none" stroke="' + RED + '" stroke-width="3"/>'; }
-  function ring(r, width) { return '<circle cx="200" cy="200" r="' + r + '" fill="none" stroke="' + INK + '" stroke-width="' + width + '"/>'; }
-  var beads = '';
-  for (var i = 0; i < 72; i++) beads += '<circle cx="200" cy="19" r="' + (i % 2 ? 1.8 : 3.4) + '" transform="rotate(' + i * 5 + ' 200 200)"/>';
-  el('mandala').innerHTML = '<svg viewBox="0 0 400 400" width="436" height="436">' + ring(194, 3) + ring(188, 1) + '<g fill="' + INK + '">' + beads + '</g>' +
-    '<g class="spin-slow">' + petals(16, 'M200 30C224 72 224 100 200 124C176 100 176 72 200 30Z', 'none') + '</g>' +
-    '<g class="spin-rev">' + petals(12, 'M200 72C216 102 216 124 200 142C184 124 184 102 200 72Z', '#c8922e') + '</g>' +
-    triangle('200,112 276,244 124,244') + triangle('200,288 124,156 276,156') + ring(34, 2) +
-    '<circle cx="200" cy="200" r="7" fill="' + RED + '"/></svg>';
   el('crest').innerHTML = crestSvg();
   var tile = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path fill="' + INK +
     '" fill-rule="evenodd" d="M8 1.5L14.5 8L8 14.5L1.5 8ZM8 5.6L5.6 8L8 10.4L10.4 8ZM0 5.8L2.2 8L0 10.2ZM16 5.8L13.8 8L16 10.2ZM5.8 0L8 2.2L10.2 0ZM5.8 16L8 13.8L10.2 16Z"/></svg>') + '")';
   var boxes = document.querySelectorAll('.ornate');
-  for (i = 0; i < boxes.length; i++) boxes[i].style.backgroundImage = [tile, tile, tile, tile].join(',');
-  el('breath-rays').innerHTML = '<svg viewBox="0 0 420 420" width="420" height="420">' + rays(210, 210, 95, 0, 356.25, 188, 208, 199, 1.8) + '</svg>';
+  for (var i = 0; i < boxes.length; i++) boxes[i].style.backgroundImage = [tile, tile, tile, tile].join(',');
 }
 
-var MODES = ['home', 'panchangam', 'shlokas', 'pranayama', 'mandala', 'railway'];
+var MODES = ['home', 'panchangam', 'shlokas', 'mandala', 'railway'];
 function setMode(mode) {
   currentMode = mode;
   history.replaceState(null, '', '#' + mode); /* a reload returns to the same mode */
@@ -1171,93 +2208,54 @@ function setMode(mode) {
   }
   set('folio-page', 'Page ' + (MODES.indexOf(mode) + 1));
   markStage();
-  if (mode === 'pranayama') { startBreath(); } else { stopBreath(); }
+  if (mode === 'shlokas') fitShloka();
   if (mode === 'home') fitVerse(); /* it cannot be measured while hidden */
   if (mode === 'railway') railwayOpen();
+  wake();
+  Scenes.open(SCENE_OF[mode]);
 }
 
-/* Pranayama: each step is [phase, seconds, orb scale, nostril]. */
-var BREATH_PATTERNS = [
-  { name: 'Gentle 4-6', note: 'No breath holding', steps: [['Inhale', 4, 1.0], ['Exhale', 6, 0.6]] },
-  { name: 'Nadi Shodhana', note: 'Alternate nostrils', steps: [
-    ['Inhale', 4, 1.0, 'left nostril'], ['Hold', 4, 1.0], ['Exhale', 4, 0.6, 'right nostril'], ['Hold', 4, 0.6],
-    ['Inhale', 4, 1.0, 'right nostril'], ['Hold', 4, 1.0], ['Exhale', 4, 0.6, 'left nostril'], ['Hold', 4, 0.6]] },
-  { name: '4-7-8 Evening', note: 'Exhale slowly', steps: [['Inhale', 4, 1.0], ['Hold', 7, 1.0], ['Exhale', 8, 0.6]] },
-  { name: 'Bhramari', note: 'Hum softly as you exhale', steps: [['Inhale', 4, 1.0], ['Hum', 8, 0.6]] }
-];
-var breathIdx = 0, stepIdx = 0, secLeft = 0, cycleNum = 1, breathTimer = null;
-var chimeOn = false, audioCtx = null;
-
-function buildBreathControls() {
-  var html = '';
-  for (var i = 0; i < BREATH_PATTERNS.length; i++) {
-    html += '<button class="pill-btn" id="bp-' + i + '" onclick="setBreathPattern(' + i + ')">' + BREATH_PATTERNS[i].name + '</button>';
+/* SHLOKAS: one row to a line, in both scripts */
+function setLines(s) {
+  for (const [id, words] of [['shloka-deva', s.deva], ['shloka-translit', s.translit]]) set(id, words.split('<br>').map(t => `<div class="say"><span>${t}</span></div>`).join(''));
+}
+/* Set each verse as large as its page allows. A Roman line too long for the page at 26px is folded near its middle. */
+function fitShloka() {
+  const box = el('shloka-words'), deva = el('shloka-deva'), roman = el('shloka-translit'), mean = el('shloka-meaning');
+  if (!box.offsetParent) return;
+  const wide = block => [...block.children].some(r => r.firstChild.offsetWidth > box.clientWidth);
+  for (const r of roman.children) { r.style.whiteSpace = ''; r.style.maxWidth = ''; }
+  roman.style.fontSize = '26px';
+  const fold = wide(roman);
+  for (let k = 1; k > 0.55; k -= 0.04) {
+    deva.style.fontSize = 56 * k + 'px'; roman.style.fontSize = Math.max(26, 33 * k) + 'px'; mean.style.fontSize = Math.max(23, 29 * k) + 'px';
+    if (fold) for (const r of roman.children) { r.style.whiteSpace = 'nowrap'; r.style.maxWidth = ''; const w = r.firstChild.offsetWidth; r.style.whiteSpace = 'normal'; r.style.maxWidth = Math.min(box.clientWidth, w * 0.58) + 'px'; }
+    if (!wide(deva) && (fold || !wide(roman)) && box.scrollHeight <= box.clientHeight) return;
   }
-  el('breath-controls').innerHTML = html + '<button class="pill-btn" id="chime-btn" onclick="toggleChime()">Chime: Off</button>';
-  markBreathPattern();
-}
-function markBreathPattern() {
-  for (var i = 0; i < BREATH_PATTERNS.length; i++) el('bp-' + i).className = 'pill-btn' + (i === breathIdx ? ' active' : '');
 }
 
-function playChime() {
-  if (!chimeOn) return;
-  try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain(), t = audioCtx.currentTime;
-    osc.type = 'sine';
-    osc.frequency.value = 261.6;
-    gain.gain.setValueAtTime(0.001, t);
-    gain.gain.exponentialRampToValueAtTime(0.08, t + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(t + 1.2);
-  } catch (e) {}
+/* MANDALA words */
+function renderSky(ms) {
+  set('m-hour', 'The sky over Bengaluru, ' + istClock(ms));
+  set('m-tithi', tithiName(tithiIndex(ms)));
+  set('m-where', 'Moon in ' + NAKSHATRAS[nakshatraIndex(ms)] + ', Sun in ' + NAKSHATRAS[Math.floor(sunSidereal(ms) * 27 / 360)]);
 }
-function toggleChime() {
-  chimeOn = !chimeOn;
-  set('chime-btn', 'Chime: ' + (chimeOn ? 'On' : 'Off'));
-  playChime();
+
+/* What the remote or a mouse last did, so the buttons can leave the picture alone and come back at a touch */
+var touchedAt = performance.now();
+function idleFor() { return (performance.now() - touchedAt) / 1000; }
+function wake() {
+  const hidden = el('stage').classList.contains('idle');
+  touchedAt = performance.now();
+  el('stage').classList.remove('idle');
+  return hidden;
 }
-function setBreathPattern(idx) {
-  breathIdx = idx;
-  markBreathPattern();
-  if (currentMode === 'pranayama') startBreath();
-}
-function applyBreathStep() {
-  var pat = BREATH_PATTERNS[breathIdx], st = pat.steps[stepIdx], orb = el('breath-orb');
-  secLeft = st[1];
-  set('breath-phase', st[0]);
-  set('breath-side', st[3] || '');
-  set('breath-count', String(secLeft));
-  orb.style.webkitTransitionDuration = st[1] + 's';
-  orb.style.transitionDuration = st[1] + 's';
-  orb.style.webkitTransform = 'scale(' + st[2] + ')';
-  orb.style.transform = 'scale(' + st[2] + ')';
-  set('breath-meta', pat.note + ' &middot; Round ' + cycleNum + ' &middot; Relax the shoulders and jaw');
-  playChime();
-}
-function stopBreath() { if (breathTimer) { clearInterval(breathTimer); breathTimer = null; } }
-function startBreath() {
-  stopBreath();
-  stepIdx = 0;
-  cycleNum = 1;
-  applyBreathStep();
-  breathTimer = setInterval(function() {
-    secLeft -= 1;
-    if (secLeft > 0) { set('breath-count', String(secLeft)); return; }
-    stepIdx = (stepIdx + 1) % BREATH_PATTERNS[breathIdx].steps.length;
-    if (stepIdx === 0) cycleNum += 1;
-    applyBreathStep();
-  }, 1000);
-}
+document.addEventListener('mousemove', wake);
+document.addEventListener('mousedown', wake);
+setInterval(function() { if (el('stage').classList.contains('bleed') && idleFor() > 25) { el('stage').classList.add('idle'); if (document.activeElement) document.activeElement.blur(); } }, 1000);
 
 /* RAILWAY: the ghat line from Quilon to Tenkasi, and the lines around Sambalpur, with today's trains.
-   The hills are drawn from real heights as a ruled engraving seen from the south. The relay in railway/worker.js
+   The relief in the scenes above draws the land from real heights. The relay in railway/worker.js
    sends each train's timetable and the delays reported at stations; between stations a train's place is worked out.
    Times here are minutes since 1970. A stop is [code, arrival, departure, [departure delay, departed, arrival delay, arrived]]. */
 var RAIL_URL = location.port === '8770' ? '/' : 'https://railway.patahana.workers.dev/';
@@ -1275,20 +2273,10 @@ var STATIONS = { QLN: 'Quilon', KLQ: 'Kilikollur', CTPE: 'Chandanattop', KUV: 'K
   MANE: 'Maneswar', HATB: 'Hatibari', JUJA: 'Jujomura', CHAR: 'Charmal', RAIR: 'Rairakhol', BAMR: 'Bamur', SRGP: 'Saragipali', HNPA: 'Handapa',
   BONA: 'Boinda', JRPD: 'Jarapada', KPJG: 'Kerejanga', ANGL: 'Angul' };
 /* Size of each plate, how far it is tipped back, how much the hills are raised, and where the names go. */
-var RAIL_VIEWS = {
-  ghat: { w: 1190, h: 300, top: 96, tilt: 0.43, lift: 2.5, row: 3.4, shade: 170, river: 2, body: 1.7,
-    names: { PUU: [0, 28], EDN: [0, 28], OKL: [-14, 30], TML: [-26, 28], AYV: [64, 14], BJM: [84, -8], SCT: [0, 28] },
-    notes: [['Kallada River', 76.942, 8.963, 'middle'], ['to Quilon', 76.889, 9.045, 'start'], ['to Tenkasi', 77.2975, 8.985, 'end'], ['Tunnel', 77.159, 8.998, 'end']],
-    legend: ['The Ghat Section', 'Punalur to Shencottah, seen from the south'] },
-  sambalpur: { w: 822, h: 484, top: 44, tilt: 0.63, lift: 6, row: 4.4, shade: 150, river: 4.5, body: 5,
-    names: { SBP: [50, 2, 1, 'start'], JSG: [14, 4, 0, 'start'], RGL: [14, 6, 0, 'start'], HKG: [-46, -6], BRGA: [-14, 4, 0, 'end'], BLGR: [14, 6, 0, 'start'], TIG: [16, 6, 0, 'start'],
-      RAIR: [0, -14], ANGL: [-4, 28] },
-    notes: [['Mahanadi', 84.46, 20.68, 'middle'], ['Hirakud Reservoir', 83.52, 21.79, 'middle']] }
-};
-/* The stretches in the stories, marked like dimensions on a drawing: number, from, to, height on the plate. The text is in #rw-stories. */
-var STORY_SPANS = [[2, 'PUU', 'TML', 128], [3, 'TML', 'SCT', 128], [1, 'EDN', 'OKL', 168]];
+/* The stretches in the stories: number, from, to. The text is in #rw-stories. */
+var STORY_SPANS = [[1, 'EDN', 'OKL'], [2, 'PUU', 'TML'], [3, 'TML', 'SCT']];
 var STORY_NEWS = ['Three Restorations', 'How one railway engineer reopened this line after floods and landslips.'];
-var railStories = false, railLine = 'ghat', railFeeds = {}, railDrawn = '', trainsShown = '', railChartKey = '', replayFrom = 0, replayTimer = null, replayedAt = 0, railOpened = 0;
+var railStories = false, railLine = 'ghat', railFeeds = {}, railChartKey = '', replayFrom = 0, replayTimer = null, replayedAt = 0, railOpened = 0;
 
 function railNow() { return replayTimer ? replayFrom + (new Date().getTime() - replayedAt) * 1440 / REPLAY_MS : now() / 60000; }
 function place(name) {
@@ -1317,35 +2305,6 @@ function armOf(map, code) {
   for (var a in map.arms) if (map.arms[a].s.indexOf(code) >= 0) return a;
   return null;
 }
-function cutArm(map, arm, a, b) {
-  var A = map.arms[arm], i = A.s.indexOf(a), j = A.s.indexOf(b), out = [];
-  for (var k = Math.min(i, j); k < Math.max(i, j); k++) out = out.concat(A.seg[k]);
-  return i > j ? out.reverse() : out;
-}
-/* The track between two stops. Around Sambalpur a train may change lines at the junction, or by the curve (X) that avoids it. */
-function leg(map, a, b) {
-  map.legs = map.legs || {};
-  if (map.legs[a + b]) return map.legs[a + b];
-  var A = armOf(map, a), B = armOf(map, b), p;
-  if (a === 'SBP') A = B;
-  if (b === 'SBP') B = A;
-  if (A === B) p = cutArm(map, A, a, b);
-  else if (A !== 'W' && B !== 'W') p = A === 'N' ? cutArm(map, 'N', a, 'SLRA').concat(map.X, cutArm(map, 'E', 'SBPY', b)) :
-    cutArm(map, 'E', a, 'SBPY').concat(map.X.slice().reverse(), cutArm(map, 'N', 'SLRA', b));
-  else p = cutArm(map, A, a, 'SBP').concat(cutArm(map, B, 'SBP', b));
-  var c = [0], q = [];
-  for (var i = 0; i < p.length; i++) {
-    if (i) c.push(c[i - 1] + railDistance(p[i - 1], p[i]));
-    q.push(project(map, p[i]));
-  }
-  return (map.legs[a + b] = { c: c, q: q, len: c[c.length - 1] });
-}
-function legPoint(L, km) {
-  var i = 1;
-  while (i < L.c.length - 1 && L.c[i] < km) i++;
-  var f = Math.max(0, Math.min(1, (km - L.c[i - 1]) / (L.c[i] - L.c[i - 1] || 1)));
-  return [L.q[i - 1][0] + (L.q[i][0] - L.q[i - 1][0]) * f, L.q[i - 1][1] + (L.q[i][1] - L.q[i - 1][1]) * f];
-}
 function kmFromQuilon(code) {
   var map = RAIL_MAPS.ghat, at = map.arms.A.s.indexOf(code);
   if (!map.km) {
@@ -1356,133 +2315,6 @@ function kmFromQuilon(code) {
     }
   }
   return at < 0 ? null : map.km[at];
-}
-
-/* Relief */
-function heightAt(map, u, v) {
-  if (!map.m) {
-    var raw = atob(map.z);
-    map.m = [];
-    for (var n = 0; n < raw.length; n++) map.m.push(raw.charCodeAt(n) * 7.5);
-  }
-  u = Math.max(0, Math.min(map.w - 1.001, u));
-  v = Math.max(0, Math.min(map.h - 1.001, v));
-  var i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * map.w + i, m = map.m;
-  return (m[k] * (1 - a) + m[k + 1] * a) * (1 - b) + (m[k + map.w] * (1 - a) + m[k + map.w + 1] * a) * b;
-}
-function railScale(map) { return map.view.w / ((map.b[1] - map.b[0]) * RAIL_KM * Math.cos((map.b[2] + map.b[3]) / 2 * RAD)); } /* pixels in a kilometre */
-function project(map, p) {
-  var u = (p[0] - map.b[0]) / (map.b[1] - map.b[0]), v = (map.b[2] - p[1]) / (map.b[2] - map.b[3]), k = railScale(map), V = map.view;
-  return [u * V.w, V.top + (map.b[2] - p[1]) * RAIL_KM * k * V.tilt - heightAt(map, u * (map.w - 1), v * (map.h - 1)) / 1000 * k * V.lift];
-}
-function drawRelief(map, night) {
-  var V = map.view, c = el('rw-relief'), s = Math.min(2, Math.max(1, Math.min(window.innerWidth / 1280, window.innerHeight / 720) * (window.devicePixelRatio || 1)));
-  c.width = Math.round(V.w * s);
-  c.height = Math.round(V.h * s);
-  c.style.width = V.w + 'px';
-  c.style.height = V.h + 'px';
-  var g = c.getContext('2d'), k = railScale(map), deep = (map.b[2] - map.b[3]) * RAIL_KM * k * V.tilt, rows = Math.floor(deep / V.row), step = 2, r, x, i;
-  g.scale(s, s);
-  g.fillStyle = INK;
-  for (i = 0; i < V.h; i += 4) g.fillRect(0, i, V.w, Math.max(0.5, (night ? 2.3 : 1.1) * (1 - i / (V.top * 1.5)))); /* a ruled sky */
-  function trace(X, Y, close) {
-    g.beginPath();
-    for (var n = 0; n < X.length; n++) g[n ? 'lineTo' : 'moveTo'](X[n], Y[n]);
-    if (close) { g.lineTo(V.w, V.h + 200); g.lineTo(0, V.h + 200); g.closePath(); }
-  }
-  /* From the back to the front, each row hides what is behind it and is ruled more heavily on slopes away from the light. */
-  for (r = 0; r <= rows; r++) {
-    var v = r / rows * (map.h - 1), X = [], Y = [], T = [];
-    for (x = 0; x <= V.w; x += step) {
-      var u = x / V.w * (map.w - 1), h = heightAt(map, u, v);
-      var shade = -(heightAt(map, u + 1, v) - heightAt(map, u - 1, v)) * 0.75 - (heightAt(map, u, v + 1) - heightAt(map, u, v - 1)) * 0.45;
-      X.push(x);
-      Y.push(V.top + r * V.row - h / 1000 * k * V.lift);
-      T.push(0.5 + Math.max(0, Math.min(1, 0.06 + shade / V.shade)) * V.row * 0.72);
-    }
-    if (Math.min.apply(null, Y) > V.h) continue;
-    g.globalCompositeOperation = 'destination-out';
-    trace(X, Y, true);
-    g.fill();
-    g.globalCompositeOperation = 'source-over';
-    g.beginPath();
-    for (i = 0; i < X.length; i++) g[i ? 'lineTo' : 'moveTo'](X[i], Y[i] - T[i] / 2);
-    for (i = X.length - 1; i >= 0; i--) g.lineTo(X[i], Y[i] + T[i] / 2);
-    g.fill();
-  }
-  function polyline(p) {
-    g.beginPath();
-    for (var n = 0; n < p.length; n++) { var q = project(map, p[n]); g[n ? 'lineTo' : 'moveTo'](q[0], q[1]); }
-  }
-  function rule(width, colour, dash) { g.lineWidth = width; g.strokeStyle = colour; g.setLineDash(dash || []); g.stroke(); }
-  function rub(width) { g.globalCompositeOperation = 'destination-out'; rule(width, '#000'); g.globalCompositeOperation = 'source-over'; }
-  g.lineJoin = g.lineCap = 'round';
-  /* Water: a bank line, rubbed out inside, then fine level strokes. */
-  for (i = 0; i < map.water.length; i++) {
-    polyline(map.water[i]);
-    g.closePath();
-    rule(3, INK);
-    g.globalCompositeOperation = 'destination-out';
-    g.fill();
-    g.globalCompositeOperation = 'source-over';
-    g.save();
-    g.clip();
-    for (r = 0; r < V.h; r += 3) g.fillRect(0, r, V.w, 0.7);
-    g.restore();
-  }
-  for (i = 0; i < map.river.length; i++) { polyline(map.river[i]); rule(V.river + 2, INK); }
-  for (i = 0; i < map.river.length; i++) { polyline(map.river[i]); rub(V.river); }
-  /* Railway: a black line with white ties, as on old maps, cleared from the ground around it. */
-  for (r = 0; r < 3; r++) {
-    for (var a in map.arms) {
-      polyline(Array.prototype.concat.apply([], map.arms[a].seg));
-      if (r === 0) rub(11);
-      if (r === 1) rule(5, INK);
-      if (r === 2) { g.lineCap = 'butt'; g.globalCompositeOperation = 'destination-out'; rule(2.6, '#000', [7, 7]); g.globalCompositeOperation = 'source-over'; g.lineCap = 'round'; }
-    }
-  }
-}
-function showTrains(html) { /* touch the page only when a train has moved */
-  if (html === trainsShown) return;
-  trainsShown = html;
-  el('rw-trains').innerHTML = '<svg width="' + RAIL_VIEWS[railLine].w + '" height="' + RAIL_VIEWS[railLine].h + '">' + html + '</svg>';
-}
-function svgText(x, y, size, anchor, text, style) { /* lettering with a clear edge, so the ruling does not run through it */
-  var at = '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + size + '" text-anchor="' + anchor + '" ' + (style || '');
-  return at + ' stroke="' + paperColour() + '" stroke-width="5" stroke-linejoin="round">' + text + '</text>' + at + ' fill="' + INK + '">' + text + '</text>';
-}
-function paperColour() { return el('bg').className === 'night' ? '#c3b48f' : '#ddd0b1'; }
-function drawNames(map) {
-  var V = map.view, out = '', a, i, p;
-  for (a in map.arms) for (i = 0; i < map.arms[a].s.length; i++) {
-    var code = map.arms[a].s[i], seg = map.arms[a].seg, n = V.names[code];
-    p = project(map, i ? seg[i - 1][seg[i - 1].length - 1] : seg[0][0]);
-    if (p[0] < 4) continue;
-    out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (n ? 5.5 : 3.6) + '" fill="' + paperColour() + '" stroke="' + INK + '" stroke-width="2"/>';
-    if (n) out += svgText(p[0] + n[0], p[1] + n[1], n[2] ? 25 : 19, n[3] || 'middle', STATIONS[code], 'font-family="Head"');
-  }
-  for (i = 0; i < V.notes.length; i++) {
-    var t = V.notes[i];
-    p = project(map, [t[1], t[2]]);
-    out += svgText(p[0], p[1], 17, t[3], t[0], 'font-family="Text" font-style="italic"');
-  }
-  if (V.legend) out += '<rect x="14" y="14" width="344" height="58" fill="' + paperColour() + '" stroke="' + INK + '"/><rect x="18" y="18" width="336" height="50" fill="none" stroke="' + INK + '" stroke-width="0.7"/>' +
-    svgText(186, 41, 24, 'middle', V.legend[0], 'font-family="Head"') + svgText(186, 60, 16, 'middle', V.legend[1], 'font-family="Text" font-style="italic"');
-  el('rw-names').innerHTML = '<svg width="' + V.w + '" height="' + V.h + '">' + out + '</svg>';
-}
-
-function drawMarks(map) {
-  var out = '', at = {}, i, j, S = map.arms.A;
-  for (i = 0; i < S.s.length; i++) at[S.s[i]] = project(map, i ? S.seg[i - 1][S.seg[i - 1].length - 1] : S.seg[0][0]);
-  function line(d, colour, width) { return '<path d="' + d + '" fill="none" stroke="' + colour + '" stroke-width="' + width + '"/>'; }
-  for (j = 0; j < 2; j++) for (i = 0; i < STORY_SPANS.length; i++) {
-    var t = STORY_SPANS[i], a = at[t[1]], b = at[t[2]], y = t[3], mid = (a[0] + b[0]) / 2;
-    var d = 'M' + a[0].toFixed(1) + ' ' + (a[1] - 8).toFixed(1) + 'V' + (y - 8) + 'M' + b[0].toFixed(1) + ' ' + (b[1] - 8).toFixed(1) + 'V' + (y - 8) + 'M' + a[0].toFixed(1) + ' ' + y + 'H' + b[0].toFixed(1);
-    if (!j) { out += line(d, paperColour(), 7); continue; } /* first a clear edge under every line, then the lines */
-    out += line(d, INK, 2) + '<circle cx="' + mid.toFixed(1) + '" cy="' + y + '" r="15" fill="' + INK + '" stroke="' + paperColour() + '" stroke-width="3"/>' +
-      '<text x="' + mid.toFixed(1) + '" y="' + (y + 7) + '" font-family="Head" font-size="21" text-anchor="middle" fill="#f1e8d2">' + t[0] + '</text>';
-  }
-  el('rw-marks').innerHTML = '<svg width="' + map.view.w + '" height="' + map.view.h + '">' + out + '</svg>';
 }
 
 /* Expected times for each stop: a report where there is one, otherwise the timetable plus the last delay heard of. */
@@ -1528,60 +2360,6 @@ function kmOf(run, p) {
   return p.at ? a : a + (kmFromQuilon(run.s[p.i + 1][0]) - a) * p.f;
 }
 
-function drawTrains(map, list) {
-  var V = map.view, out = '', labels = [], i, j;
-  for (i = 0; i < list.length; i++) {
-    var run = list[i].run, p = list[i].p, s = run.s, L, km, body = [];
-    if (p.at && p.i === 0) { L = leg(map, s[0][0], s[1][0]); km = 0; }
-    else if (p.at) { L = leg(map, s[p.i - 1][0], s[p.i][0]); km = L.len; }
-    else { L = leg(map, s[p.i][0], s[p.i + 1][0]); km = p.f * L.len; }
-    for (j = 0; j <= 8; j++) body.push(legPoint(L, Math.max(0, km - V.body * j / 8)));
-    var h = body[0], colour = p.late === null ? '#6d604a' : p.late >= LATE ? RED : INK;
-    if (h[0] < 0) continue;
-    for (j = 0; j < body.length; j++) body[j] = body[j][0].toFixed(1) + ' ' + body[j][1].toFixed(1);
-    out += '<path d="M' + body.join('L') + '" fill="none" stroke="' + paperColour() + '" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>' +
-      '<path d="M' + body.join('L') + '" fill="none" stroke="' + colour + '" stroke-width="8" stroke-linejoin="round" stroke-dasharray="9 2"/>' +
-      '<circle cx="' + h[0].toFixed(1) + '" cy="' + h[1].toFixed(1) + '" r="7" fill="' + colour + '" stroke="' + paperColour() + '" stroke-width="2"/>';
-    if (railLine !== 'ghat') { labels.push({ h: h, x: h[0], y: h[1], colour: colour }); continue; }
-    var text = run.no + ' ' + trainName(run) + ', ' + lateText(p.late), w = text.length * 8.3 + 14;
-    var box = { x: Math.max(3, Math.min(V.w - w - 3, h[0] - w / 2)), y: h[1] - 62, w: w, h: h };
-    for (j = 0; j < labels.length; j++) {
-      var o = labels[j];
-      if (box.x < o.x + o.w + 4 && o.x < box.x + box.w + 4 && Math.abs(box.y - o.y) < 27) { box.y = o.y - 28; j = -1; }
-    }
-    if (box.y < 3) box.y = h[1] + 18;
-    box.text = text;
-    box.colour = colour;
-    labels.push(box);
-  }
-  if (railLine !== 'ghat') { showTrains(out + numberTrains(labels)); return; }
-  for (i = 0; i < labels.length; i++) {
-    var b = labels[i], under = b.y > b.h[1];
-    out += '<path d="M' + b.h[0].toFixed(1) + ' ' + (b.h[1] + (under ? 8 : -8)).toFixed(1) + 'V' + (under ? b.y : b.y + 24).toFixed(1) + '" stroke="' + INK + '" stroke-width="2"/>' +
-      '<rect x="' + b.x.toFixed(1) + '" y="' + b.y.toFixed(1) + '" width="' + b.w.toFixed(1) + '" height="24" fill="' + paperColour() + '" stroke="' + INK + '"/>' +
-      '<text x="' + (b.x + b.w / 2).toFixed(1) + '" y="' + (b.y + 17.5).toFixed(1) + '" font-family="Text" font-size="17" text-anchor="middle" fill="' + b.colour + '">' + b.text + '</text>';
-  }
-  showTrains(out);
-}
-
-/* Around Sambalpur each train carries its number in the table. Numbers that would overlap are pushed apart. */
-function numberTrains(marks) {
-  var out = '', i, j, n;
-  for (n = 0; n < 40; n++) for (i = 0; i < marks.length; i++) for (j = 0; j < i; j++) {
-    var a = marks[i], b = marks[j], dx = a.x - b.x || 0.1, dy = a.y - b.y || 0.1, d = Math.sqrt(dx * dx + dy * dy);
-    if (d >= 25) continue;
-    d = (25 - d) / d / 2;
-    a.x += dx * d; a.y += dy * d; b.x -= dx * d; b.y -= dy * d;
-  }
-  for (i = 0; i < marks.length; i++) {
-    var m = marks[i], x = m.x.toFixed(1), y = m.y.toFixed(1);
-    out += '<path d="M' + m.h[0].toFixed(1) + ' ' + m.h[1].toFixed(1) + 'L' + x + ' ' + y + '" stroke="' + m.colour + '" stroke-width="3"/>' +
-      '<circle cx="' + x + '" cy="' + y + '" r="12" fill="' + m.colour + '" stroke="' + paperColour() + '" stroke-width="2"/>' +
-      '<text x="' + x + '" y="' + (m.y + 5.8).toFixed(1) + '" font-family="Small" font-size="16" text-anchor="middle" fill="#f1e8d2">' + (i + 1) + '</text>';
-  }
-  return out;
-}
-
 /* The controller's chart: time across, stations down, one line for each train. */
 var CHART = { left: 112, w: 1078, h: 132, back: 1440, span: 1680 };
 function chartX(m, from) { return CHART.left + (m - from) / CHART.span * CHART.w; }
@@ -1589,13 +2367,13 @@ function drawChart(runs, m0) {
   var from = m0 - CHART.back, end = kmFromQuilon('SCT'), out = '', i, j, rows = ['QLN', 'KKZ', 'PUU', 'TML', 'AYV', 'SCT'];
   function y(code) { return 8 + kmFromQuilon(code) / end * (CHART.h - 8); }
   for (i = 0; i < rows.length; i++) {
-    out += '<path d="M' + CHART.left + ' ' + y(rows[i]).toFixed(1) + 'h' + CHART.w + '" stroke="' + INK + '" stroke-width="' + (i % 5 ? 0.6 : 1.4) + '"/>' +
-      '<text x="' + (CHART.left - 8) + '" y="' + (y(rows[i]) + 5.5).toFixed(1) + '" font-size="17" text-anchor="end" fill="' + INK + '">' + STATIONS[rows[i]] + '</text>';
+    out += '<path d="M' + CHART.left + ' ' + y(rows[i]).toFixed(1) + 'h' + CHART.w + '" stroke="' + 'var(--ink)' + '" stroke-width="' + (i % 5 ? 0.6 : 1.4) + '"/>' +
+      '<text x="' + (CHART.left - 8) + '" y="' + (y(rows[i]) + 5.5).toFixed(1) + '" font-size="17" text-anchor="end" fill="' + 'var(--ink)' + '">' + STATIONS[rows[i]] + '</text>';
   }
   for (var h = Math.ceil((from + 330) / 60) * 60 - 330; h < from + CHART.span; h += 60) {
     var hour = mod(Math.round((h + 330) / 60), 24), x = chartX(h, from).toFixed(1);
-    out += '<path d="M' + x + ' 8V' + CHART.h + '" stroke="' + INK + '" stroke-width="' + (hour % 3 ? 0.25 : 0.7) + '"/>';
-    if (hour % 3 === 0 && x > CHART.left + 20 && x < 1160) out += '<text x="' + x + '" y="' + (CHART.h + 18) + '" font-size="16" text-anchor="middle" fill="' + INK + '">' +
+    out += '<path d="M' + x + ' 8V' + CHART.h + '" stroke="' + 'var(--ink)' + '" stroke-width="' + (hour % 3 ? 0.25 : 0.7) + '"/>';
+    if (hour % 3 === 0 && x > CHART.left + 20 && x < 1140) out += '<text x="' + x + '" y="' + (CHART.h + 18) + '" font-size="16" text-anchor="middle" fill="' + 'var(--ink)' + '">' +
       (hour === 0 ? 'Midnight' : hour === 12 ? 'Noon' : (hour % 12) + (hour < 12 ? ' AM' : ' PM')) + '</text>';
   }
   function stroke(p, colour, width, dash) {
@@ -1611,15 +2389,15 @@ function drawChart(runs, m0) {
       plan.push(chartX(s[j][1], from).toFixed(1) + ' ' + at, chartX(s[j][2], from).toFixed(1) + ' ' + at);
       if (!j || kmFromQuilon(s[j - 1][0]) > end || j > runs[i].last) continue;
       ran += stroke([chartX(e[j - 1].a, from).toFixed(1) + ' ' + y(s[j - 1][0]).toFixed(1), chartX(e[j - 1].d, from).toFixed(1) + ' ' + y(s[j - 1][0]).toFixed(1),
-        chartX(e[j].a, from).toFixed(1) + ' ' + at], (e[j].late || 0) >= LATE ? RED : INK, 2.6);
+        chartX(e[j].a, from).toFixed(1) + ' ' + at], (e[j].late || 0) >= LATE ? 'var(--red)' : 'var(--ink)', 2.6);
     }
     var p = locate(runs[i], m0), to = p && !p.at && kmOf(runs[i], p);
     if (p && runs[i].live && kmFromQuilon(s[p.i][0]) <= end && (p.at || to <= end)) { /* carry the line on to the present */
       j = y(s[p.i][0]).toFixed(1);
       ran += stroke([chartX(e[p.i].a, from).toFixed(1) + ' ' + j, chartX(Math.min(m0, e[p.i].d), from).toFixed(1) + ' ' + j,
-        chartX(m0, from).toFixed(1) + ' ' + (p.at ? j : (8 + to / end * (CHART.h - 8)).toFixed(1))], (p.late || 0) >= LATE ? RED : INK, 2.6);
+        chartX(m0, from).toFixed(1) + ' ' + (p.at ? j : (8 + to / end * (CHART.h - 8)).toFixed(1))], (p.late || 0) >= LATE ? 'var(--red)' : 'var(--ink)', 2.6);
     }
-    out += stroke(plan, INK, 1, '4 3') + ran;
+    out += stroke(plan, 'var(--ink)', 1, '4 3') + ran;
   }
   el('rw-chart').innerHTML = '<svg width="1190" height="' + (CHART.h + 24) + '" font-family="Small">' + grid +
     '<svg x="' + CHART.left + '" width="' + CHART.w + '" height="' + (CHART.h + 2) + '" viewBox="' + CHART.left + ' 0 ' + CHART.w + ' ' + (CHART.h + 2) + '">' + out + '</svg></svg><div id="rw-now"></div>';
@@ -1688,31 +2466,21 @@ function trainTable(list) {
 
 function railwayDraw() {
   if (currentMode !== 'railway' || !window.RAIL_MAPS) return;
-  var map = railMap(), feed = railFeeds[railLine], m = railNow(), list = [], i, p, isGhat = railLine === 'ghat';
-  map.view = RAIL_VIEWS[railLine];
-  var sun = sunTimes(istDay(m * 60000)), night = m * 60000 < sun.rise || m * 60000 > sun.set, key = railLine + night + el('bg').className + window.innerWidth;
-  if (key !== railDrawn) {
-    railDrawn = key;
-    el('rw-plate').className = 'rw-plate ' + railLine;
-    drawRelief(map, night);
-    drawNames(map);
-    if (isGhat) drawMarks(map);
-    railChartKey = '';
-  }
+  var feed = railFeeds[railLine], m = railNow(), list = [], i, p, isGhat = railLine === 'ghat';
+  refreshGhatWeather();
   if (!feed) {
     set('rw-title', railStories ? STORY_NEWS[0] : isGhat ? 'The Ghat Section' : 'Sambalpur Junction');
     set('rw-deck', railStories ? STORY_NEWS[1] : 'Waiting for the railway&rsquo;s reports.');
     set('rw-foot', '');
     set('rw-table', '');
+    railChartKey = '';
     set('rw-chart', '');
-    showTrains('');
     return;
   }
   for (i = 0; i < feed.trains.length; i++) if ((p = locate(feed.trains[i], m))) list.push({ run: feed.trains[i], p: p });
   function rank(o) { return o.p.late === null ? -1 : o.p.late; }
   list.sort(function(a, b) { return rank(b) - rank(a); });
-  drawTrains(map, list);
-  if (isGhat) {
+  if (isGhat && !railRide) {
     var live = Math.floor(now() / 60000), chartKey = feed.t + ':' + (replayTimer ? 'replay' : live);
     if (chartKey !== railChartKey) {
       if (!replayTimer || !railChartKey) CHART.m0 = live;
@@ -1720,23 +2488,25 @@ function railwayDraw() {
       drawChart(feed.trains, CHART.m0);
     }
     el('rw-now').style.left = chartX(m, CHART.m0 - CHART.back).toFixed(1) + 'px';
-  } else {
+  } else if (!isGhat) {
     trainTable(list);
   }
-  var news = replayTimer ? ['The Last Twenty-four Hours', WEEKDAYS[istParts(m * 60000).wd] + ', ' + clockOf(Math.floor(m / 5) * 5)] : railStories ? STORY_NEWS : railNews(list, m);
+  var news = replayTimer ? ['The Last Twenty-four Hours', WEEKDAYS[istParts(m * 60000).wd] + ', ' + clockOf(Math.floor(m / 5) * 5)] : railRide ? rideNews() : railStories ? STORY_NEWS : railNews(list, m);
+  if (!news) return; /* the ride is over and the page has been drawn again */
   set('rw-title', news[0]);
   set('rw-deck', news[1]);
   fitLine('rw-title', 42);
   fitLine('rw-deck', 21);
   var stale = now() / 60000 - feed.reported > 12;
   set('rw-foot', '<span>' + (stale ? 'No live reports' + (feed.reported ? ' since ' + clockOf(feed.reported) : '') + '; trains follow the timetable.' : 'Station reports received ' + clockOf(feed.reported) + '.') +
-    (railStories ? ' Numbered lines mark each story&rsquo;s stretch.' : isGhat ? ' Heavy line: as run; red, ' + LATE + ' minutes late or more.' + (stale ? '' : ' Broken line: timetable.') : ' Places between stations are estimates.') + '</span><span>Map &copy; OpenStreetMap contributors; heights, SRTM</span>');
+    (railRide ? '' : railStories ? ' Red marks the stretch in the story.' : isGhat ? ' Heavy line: as run; red, ' + LATE + ' minutes late or more.' + (stale ? '' : ' Broken line: timetable.') : ' Places between stations are estimates.') + '</span><span>Map &copy; OpenStreetMap contributors; heights, SRTM</span>');
   /* A quiet line, as on most evenings, shows the day's trains again from time to time. */
-  if (isGhat && news[0] === QUIET && !replayTimer && new Date().getTime() > Math.max(railOpened + 60000, replayedAt + REPLAY_MS + 900000)) replay();
+  if (isGhat && !railRide && news[0] === QUIET && !replayTimer && new Date().getTime() > Math.max(railOpened + 60000, replayedAt + REPLAY_MS + 900000)) replay();
 }
 function replay() {
   if (replayTimer) { stopReplay(); return; }
-  if (railStories) showLine('ghat'); /* the replay needs the chart */
+  if (railStories || railRide) showLine('ghat'); /* the replay needs the chart */
+  if (replayTimer) return;
   replayFrom = now() / 60000 - 1440;
   replayedAt = new Date().getTime();
   el('rw-replay').className = 'pill-btn active';
@@ -1750,19 +2520,6 @@ function stopReplay() {
   replayTimer = null;
   replayedAt = new Date().getTime() - REPLAY_MS;
   el('rw-replay').className = 'pill-btn';
-  railwayDraw();
-}
-function showLine(line, stories) {
-  if (stories && replayTimer) stopReplay();
-  railLine = line;
-  railStories = !!stories;
-  el('rw-ghat').className = 'pill-btn' + (line === 'ghat' && !stories ? ' active' : '');
-  el('rw-tales').className = 'pill-btn' + (stories ? ' active' : '');
-  el('rw-marks').style.display = stories ? 'block' : 'none';
-  el('rw-stories').style.display = stories ? 'flex' : 'none';
-  el('rw-chart').style.display = stories ? 'none' : '';
-  el('rw-sambalpur').className = 'pill-btn' + (line === 'sambalpur' ? ' active' : '');
-  railwayFetch();
   railwayDraw();
 }
 function useFeed(line, feed) {
@@ -1789,9 +2546,170 @@ function railwayFetch() {
 function railwayOpen() {
   if (!window.RAIL_MAPS) return; /* still loading; railwayReady() follows */
   railOpened = new Date().getTime();
-  railDrawn = '';
+  railIsDark = null;
+  railPanel();
   showLine(railLine);
 }
+/* RAILWAY, on the relief: where the trains are, their labels, the ride and the stories */
+var RIDE_MS = 110000, railRide = 0, railStory = 1, railStoryAt = 0, ghatRain = 0, railIsDark = null;
+
+/* The track between two stops. Around Sambalpur a train may change lines at the junction, or by the curve (X) that avoids it. */
+function leg(map, a, b) {
+  map.legs = map.legs || {};
+  if (map.legs[a + b]) return map.legs[a + b];
+  let A = armOf(map, a), B = armOf(map, b), p;
+  const curve = () => smoothLine(map, map.X);
+  if (a === 'SBP') A = B;
+  if (b === 'SBP') B = A;
+  if (A === B) p = cutArm(map, A, a, b);
+  else if (A !== 'W' && B !== 'W') p = A === 'N' ? cutArm(map, 'N', a, 'SLRA').concat(curve(), cutArm(map, 'E', 'SBPY', b)) :
+    cutArm(map, 'E', a, 'SBPY').concat(curve().reverse(), cutArm(map, 'N', 'SLRA', b));
+  else p = cutArm(map, A, a, 'SBP').concat(cutArm(map, B, 'SBP', b));
+  let km = 0;
+  const line = p.map((o, i) => { if (i) km += Math.hypot(o.x - p[i - 1].x, o.z - p[i - 1].z) / reliefScale(map); return { ...o, km }; });
+  return (map.legs[a + b] = { line, len: km });
+}
+/* Every train on the map at minute m, with its place on the line */
+function placeTrains(map, m) {
+  const feed = railFeeds[railLine], out = [];
+  if (!feed || railRide) return out;
+  for (const run of feed.trains) {
+    const p = locate(run, m), s = run.s;
+    if (!p) continue;
+    let L, km;
+    if (p.at && p.i === 0) { L = leg(map, s[0][0], s[1][0]); km = 0; }
+    else if (p.at) { L = leg(map, s[p.i - 1][0], s[p.i][0]); km = L.len; }
+    else { L = leg(map, s[p.i][0], s[p.i + 1][0]); km = p.f * L.len; }
+    const at = pointOn(L.line, km);
+    if (Math.abs(at.x) > 5) continue;
+    out.push({ run, p, line: L.line, km, at });
+  }
+  return out.sort((a, b) => (b.p.late === null ? -1 : b.p.late) - (a.p.late === null ? -1 : a.p.late)); /* as in the table */
+}
+var railTags = { key: '', names: [], trains: {} };
+function railLabels(map, cam, list, dist) {
+  const host = el('rw-names'), T = railTags, floor = el('view-railway').className.indexOf('floor') >= 0 ? 466 : 640;
+  if (T.key !== railLine) {
+    T.key = railLine; T.names = []; T.trains = {}; host.innerHTML = '';
+    const add = (cls, text, p, major) => { const n = document.createElement('div'); n.className = cls; n.innerHTML = '<span>' + text + '</span>'; host.appendChild(n); T.names.push({ n, p, major, w: 0 }); };
+    for (const t of map.look.notes) add('rw-note', t[0], onBlock(map, [t[1], t[2]]), 1);
+    const done = {};
+    for (const a in map.arms) { const A = armLine(map, a); A.s.forEach((code, i) => { if (code in map.look.names && !done[code]) { done[code] = 1; const p = pointOn(A.line, A.at[i]); if (Math.abs(p.x) < 4.98) add('rw-st', STATIONS[code], [p.x, p.y, p.z], map.look.names[code]); } }); }
+  }
+  const view = p => { const w = cam[3] * p[0] + cam[7] * p[1] + cam[11] * p[2] + cam[15]; return [640 + 640 * (cam[0] * p[0] + cam[4] * p[1] + cam[8] * p[2] + cam[12]) / w, 360 - 360 * (cam[1] * p[0] + cam[5] * p[1] + cam[9] * p[2] + cam[13]) / w, w]; };
+  const put = (n, x, y, on) => { n.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; n.style.opacity = on ? 1 : 0; };
+  const right = railLine === 'ghat' ? 1240 : 850, taken = [];
+  const seen = {}, marks = [];
+  list.forEach((o, i) => {
+    const id = o.run.no + ':' + o.run.s[0][1];
+    let tag = T.trains[id];
+    if (!tag) { tag = T.trains[id] = { n: document.createElement('div'), text: '' }; host.appendChild(tag.n); }
+    const c = o.p.late === null ? ' none' : o.p.late >= LATE ? ' late' : '', text = railLine === 'ghat' ? o.run.no + ' ' + trainName(o.run) + ', ' + lateText(o.p.late) : String(i + 1), cls = (railLine === 'ghat' ? 'rw-tr' : 'rw-no') + c;
+    if (tag.text !== text + cls) { tag.text = text + cls; tag.n.className = cls; tag.n.innerHTML = '<i></i><span>' + text + '</span>'; tag.w = tag.n.lastChild.offsetWidth; }
+    const q = view([o.at.x, o.at.y, o.at.z]);
+    seen[id] = 1;
+    marks.push({ tag, q, x: q[0], y: q[1], on: q[2] > 0.2 && q[0] > 20 && q[0] < right + 20 && q[1] > 140 && q[1] < floor });
+  });
+  for (const id in T.trains) if (!seen[id]) { T.trains[id].n.remove(); delete T.trains[id]; }
+  /* Around Sambalpur each train carries its number in the table. Numbers that would overlap are pushed apart. */
+  if (railLine !== 'ghat') for (let n = 0; n < 24; n++) for (let i = 0; i < marks.length; i++) for (let j = 0; j < i; j++) {
+    const a = marks[i], b = marks[j], dx = a.x - b.x || 0.1, dy = a.y - b.y || 0.1, d = Math.hypot(dx, dy);
+    if (d >= 27) continue;
+    const f = (27 - d) / d / 2;
+    a.x += dx * f; a.y += dy * f; b.x -= dx * f; b.y -= dy * f;
+  }
+  for (const o of T.names) {
+    const q = view(o.p), on = q[2] > 0.2 && q[0] > 50 && q[0] < right && q[1] > (o.under ? 150 : 184) && q[1] < floor && (o.major || dist < 3.4) && !(railStories && o.n.classList.contains('rw-note'));
+    o.w = o.w || o.n.firstChild.offsetWidth;
+    const box = under => [q[0] - o.w / 2 - 4, q[1] + (under ? 22 : -52), q[0] + o.w / 2 + 4, q[1] + (under ? 52 : -22)];
+    const hit = b => taken.some(k => b[0] < k[2] && k[0] < b[2] && b[1] < k[3] && k[1] < b[3]) || (railLine !== 'ghat' && marks.some(k => k.x > b[0] - 13 && k.x < b[2] + 13 && k.y > b[1] - 13 && k.y < b[3] + 13));
+    let clear = on;
+    if (on) {
+      if (o.n.classList.contains('rw-st') && hit(box(o.under)) && !hit(box(!o.under))) { o.under = !o.under; o.n.classList.toggle('under', o.under); } /* a train is in the way: write the name on the other side of the line */
+      const b = box(o.under);
+      clear = !taken.some(k => b[0] < k[2] && k[0] < b[2] && b[1] < k[3] && k[1] < b[3]);
+      if (clear) taken.push(b);
+    }
+    put(o.n, q[0], q[1], clear);
+  }
+  if (railLine === 'ghat') {
+    const boxes = [];
+    for (const k of marks) {
+      const w = k.tag.w, x = clamp(k.q[0] - w / 2, 46, 1234 - w), over = y => boxes.some(b => x < b[0] + b[2] + 6 && b[0] < x + w + 6 && Math.abs(y - b[1]) < 31) || taken.some(b => x < b[2] && b[0] < x + w && y - 28 < b[3] && b[1] < y);
+      let up = 74;
+      for (let n = 0; n < 16 && over(k.q[1] - up); n++) up += 8;
+      if (k.q[1] - up < 188) for (up = -46; up > -150 && over(k.q[1] - up); ) up -= 8; /* no room above: hang the label below the line */
+      if (k.on) boxes.push([x, k.q[1] - up, w]);
+      put(k.tag.n, k.q[0], k.q[1], k.on);
+      k.tag.n.firstChild.style.height = Math.abs(up) + 'px';
+      k.tag.n.firstChild.style.bottom = up > 0 ? '4px' : up + 'px';
+      k.tag.n.lastChild.style.transform = `translate(${(x - k.q[0]).toFixed(1)}px,${up > 0 ? -up - 28 : -up}px)`;
+    }
+    return;
+  }
+  for (const k of marks) put(k.tag.n, k.x, k.y, k.on);
+}
+function railDark(on) {
+  if (railIsDark === on || currentMode !== 'railway') return;
+  railIsDark = on;
+  markStage();
+}
+
+function railPanel() {
+  const v = el('view-railway');
+  v.className = 'view' + (currentMode === 'railway' ? ' active' : '') + (railRide ? ' riding' : railStories ? ' floor tales' : railLine === 'ghat' ? ' floor' : ' plain');
+  for (const [id, on] of [['ghat', railLine === 'ghat' && !railStories && !railRide], ['tales', railStories], ['ride', !!railRide], ['sambalpur', railLine === 'sambalpur']]) el('rw-' + id).className = 'pill-btn' + (on ? ' active' : '');
+}
+function showLine(line, stories) {
+  if (stories && replayTimer) stopReplay();
+  railRide = 0;
+  railLine = line;
+  railStories = !!stories;
+  if (stories) showStory(1);
+  railPanel();
+  railwayFetch();
+  railwayDraw();
+}
+/* From Punalur to Shencottah behind an imaginary train, in under two minutes */
+function rideLine() {
+  if (railRide) { showLine('ghat'); return; }
+  if (replayTimer) stopReplay();
+  railLine = 'ghat';
+  railStories = false;
+  railRide = performance.now();
+  railPanel();
+  railwayDraw();
+}
+function rideNews() {
+  const r = Scenes.all.relief.ride;
+  if (performance.now() - railRide > RIDE_MS + 6000) { showLine('ghat'); return null; }
+  if (!r) return ['Riding the Ghat Line', ''];
+  return ['Riding the Ghat Line', (r.under ? 'In a tunnel near ' : 'Near ') + STATIONS[r.station] + ', ' + Math.max(1, Math.round(r.km)) + ' km from Punalur and about ' + Math.round(r.high / 10) * 10 + ' metres above the sea.'];
+}
+function showStory(n) {
+  railStory = n;
+  railStoryAt = performance.now();
+  const all = document.querySelectorAll('.rw-story');
+  for (let i = 0; i < all.length; i++) all[i].className = 'rw-story' + (i + 1 === n ? ' on' : '');
+  for (let i = 1; i <= 3; i++) el('tale-' + i).className = 'pill-btn' + (i === n ? ' active' : '');
+}
+function nextStory() { if (railStories && currentMode === 'railway' && performance.now() - railStoryAt > 50000) showStory(railStory % 3 + 1); }
+setInterval(nextStory, 1000);
+
+/* The weather at Tenmalai, in the middle of the ghat. Real rain there falls on the map too. */
+var ghatWeatherAt = 0;
+function refreshGhatWeather() {
+  if (currentMode !== 'railway' || new Date().getTime() - ghatWeatherAt < 600000) return;
+  ghatWeatherAt = new Date().getTime();
+  request('GET', 'https://api.open-meteo.com/v1/forecast?latitude=8.96&longitude=77.06&current=temperature_2m,weather_code&timezone=Asia%2FKolkata', null, function(xhr) {
+    const d = xhr && parse(xhr);
+    if (!d || !d.current) { ghatRain = 0; set('rw-sky', ''); return; }
+    const c = d.current.weather_code;
+    ghatRain = c >= 95 ? 1 : c >= 80 ? (c - 79) / 3 : c >= 61 && c <= 67 ? Math.min(1, (c - 60) / 5) * 0.8 + 0.2 : c >= 51 && c <= 57 ? 0.25 : 0;
+    set('rw-sky', 'Tenmalai now: ' + Math.round(d.current.temperature_2m) + '&deg;, ' + (WMO[c] || 'Cloudy').toLowerCase());
+  });
+}
+
 function railwayReady() { if (currentMode === 'railway') railwayOpen(); }
 setInterval(railwayFetch, 120000);
 setInterval(function() { if (!replayTimer) railwayDraw(); }, 1000);
@@ -1886,36 +2804,37 @@ function checkForUpdate() {
     if (pageText === null) { pageText = text; return; }
     if (text === pageText) { pendingText = null; return; }
     if (text !== pendingText) { pendingText = text; return; }
-    if (currentMode !== 'pranayama') location.reload();
+    if (!railRide) location.reload();
   });
 }
 
-/* Arrow keys on the remote move between the visible buttons. */
-function visibleButtons() {
-  var all = document.getElementsByTagName('button'), out = [];
-  for (var i = 0; i < all.length; i++) if (all[i].offsetParent) out.push(all[i]);
-  return out;
-}
+/* The arrows on the remote move to the nearest button in that direction. */
+function visibleButtons() { return [...document.getElementsByTagName('button')].filter(b => b.offsetParent); }
 document.onkeydown = function(ev) {
-  var step = { 37: -1, 38: -1, 39: 1, 40: 1 }[ev.keyCode];
-  if (!step) return true;
-  var list = visibleButtons(), at = list.indexOf(document.activeElement);
-  if (at < 0) { el('tab-' + currentMode).focus(); } else { list[(at + step + list.length) % list.length].focus(); }
+  const way = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] }[ev.keyCode], hidden = wake(), from = document.activeElement;
+  if (hidden) return false; /* the first press only brings the buttons back */
+  if (!way) return true;
+  if (!from || from.tagName !== 'BUTTON' || !from.offsetParent) { el('tab-' + currentMode).focus(); return false; }
+  const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, least = Infinity;
+  for (const b of visibleButtons()) {
+    const r = b.getBoundingClientRect(), dx = r.left + r.width / 2 - ax, dy = r.top + r.height / 2 - ay, along = dx * way[0] + dy * way[1], across = Math.abs(dx * way[1]) + Math.abs(dy * way[0]);
+    if (b === from || along < 6 || (way[0] && across > 24)) continue;
+    const cost = along + across * (way[1] ? 0.6 : 3);
+    if (cost < least) { least = cost; best = b; }
+  }
+  if (best) best.focus();
   return false;
 };
 
 window.onresize = fitStage;
 fitStage();
-/* Sizes change once the embedded typefaces load. In Chromium 38 "ready" is a function; later it is a promise. */
-function refit() { fitDock(); fitVerse(); }
+/* Sizes change once the embedded typefaces load, and the names round the mandala are drawn with them. */
+function refit() { fitDock(); fitVerse(); fitShloka(); Scenes.all.mandala.key = ''; }
 setTimeout(refit, 1500);
-try {
-  var ready = document.fonts.ready;
-  if (typeof ready === 'function') ready = document.fonts.ready();
-  ready.then(refit);
-} catch (e) {}
+document.fonts.ready.then(refit);
+document.fonts.load('20px Deva', 'अ').then(refit);
 buildPrint();
-buildBreathControls();
 tick();
 function modeFromHash() {
   var mode = location.hash.slice(1);
